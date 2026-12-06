@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 
 function Toggle() {
   const { theme, toggleTheme } = useTheme();
-  return <button onClick={toggleTheme}>{theme}</button>;
+  return <button onClick={() => toggleTheme()}>{theme}</button>;
 }
 
 beforeEach(() => {

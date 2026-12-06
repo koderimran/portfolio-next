@@ -4,7 +4,7 @@ import { ThemeProvider, useTheme } from "@/components/ThemeProvider";
 
 function Switch() {
   const { theme, toggleTheme } = useTheme();
-  return <button onClick={toggleTheme}>{theme}</button>;
+  return <button onClick={() => toggleTheme()}>{theme}</button>;
 }
 
 beforeEach(() => {

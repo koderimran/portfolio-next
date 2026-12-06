@@ -17,9 +17,9 @@ npm run typecheck  # tsc --noEmit
 npm test           # vitest
 ```
 
-## Before the first deploy: the two logo files
+## Logos
 
-`public/images/koder-imran-brush.png` (light theme) and `public/images/koder-imran-neon-brush.png` (dark theme) are **temporary placeholders**. Copy the real logo files over them with the same names. Nothing else needs to change.
+`public/images/koder-imran-brush.png` is the logo of the light theme (black "Koder") and `public/images/koder-imran-neon-brush.png` the logo of the dark theme (white "Koder"). Both are transparent PNGs (894x279). To change a logo, replace the file under the same name; nothing else needs to change.
 
 ## Pages
 

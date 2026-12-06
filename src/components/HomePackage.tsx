@@ -14,7 +14,9 @@ const PART_ICONS = { redesign: LayoutTemplate, tracking: BarChart3, ads: Megapho
  *
  * It is a full-width section with the normal container (like the other home sections) and no colour of its own, so
  * it merges with its neighbours: transparent over the page gradient from the Services section above, and (light
- * theme) ramping into the flat Selected work colour below (`.home-package-band` in styles.css). The slowly moving
+ * theme) ramping into the flat Selected work colour below (`.home-package-band` in globals.css). Like every other
+ * home section it is bounded by the full-width hairlines: its top line is the bottom line of the Services section,
+ * its bottom line is its own `home-section-divider` rule. The slowly moving
  * gradient is `<AmbientGlow variant="package" />`, the same system as the hero, faded out at the band's top and
  * bottom edges; it stands still on phones and when reduced motion is on. Text, panel and borders use the theme tokens;
  * only the lime pill is a fixed colour. The only offer wording here is that pill; the full offer line lives on the
@@ -25,7 +27,7 @@ export function HomePackage() {
   const { home } = OFFER;
 
   return (
-    <section aria-labelledby="home-package-title" className="home-package-band ambient-host">
+    <section aria-labelledby="home-package-title" className="home-package-band home-section-divider ambient-host">
       <AmbientGlow variant="package" />
 
       <div className="container-page grid items-center gap-8 py-12 md:gap-10 md:py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16 lg:py-[4.5rem]">

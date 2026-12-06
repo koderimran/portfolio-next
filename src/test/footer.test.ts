@@ -42,7 +42,7 @@ describe("Footer", () => {
   it("sizes the name from its own width, so it runs edge to edge at every width", () => {
     const start = css.indexOf(".footer-brand {");
     const block = css.slice(start, css.indexOf("}", start));
-    const text = css.slice(css.indexOf(".footer-brand > span {"), css.indexOf("@keyframes footer-brand-flow"));
+    const text = css.slice(css.indexOf(".footer-brand > span {"), css.indexOf("/* FAQ smooth open/close */"));
 
     expect(block).toContain("container-type: inline-size");
     expect(text).toContain("100cqw / var(--fb-ratio)");
@@ -51,13 +51,18 @@ describe("Footer", () => {
     expect(text).toContain('"opsz" 96');
   });
 
-  it("moves the gradient slowly through the letters and stands still when reduced motion is on", () => {
-    const text = css.slice(css.indexOf(".footer-brand > span {"), css.indexOf("@keyframes footer-brand-flow"));
-    const reduce = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce) {\n  .footer-brand > span"));
+  it("colours the name with one gradient from the bottom of the letters to the top, dissolving into the background", () => {
+    const text = css.slice(css.indexOf(".footer-brand > span {"), css.indexOf("/* FAQ smooth open/close */"));
+    const block = css.slice(css.indexOf(".footer-brand {"), css.indexOf("}", css.indexOf(".footer-brand {")));
+    const dark = css.slice(css.indexOf(":root.dark .footer-brand {"), css.indexOf("}", css.indexOf(":root.dark .footer-brand {")));
 
-    expect(text).toContain("animation: footer-brand-flow");
+    expect(text).toContain("linear-gradient(to top, var(--fb-bottom) 0%, var(--fb-mid)");
     expect(text).toContain("background-clip: text");
-    expect(reduce.slice(0, reduce.indexOf("}\n}"))).toContain("animation: none");
+    // The top stop has a low alpha in both themes, so the letters melt into whatever is behind them.
+    expect(block).toMatch(/--fb-top: oklch\([^)]*\/ 0\.\d+\)/);
+    expect(dark).toMatch(/--fb-top: oklch\([^)]*\/ 0\.\d+\)/);
+    // The name stands still: no horizontal drift any more.
+    expect(css).not.toContain("footer-brand-flow");
   });
 
   it("nudges only the plain footer links on hover, not the pills or the button", () => {

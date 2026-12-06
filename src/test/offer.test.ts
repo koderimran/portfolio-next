@@ -50,8 +50,11 @@ describe("Package offer", () => {
     expect(rule).not.toContain("oklch(");
     expect(rule).not.toContain("border");
     expect(css).toContain(":root.dark .home-package-band { background: none; }");
-    // The Services section above gives up its bottom rule, so there is no line between it and the band.
-    expect(home).toMatch(/home-section-divider--no-bottom-rule home-services-section/);
+    // Like every other home section, the band is bounded by full-width hairlines: the Services section above keeps
+    // its bottom rule (the band's top line), and the band has its own `home-section-divider` rule (its bottom line).
+    expect(home).toMatch(/home-section-divider home-services-section/);
+    expect(home).not.toMatch(/home-section-divider--no-bottom-rule home-services-section/);
+    expect(component).toMatch(/<section[^>]*home-package-band home-section-divider/);
 
     // The ambient variant fades out at the band's top and bottom, and stands still on phones and with reduced motion.
     expect(css).toMatch(/\.ambient-glows--package \{[^}]*mask-image: linear-gradient\(to bottom, transparent/);

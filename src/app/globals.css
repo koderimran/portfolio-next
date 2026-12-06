@@ -357,9 +357,11 @@
 
 /* Home "Complete solution" band (HomePackage.tsx): it has no colour of its own. It is transparent, so the page
    gradient carries on through it from the Services section above, and (light theme only) it ramps into the flat
-   `--secondary` of the Selected work section below, so there is no edge on either side. The moving gradient is
-   <AmbientGlow variant="package" /> (see the ambient block). In the dark theme the Selected work section is
-   transparent too, so the band stays fully transparent. */
+   `--secondary` of the Selected work section below. The moving gradient is <AmbientGlow variant="package" /> (see
+   the ambient block). In the dark theme the Selected work section is transparent too, so the band stays fully
+   transparent. It is bounded by the same full-width hairlines as every other home section: the Services section
+   above draws the line on its top edge (its `home-section-divider` rule), and the band draws the line on its
+   bottom edge through its own `home-section-divider` class. The band itself sets no border. */
 .home-package-band {
   background: linear-gradient(to bottom, transparent 0%, transparent 40%, var(--secondary) 100%);
 }
@@ -936,30 +938,31 @@ footer .footer-link:hover {
 }
 
 /* Footer brand name (Footer in SiteChrome.tsx): the first thing in the footer, the brand name set as one full-width
-   line with a slow, moving gradient through the letters. Its box is a size container, so the font size is a share
-   of the box width (cqw) and the name runs edge to edge of the content column at every width. --fb-ratio is the
-   width of "Koder Imran" in em in Bricolage Grotesque 800 at -0.045em (measured: the ink is 4.943em wide, the
-   advance 4.968em), which leaves about 0.03em of air in all. The text is pushed left by 0.022em (measured in the
-   browser; the first glyph has a 0.04em left bearing) so the ink sits level on both edges. The optical size is
-   pinned (opsz 96) so the ratio does not change with the font size. If the brand name changes, measure the new
-   ratio. The gradient (--fb-1 to --fb-4) is twice as wide as the text and drifts across it (footer-brand-flow);
-   light theme uses deeper greens so the letters stay readable on the near-white page, dark theme uses lime and
-   teal. It stands still when reduced motion is on. */
+   line. Its box is a size container, so the font size is a share of the box width (cqw) and the name runs edge to
+   edge of the content column at every width. --fb-ratio is the width of "Koder Imran" in em in Bricolage Grotesque
+   800 at -0.045em (measured: the ink is 4.943em wide, the advance 4.968em), which leaves about 0.03em of air in all.
+   The text is pushed left by 0.022em (measured in the browser; the first glyph has a 0.04em left bearing) so the ink
+   sits level on both edges. The optical size is pinned (opsz 96) so the ratio does not change with the font size.
+   If the brand name changes, measure the new ratio.
+   The colour is one vertical gradient that runs from the bottom of the letters to the top: full colour at the
+   baseline (--fb-bottom), a lighter green or teal in the middle (--fb-mid), and at the top (--fb-top, with a low
+   alpha) the letters dissolve into whatever is behind them, so the name melts into the page background and the
+   ambient glows instead of standing on it as a solid block. Because the top stop is transparent and not a fixed
+   colour, it follows the background in both themes. Light theme uses deep greens so the base stays readable on the
+   near-white page; the dark theme uses lime and teal. The name itself stands still (the glows behind it move). */
 .footer-brand {
   --fb-ratio: 4.975;
-  --fb-1: oklch(0.30 0.075 152);
-  --fb-2: oklch(0.47 0.12 150);
-  --fb-3: oklch(0.70 0.17 130);
-  --fb-4: oklch(0.55 0.10 205);
+  --fb-bottom: oklch(0.30 0.075 152);
+  --fb-mid: oklch(0.52 0.13 148);
+  --fb-top: oklch(0.70 0.17 130 / 0.1);
   container-type: inline-size;
   overflow: hidden;
   user-select: none;
 }
 :root.dark .footer-brand {
-  --fb-1: oklch(0.96 0.03 130);
-  --fb-2: oklch(0.88 0.18 128);
-  --fb-3: oklch(0.80 0.13 165);
-  --fb-4: oklch(0.76 0.12 205);
+  --fb-bottom: oklch(0.90 0.17 128);
+  --fb-mid: oklch(0.78 0.13 160);
+  --fb-top: oklch(0.76 0.12 205 / 0.12);
 }
 .footer-brand > span {
   display: block;
@@ -973,25 +976,11 @@ footer .footer-link:hover {
   line-height: 0.8;
   font-size: 20vw;
   font-size: calc(100cqw / var(--fb-ratio));
-  color: var(--fb-2);
-  background-image: linear-gradient(100deg, var(--fb-1) 0%, var(--fb-2) 22%, var(--fb-3) 44%, var(--fb-4) 66%, var(--fb-2) 86%, var(--fb-1) 100%);
-  background-size: 220% 100%;
-  background-position: 0% 50%;
+  color: var(--fb-mid);
+  background-image: linear-gradient(to top, var(--fb-bottom) 0%, var(--fb-mid) 52%, var(--fb-top) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: footer-brand-flow 14s ease-in-out infinite alternate;
-}
-@keyframes footer-brand-flow {
-  to {
-    background-position: 100% 50%;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .footer-brand > span {
-    animation: none;
-    background-position: 35% 50%;
-  }
 }
 
 /* FAQ smooth open/close */

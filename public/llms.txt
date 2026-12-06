@@ -1,0 +1,30 @@
+# Koder Imran
+
+> Koder Imran is the brand of Imran, a web developer and digital marketer based in Dhaka, Bangladesh. He helps e-commerce brands and service businesses worldwide with Google Ads, GA4 and Google Tag Manager tracking, and Shopify and WordPress / WooCommerce websites.
+
+Imran works remotely with clients in the United States, United Kingdom, Germany and other countries. Contact: koderimran@gmail.com.
+
+## Pages
+
+- [Home](https://koderimran.com/): who Imran is, the four services, selected work and answers to common questions.
+- [Services](https://koderimran.com/services): the four services side by side, with packages and how each project runs. Each service also has its own page (see below).
+- [E-commerce Service Package](https://koderimran.com/ecommerce-service-package): website redesign, tracking implementation and Google Ads management for online stores, delivered together as one package.
+- [Portfolio](https://koderimran.com/portfolio): selected websites and e-commerce projects.
+- [About](https://koderimran.com/about): Imran's background, skills and working style.
+- [Contact](https://koderimran.com/contact): book a free call or audit.
+
+## Services
+
+Each service has its own page with what is included, the process, packages, who it is for and answers to common questions. Every project is a scope-based quote that starts with a free 30-minute audit.
+
+- [Web Analytics & Advanced Tracking](https://koderimran.com/services/web-analytics-tracking): GA4, Google Tag Manager, e-commerce and lead conversion tracking, enhanced conversions, Meta Conversions API, Consent Mode and Looker Studio dashboards.
+- [Paid Ads Management & Optimization](https://koderimran.com/services/ads-management-optimization): Google Ads Search, Shopping and Performance Max campaigns, Merchant Center feeds and ongoing optimisation.
+- [Shopify Store Design, Tracking & Ads](https://koderimran.com/services/shopify-design-tracking-ads): Shopify store setup, theme customisation, conversion-focused pages and accurate tracking.
+- [WordPress Website Design, Tracking & Ads](https://koderimran.com/services/wordpress-design-tracking-ads): WordPress business websites and WooCommerce stores with analytics and conversion tracking.
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/koderimran/)
+- [Facebook](https://www.facebook.com/koderimran)
+- [Instagram](https://www.instagram.com/koderimran)
+- [X](https://x.com/koderimran)

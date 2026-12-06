@@ -1,0 +1,57 @@
+# Koder Imran: Next.js site
+
+The portfolio and services site of Imran (Koder Imran), built with **Next.js (App Router), TypeScript and Tailwind CSS v4**.
+
+It is a same-for-same port of the TanStack Start site in `koderimran/koderimranweb`: the markup, the CSS, the structured data (JSON-LD) and the copy are identical. Only the framework changed.
+
+## Run it
+
+You need Node.js 20.9 or newer.
+
+```sh
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build (type-checks too)
+npm run start      # serve the production build
+npm run typecheck  # tsc --noEmit
+npm test           # vitest
+```
+
+## Before the first deploy: the two logo files
+
+`public/images/koder-imran-brush.png` (light theme) and `public/images/koder-imran-neon-brush.png` (dark theme) are **temporary placeholders**. Copy the real logo files over them with the same names. Nothing else needs to change.
+
+## Pages
+
+| URL | File |
+| --- | --- |
+| `/` | `src/app/page.tsx` |
+| `/services` | `src/app/services/page.tsx` |
+| `/services/<slug>` (4 pages) | `src/app/services/[slug]/page.tsx` |
+| `/ecommerce-service-package` | `src/app/ecommerce-service-package/page.tsx` |
+| `/portfolio` | `src/app/portfolio/page.tsx` |
+| `/about` | `src/app/about/page.tsx` |
+| `/contact` | `src/app/contact/page.tsx` |
+
+`src/app/layout.tsx` holds the site frame (header, footer, theme, fonts, site-wide structured data). `not-found.tsx` is the 404 page and `error.tsx` the error page.
+
+## Structure
+
+```
+src/
+  app/            pages, layout, 404, error, globals.css (all styles, Tailwind v4)
+  components/     SiteChrome (header, footer, CTA band), Sections, HomeServices, HomePackage, ...
+  lib/            site.ts (content), seo.ts (titles, metadata, JSON-LD), bundle.ts, offer.ts, service-pages.ts, service-content.ts
+  test/           vitest tests
+public/           favicon, og-image, robots.txt, sitemap.xml, llms.txt, portrait, logos (images/)
+```
+
+Read `AGENTS.md` before changing the design: it lists the rules the owner has decided on (hero, footer, call-to-action band, SEO, services).
+
+## SEO
+
+Every page exports `metadata = pageMetadata("/path")` (title, description, canonical, Open Graph, Twitter card, robots) and renders `<JsonLd data={[...]} />`. Titles and descriptions are in `PAGE_SEO` in `src/lib/seo.ts`; `src/test/seo.test.ts` locks their length and checks `public/sitemap.xml`.
+
+## Deploy
+
+Import the repository in Vercel. The framework (Next.js) is detected, no settings are needed.

@@ -1,0 +1,88 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { BUNDLE } from "@/lib/bundle";
+import { OFFER } from "@/lib/offer";
+
+const ROOT = process.cwd();
+const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
+
+describe("Package offer", () => {
+  it("is a percentage off the quote of the E-commerce Service Package", () => {
+    expect(OFFER.percent).toBe(20);
+    expect(BUNDLE.name).toBe("E-commerce Service Package");
+    // The wording follows the percentage, so changing OFFER.percent cannot leave a stale "20%" in the copy.
+    expect(OFFER.headline).toContain(`${OFFER.percent}%`);
+    expect(OFFER.headline).toContain("package");
+  });
+
+  it("states no price and puts no pressure on the visitor that the owner has not set", () => {
+    // A deadline or a "limited" claim belongs here only when the offer really has one.
+    expect(JSON.stringify(OFFER)).not.toMatch(/[$€£৳]|hurry|last chance|\bends\b|expires|limited|only \d|countdown|today only/i);
+  });
+
+  it("is a full-width band after the Services section on the home page, before the work, and leads to the package page", () => {
+    const home = read("src/app/page.tsx");
+    const services = home.indexOf("<HomeServices />");
+    const section = home.indexOf("<HomePackage />");
+    const work = home.indexOf('eyebrow="Selected work"');
+
+    expect(services).toBeGreaterThan(-1);
+    expect(section).toBeGreaterThan(services);
+    expect(work).toBeGreaterThan(section);
+    // The component is the section itself (full width), not a card inside a boxed section.
+    expect(home).not.toMatch(/<section[^>]*container-page[^>]*>\s*<HomePackage \/>/);
+
+    const component = read("src/components/HomePackage.tsx");
+    expect(component).toContain("href={BUNDLE.path}");
+    // One primary button in the section.
+    expect(component.match(/btn-signal/g)?.length).toBe(1);
+    // A full-bleed section with the normal container inside (not a card), moving gradient from the ambient system.
+    expect(component).toMatch(/<section[^>]*home-package-band/);
+    expect(component).toContain("container-page");
+    expect(component).toContain('<AmbientGlow variant="package" />');
+    expect(component).not.toContain("rounded-[2rem]");
+
+    // It has no colour of its own: transparent over the page gradient, so it merges with the sections around it.
+    const css = read("src/app/globals.css");
+    const start = css.indexOf(".home-package-band {");
+    const rule = css.slice(start, css.indexOf("}", start));
+    expect(rule).not.toContain("oklch(");
+    expect(rule).not.toContain("border");
+    expect(css).toContain(":root.dark .home-package-band { background: none; }");
+    // The Services section above gives up its bottom rule, so there is no line between it and the band.
+    expect(home).toMatch(/home-section-divider--no-bottom-rule home-services-section/);
+
+    // The ambient variant fades out at the band's top and bottom, and stands still on phones and with reduced motion.
+    expect(css).toMatch(/\.ambient-glows--package \{[^}]*mask-image: linear-gradient\(to bottom, transparent/);
+    expect(css).toMatch(/prefers-reduced-motion: reduce\) \{[\s\S]*?\.ambient-glows--package \.ambient-glow \{ animation: none/);
+    expect(css).toMatch(/width < 768px\) \{[\s\S]*?\.ambient-glows--package \.ambient-glow \{ animation: none/);
+  });
+
+  it("does not repeat the offer box or the two notes in the home band", () => {
+    const component = read("src/components/HomePackage.tsx");
+
+    expect(component).not.toContain("OFFER.headline");
+    expect(component).not.toContain("OFFER.fineprint");
+    expect(component).not.toContain("OFFER.label");
+    expect(JSON.stringify(OFFER.home)).not.toMatch(/free 30|replies within|scope-based quote/i);
+    expect("notes" in OFFER.home).toBe(false);
+  });
+
+  it("replaced the old ticket banner: no HomeOffer component and no ticket styles are left", () => {
+    expect(existsSync(join(ROOT, "src/components/HomeOffer.tsx"))).toBe(false);
+    expect(read("src/app/page.tsx")).not.toContain("HomeOffer");
+    expect(read("src/app/globals.css")).not.toContain("offer-ticket");
+  });
+
+  it("is shown on the package page too, from the same OFFER, so the visitor finds it where it applies", () => {
+    const page = read(`src/app${BUNDLE.path}/page.tsx`);
+
+    expect(page).toContain("OFFER.headline");
+    expect(page).toContain("OFFER.fineprint");
+  });
+
+  it("is not part of the package's structured data", () => {
+    expect(read("src/lib/seo.ts")).not.toContain("@/lib/offer");
+  });
+});

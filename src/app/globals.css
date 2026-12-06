@@ -1,0 +1,2764 @@
+@import "tailwindcss" source(none);
+/* globals.css lives in src/app, so the sources to scan are one level up (src/). */
+@source "../../src";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-signal: var(--signal);
+  --color-signal-foreground: var(--signal-foreground);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.875rem;
+  /* 60% — calm, low-chroma page canvas */
+  --background: oklch(0.985 0.006 130);
+  --foreground: oklch(0.22 0.025 255);
+  /* 30% — restrained sage surfaces */
+  --card: oklch(0.998 0.003 130);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  /* Accessible structure and interaction */
+  --primary: oklch(0.24 0.035 255);
+  --primary-foreground: oklch(0.985 0.006 130);
+  --secondary: oklch(0.955 0.014 135);
+  --secondary-foreground: oklch(0.27 0.035 150);
+  --muted: oklch(0.955 0.009 135);
+  --muted-foreground: oklch(0.46 0.022 255);
+  /* 10% — brand color is retained, but its filled surfaces are softened */
+  --accent: oklch(0.94 0.035 132);
+  --accent-foreground: oklch(0.29 0.045 145);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.89 0.012 145);
+  /* Structural rules (page outline, section dividers, header/footer): ~1.3:1 on the canvas, tinted to the page hue. */
+  --rule: oklch(0.905 0.01 135);
+  /* Form-field outline: ~3.5:1 on the canvas (WCAG 1.4.11 asks for 3:1). */
+  --input: oklch(0.62 0.02 150);
+  --ring: oklch(0.43 0.09 145);
+  --ink: oklch(0.20 0.03 255);
+  --ink-foreground: oklch(0.985 0.006 130);
+  --signal: oklch(0.90 0.17 128);
+  --signal-foreground: oklch(0.20 0.035 255);
+  --btn-primary-bg: var(--ink);
+  --btn-primary-fg: var(--ink-foreground);
+  --btn-primary-hover: oklch(0.29 0.035 255);
+  --btn-primary-shadow: 0 12px 26px -18px oklch(0.20 0.03 255 / 0.32);
+  --btn-primary-hover-shadow: 0 20px 38px -18px oklch(0.20 0.03 255 / 0.38);
+  --btn-outline-line: oklch(0.74 0.02 145); /* ~2:1 on the card, so the button reads without hover */
+  --shadow-soft: 0 20px 50px -28px oklch(0.22 0.025 255 / 0.22);
+  --grid-line: oklch(0.30 0.025 150 / 0.045);
+  --outer: var(--background);
+  --gradient-page: linear-gradient(160deg,
+    oklch(0.99 0.008 130) 0%,
+    oklch(0.985 0.006 130) 52%,
+    oklch(0.978 0.009 155) 100%);
+  /* Light theme: the sticky header is fully opaque. At 88-91% it let whatever scrolled under it (the dark
+     portrait, black buttons, dark headings) show through as a faint grey smudge over the menu. */
+  --header-background: var(--background);
+  --header-scrolled-background: var(--background);
+  --header-scrolled-border: var(--rule);
+  --shadow-header: 0 8px 24px -14px oklch(0.22 0.025 255 / 0.22);
+  /* Hero uses the same neutral canvas; only a quiet sage wash supports the portrait. */
+  --hero-surface: var(--background);
+  --hero-gradient:
+    radial-gradient(ellipse 64% 78% at 58% 45%,
+      oklch(0.955 0.018 155 / 0.55) 0%,
+      oklch(0.972 0.012 155 / 0.22) 48%,
+      transparent 100%),
+    radial-gradient(ellipse 68% 82% at 100% 0%,
+      oklch(0.975 0.018 135 / 0.58) 0%,
+      transparent 75%),
+    linear-gradient(110deg,
+      oklch(0.99 0.008 130) 0%,
+      oklch(0.985 0.006 140) 52%,
+      oklch(0.975 0.01 175) 100%);
+  /* Signal-colour glow in the top-left corner, deep enough to read as a tint. */
+  --hero-corner-glow: radial-gradient(ellipse 60% 75% at 0% 0%,
+    oklch(0.90 0.17 128 / 0.12) 0%,
+    transparent 100%);
+  /* Light theme: a wash from the copy side keeps the heading and buttons readable over the photo. */
+  --hero-photo-overlay:
+    linear-gradient(90deg,
+      color-mix(in oklab, var(--background) 94%, transparent) 0%,
+      color-mix(in oklab, var(--background) 82%, transparent) 42%,
+      color-mix(in oklab, var(--background) 20%, transparent) 64%,
+      transparent 80%);
+  --hero-mobile-overlay: none;
+  --hero-badge-glass: color-mix(in oklab, var(--card) 48%, transparent);
+  --hero-badge-border: color-mix(in oklab, var(--card) 75%, var(--border));
+  --hero-badge-shadow: 0 8px 24px -12px color-mix(in oklab, var(--foreground) 28%, transparent);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --background: oklch(0.18 0.008 160);
+  --foreground: oklch(0.95 0.006 95);
+  --card: oklch(0.225 0.01 160);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.88 0.19 128);
+  --primary-foreground: oklch(0.19 0.015 160);
+  --secondary: oklch(0.26 0.015 160);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.275 0.012 160);
+  --muted-foreground: oklch(0.74 0.012 150);
+  --accent: oklch(0.33 0.065 140);
+  --accent-foreground: oklch(0.91 0.12 128);
+  --border: oklch(0.35 0.014 160);
+  --rule: oklch(0.28 0.01 160);
+  /* Form-field outline: ~3.9:1 on the canvas (WCAG 1.4.11 asks for 3:1). */
+  --input: oklch(0.55 0.02 160);
+  --ring: oklch(0.79 0.16 135);
+  --ink: oklch(0.13 0.008 160);
+  --ink-foreground: oklch(0.96 0.008 95);
+  --signal: oklch(0.88 0.19 128);
+  --signal-foreground: oklch(0.2 0.04 255);
+  --btn-primary-bg: var(--signal);
+  --btn-primary-fg: var(--signal-foreground);
+  --btn-primary-hover: color-mix(in oklab, var(--signal) 86%, var(--foreground));
+  --btn-primary-shadow: 0 12px 28px -16px color-mix(in oklab, var(--signal) 70%, transparent);
+  --btn-primary-hover-shadow: 0 22px 42px -16px color-mix(in oklab, var(--signal) 80%, transparent);
+  --btn-outline-line: oklch(0.50 0.02 160);
+  --outer: var(--background);
+  --gradient-page:
+    radial-gradient(ellipse 82rem 54rem at 5% 0%, oklch(0.34 0.075 142 / 0.17) 0%, transparent 68%),
+    radial-gradient(ellipse 76rem 58rem at 100% 18%, oklch(0.31 0.065 220 / 0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 90rem 60rem at 48% 72%, oklch(0.28 0.045 175 / 0.12) 0%, transparent 72%),
+    linear-gradient(155deg, oklch(0.205 0.026 155) 0%, oklch(0.17 0.012 165) 38%, oklch(0.185 0.022 210) 72%, oklch(0.205 0.03 160) 100%);
+  --grid-line: oklch(0.9 0.015 150 / 0.045);
+  --shadow-soft: 0 20px 50px -25px oklch(0.05 0 0 / 0.7);
+  --header-background: color-mix(in oklab, var(--background) 92%, transparent);
+  --header-scrolled-background: color-mix(in oklab, var(--background) 68%, transparent);
+  --header-scrolled-border: var(--rule);
+  --shadow-header: 0 8px 24px -12px oklch(0.05 0 0 / 0.8);
+  --hero-gradient:
+    radial-gradient(ellipse 68% 78% at 2% 0%, oklch(0.88 0.19 128 / 0.13) 0%, transparent 72%),
+    radial-gradient(ellipse 66% 82% at 57% 48%, oklch(0.235 0.035 172 / 0.72) 0%, oklch(0.205 0.03 180 / 0.34) 46%, transparent 100%),
+    radial-gradient(ellipse 62% 76% at 100% 6%, oklch(0.62 0.13 225 / 0.14) 0%, transparent 74%),
+    linear-gradient(112deg, oklch(0.185 0.032 150) 0%, oklch(0.175 0.024 170) 48%, oklch(0.205 0.035 215) 100%);
+  --hero-photo-overlay: none;
+  --hero-mobile-overlay: none;
+  --hero-badge-glass: color-mix(in oklab, var(--card) 54%, transparent);
+  --hero-badge-border: color-mix(in oklab, var(--foreground) 24%, transparent);
+
+  /* Pinned dark values for tokens the light system now redefines. */
+  --hero-surface: var(--background);
+  --hero-corner-glow: radial-gradient(ellipse 60% 75% at 0% 0%, color-mix(in oklab, var(--signal) 28%, transparent) 0%, color-mix(in oklab, var(--signal) 12%, transparent) 42%, transparent 100%);
+}
+
+/* Light theme desktop: align the portrait wash with the photo's focal area
+   and carry the cool page tint gradually into the right-side image edge. */
+
+@media (min-width: 1024px) {
+  :root:not(.dark) {
+    --hero-gradient:
+      radial-gradient(ellipse 58% 68% at 78% 40%,
+        oklch(0.955 0.016 175 / 0.58) 0%,
+        oklch(0.97 0.012 175 / 0.28) 48%,
+        transparent 100%),
+      radial-gradient(ellipse 70% 85% at 100% 0%,
+        oklch(0.975 0.018 135 / 0.55) 0%,
+        transparent 75%),
+      var(--hero-corner-glow),
+      linear-gradient(110deg,
+        oklch(0.99 0.008 130) 0%,
+        oklch(0.985 0.006 140) 52%,
+        oklch(0.975 0.01 175) 100%);
+  }
+}
+
+.theme-toggle { border-radius: 999px; }
+/* Mobile: the theme button keeps a visible theme-tinted fill even before hover. */
+.theme-toggle-mobile .theme-toggle {
+  background-color: var(--muted);
+  border: 1px solid var(--border);
+}
+.theme-toggle-mobile .theme-toggle:hover {
+  background-color: color-mix(in oklab, var(--muted) 80%, var(--foreground));
+}
+/* Toggle icon: the outgoing icon turns away and shrinks while the incoming one turns in.
+   The page itself changes with a circular reveal (see ThemeProvider and the
+   view-transition rules below). */
+.theme-toggle { position: relative; }
+.theme-icon {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  transition:
+    transform var(--dur-slow) var(--ease-out),
+    opacity var(--dur-base) ease;
+}
+:root:not(.dark) .theme-icon-sun { opacity: 0; transform: rotate(90deg) scale(0.4); }
+:root:not(.dark) .theme-icon-moon { opacity: 1; transform: rotate(0) scale(1); }
+:root.dark .theme-icon-moon { opacity: 0; transform: rotate(-90deg) scale(0.4); }
+:root.dark .theme-icon-sun { opacity: 1; transform: rotate(0) scale(1); }
+@media (hover: hover) {
+  :root:not(.dark) .theme-toggle:hover .theme-icon-moon { transform: rotate(-16deg) scale(1); }
+  :root.dark .theme-toggle:hover .theme-icon-sun { transform: rotate(45deg) scale(1); }
+}
+/* Theme switch: the page animation is driven from JS (clip-path circle on the new view);
+   the browser's default cross-fade is turned off so the two themes never blend. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+.brand-logo { display: block; height: 100%; width: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .theme-icon { transition: none; }
+  :root:not(.dark) .theme-toggle:hover .theme-icon-moon,
+  :root.dark .theme-toggle:hover .theme-icon-sun { transform: none; }
+}
+
+.site-header {
+  background: var(--header-background);
+  transition: background-color var(--dur-base) ease, border-color var(--dur-base) ease, box-shadow var(--dur-base) ease, margin-bottom var(--dur-base) ease;
+}
+.site-header-row {
+  height: 4.5rem;
+  transition: height var(--dur-base) ease;
+}
+.site-header-logo {
+  height: 2.5rem;
+  align-self: center;
+  transition: height var(--dur-base) ease;
+}
+.site-header-logo img {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+.site-header[data-compact="true"] {
+  background: var(--header-scrolled-background);
+  border-color: var(--header-scrolled-border);
+  box-shadow: var(--shadow-header);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+/* The header is sticky and in flow: give back the height it loses when compact so the page
+   below does not jump while scrolling (4.5rem -> 3rem on desktop, -> 3.75rem on phones). */
+.site-header[data-compact="true"] { margin-bottom: 1.5rem; }
+.site-header[data-compact="true"] .site-header-row { height: 3rem; }
+.site-header[data-compact="true"] .site-header-logo { height: 1.75rem; }
+@media (prefers-reduced-motion: reduce) {
+  .site-header, .site-header-row, .site-header-logo { transition: none; }
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  /* One keyboard-focus rule for every interactive element; component rules may override it. */
+  :where(a, button, input, textarea, select, summary, [role="button"], [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  html {
+    scroll-behavior: smooth;
+    /* Clip viewport-level overflow (notably 100vw section dividers) without
+       disabling intentional horizontal scrollers inside the page. */
+    overflow-x: clip;
+  }
+  body {
+    background: var(--outer);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.025em; }
+}
+
+@utility page-frame {
+  width: 100%;
+  margin-inline: auto;
+  background: var(--gradient-page);
+  /* Laptop & small desktop */
+  @media (min-width: 1024px) { max-width: 100%; }
+  /* Standard desktop and wider: fixed-width frame with a side outline.
+     Clipping here also keeps the 100vw section dividers inside the frame. */
+  @media (min-width: 1200px) {
+    max-width: 77.5rem;
+    border-inline: var(--rule-width) solid var(--rule);
+    overflow: clip;
+  }
+}
+
+:root { --page-gutter: 1.25rem; }
+@media (min-width: 768px) { :root { --page-gutter: 2rem; } }
+@media (min-width: 1200px) { :root { --page-gutter: 1.5rem; } }
+@media (min-width: 1400px) { :root { --page-gutter: 1.25rem; } }
+
+
+/* One divider system: same 1px thickness in both themes, colour comes from --rule. */
+:root {
+  --rule-width: 1px;
+  /* Motion scale: three durations for UI feedback, one for entrances, one easing. */
+  --dur-fast: 180ms;
+  --dur-base: 280ms;
+  --dur-slow: 480ms;
+  --dur-enter: 700ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Slow, soft fade for large images (the hero portrait): opacity only, never movement. */
+  --dur-fade: 1200ms;
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+}
+@utility rule-t { border-top: var(--rule-width) solid var(--rule); }
+@utility rule-b { border-bottom: var(--rule-width) solid var(--rule); }
+ .home-section-divider {
+  position: relative;
+}
+.home-section-divider.home-section-divider--no-bottom-rule::after {
+  content: none;
+}
+.home-section-divider::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  right: 50%;
+  bottom: 0;
+  width: 100vw;
+  transform: translateX(50%);
+  border-bottom: var(--rule-width) solid var(--rule);
+  pointer-events: none;
+}
+
+/* Home "Complete solution" band (HomePackage.tsx): it has no colour of its own. It is transparent, so the page
+   gradient carries on through it from the Services section above, and (light theme only) it ramps into the flat
+   `--secondary` of the Selected work section below, so there is no edge on either side. The moving gradient is
+   <AmbientGlow variant="package" /> (see the ambient block). In the dark theme the Selected work section is
+   transparent too, so the band stays fully transparent. */
+.home-package-band {
+  background: linear-gradient(to bottom, transparent 0%, transparent 40%, var(--secondary) 100%);
+}
+:root.dark .home-package-band { background: none; }
+.home-section-top-rule {
+  border-top: var(--rule-width) solid var(--rule);
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 75rem;
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@utility shadow-soft { box-shadow: var(--shadow-soft); }
+
+/* Original portrait is an unframed background layer: no filters or retouching. */
+.hero-backdrop {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* Subtle grid texture under the hero content (photo layers sit above it). */
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-color: transparent;
+}
+.hero-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--hero-gradient);
+  pointer-events: none;
+}
+.hero-photo-stage {
+  position: absolute;
+  inset: 0;
+}
+.hero-background-photo {
+  /* Flush with the hero top and the page container's right edge. */
+  position: absolute;
+  top: 0;
+  right: var(--page-gutter);
+  width: 13rem;
+  height: 13rem;
+  /* Soft edge fade only — the photo's own pixels are untouched. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 88%, transparent), linear-gradient(180deg, #000 76%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 88%, transparent), linear-gradient(180deg, #000 76%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  /* Fades in slowly on load. Opacity only: the photo never moves, so a refresh cannot make it
+     shake (the old slide-in from the right did exactly that), and its pixels are never
+     filtered or altered. */
+  animation: hero-photo-fade var(--dur-fade) var(--ease-soft) both;
+}
+@keyframes hero-photo-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.hero-photo-blend {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 18.4rem;
+  background: var(--hero-mobile-overlay);
+  pointer-events: none;
+}
+.hero-content {
+  position: relative;
+  padding-top: 20rem;
+  padding-bottom: 13rem;
+}
+.hero-row { display: contents; }
+.hero-copy { max-width: 36rem; }
+.hero-copy h1 { letter-spacing: 0; }
+.hero-copy .hero-title { font-size: 1.75rem; }
+.hero-title-line { display: block; white-space: nowrap; }
+@media (min-width: 400px) {
+  .hero-copy .hero-title { font-size: 2.25rem; }
+}
+@media (min-width: 768px) {
+  /* Fills the hero from top to bottom without changing the source photo. */
+  .hero-background-photo {
+    height: 100%;
+    width: auto;
+    max-width: 46%;
+  }
+  .hero-photo-blend {
+    inset: 0;
+    height: auto;
+    background: var(--hero-photo-overlay);
+  }
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 36rem;
+    padding-block: 3.5rem 13rem;
+  }
+  .hero-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+    width: 100%;
+  }
+  .hero-copy { width: 48%; }
+}
+.hero-specialism {
+  position: absolute;
+  bottom: 20px;
+  right: var(--page-gutter);
+  z-index: 2;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.6rem 0.7rem;
+  max-width: calc(100% - 2 * var(--page-gutter));
+  border: 1px solid var(--hero-badge-border);
+  border-radius: 0.5rem;
+  background: var(--hero-badge-glass);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: var(--hero-badge-shadow);
+}
+.hero-specialism-label {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--foreground);
+}
+.hero-specialism-list { display: flex; flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 0.35rem; }
+.hero-specialism-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--signal) 45%, var(--border));
+  background: color-mix(in oklab, var(--signal) 14%, transparent);
+  color: var(--foreground);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+@media (min-width: 768px) {
+  /* Badge sits in the flex row so its bottom lines up with the trusted-by line. */
+  .hero-specialism {
+    position: static;
+    flex-shrink: 0;
+    margin-left: auto;
+    margin-right: 0;
+    max-width: none;
+  }
+}
+@media (min-width: 1024px) {
+  .hero-copy .hero-title { font-size: 3rem; }
+}
+@media (min-width: 1024px) {
+  .hero-content { min-height: 39rem; padding-block: 4rem; }
+  .hero-copy { width: 50%; }
+}
+@media (min-width: 1200px) {
+  .hero-copy .hero-title { font-size: 3.25rem; }
+}
+
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+/* Section eyebrows use a clean text-only treatment without a leading marker. */
+
+/* ===== Animations ===== */
+
+/* Scroll reveal (used by <Reveal />) */
+.reveal {
+  transition:
+    opacity var(--dur-enter) var(--ease-out),
+    transform var(--dur-enter) var(--ease-out);
+}
+/* Hidden only when JS is running (html.js) and the block has not been revealed yet. */
+.js .reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(26px);
+  will-change: opacity, transform;
+}
+/* A block whose heading has its own text reveal only fades: no double slide-up. */
+.js .reveal:not(.is-visible):has(.text-reveal) { transform: none; }
+
+/* Hero entrance */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility animate-rise {
+  animation: rise-in var(--dur-enter) var(--ease-out) both;
+}
+
+/* Nav link underline sweep */
+@utility nav-link {
+  position: relative;
+  transition: color var(--dur-fast) ease;
+}
+
+/* Mobile menu rows: a light bottom rule in the resting state,
+   then a full-width light fill on hover so the picked row is obvious.
+   The row is pulled out to the panel edges so its fill spans the full width. */
+@utility menu-item {
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 85%, transparent);
+  align-self: stretch;
+  width: auto;
+  margin-inline: -1.25rem;
+  /* Pull the row up 1px so its hover fill also covers the rule above it. */
+  margin-top: -1px;
+  padding: 0.95rem 1.25rem;
+  transition:
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+}
+.menu-item:hover,
+.menu-item:focus-visible {
+  background-color: color-mix(in oklab, var(--muted) 75%, transparent);
+  /* The fill runs the full height of the row, over the bottom rule. */
+  border-bottom-color: transparent;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--ring);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Card / button hover lift */
+@utility hover-lift {
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ===== Buttons =====
+   One system. Shape, weight, size and motion live in .btn; a variant only sets colours.
+   Motion (the signature): on hover a colour wipe slides in from the left, the icon nudges,
+   and a press squeezes the button. Hover motion is limited to devices that can hover, so a
+   tap on a phone never leaves a button stuck in its hover state. */
+@utility btn {
+  --btn-bg: var(--ink);
+  --btn-fg: var(--ink-foreground);
+  --btn-fill: var(--signal);
+  --btn-fg-hover: var(--signal-foreground);
+  --btn-border: transparent;
+  --btn-border-hover: var(--btn-fill);
+  --btn-shadow: none;
+  --btn-shadow-hover: none;
+  /* Border width. Only the outline variant draws a border; the filled variants set 0 so the
+     hover wipe can cover the whole pill (a border would ring the wipe in a different colour
+     until it arrives). The sizes add the missing pixel back, so every box stays the same size. */
+  --btn-bw: 1px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  border: var(--btn-bw) solid var(--btn-border);
+  border-radius: 9999px;
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
+  box-shadow: var(--btn-shadow);
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out),
+    background-color 0s linear;
+}
+/* The wipe: a pill of the hover colour that slides in behind the label. */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--btn-bw) * -1);
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: var(--btn-fill);
+  transform: translateX(-102%);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn:active::before,
+.btn:focus-visible::before {
+  transform: none;
+}
+.btn:focus-visible {
+  color: var(--btn-fg-hover);
+  border-color: var(--btn-border-hover);
+  /* Once the wipe has all but arrived (it is ~99% done at 300ms) the button's own colour is
+     swapped for the fill colour. Without this the dark base colour sits under the wipe, and
+     where the rounded edge is anti-aliased it shows through as a faint dark outline around the
+     lime pill. The swap is instant and happens under the wipe, so nothing visibly changes. The
+     last entry of transition-delay belongs to background-color (see the transition list). */
+  background-color: var(--btn-fill);
+  transition-delay: 0s, 0s, 0s, 0s, 300ms;
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .btn:hover {
+    color: var(--btn-fg-hover);
+    border-color: var(--btn-border-hover);
+    box-shadow: var(--btn-shadow-hover);
+    background-color: var(--btn-fill);
+    transition-delay: 0s, 0s, 0s, 0s, 300ms;
+  }
+  .btn:hover::before {
+    transform: none;
+  }
+}
+/* Loading: set data-loading="true" and put <span class="btn-spinner"> inside. */
+.btn[data-loading="true"] {
+  pointer-events: none;
+}
+.btn-spinner {
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: btn-spin 800ms linear infinite;
+}
+@keyframes btn-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Two sizes. Height comes from min-height so every button in a row lines up;
+   the compact size grows to a 44px touch target on touch screens.
+   Side padding: a pill needs more than its end radius (half the height) of air beside the label or the
+   text looks pinched against the curve; 28px on the 48px button is about 0.58 of the height. */
+.btn-lg {
+  min-height: 3rem;
+  padding: calc(1px - var(--btn-bw)) calc(1.75rem + 1px - var(--btn-bw));
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+}
+.btn-sm {
+  min-height: 2.5rem;
+  padding: calc(1px - var(--btn-bw)) calc(1.25rem + 1px - var(--btn-bw));
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+@media (pointer: coarse) {
+  .btn-sm { min-height: 2.75rem; }
+}
+
+/* Variants set colours only. Primary: ink fills with lime on hover. In dark, the everyday
+   primary (btn-ink) is soft off-white and fills with lime; the one main CTA (btn-signal) is
+   lime and fills with off-white. Lime is the hover payoff, not resting decoration. */
+@utility btn-ink {
+  --btn-bw: 0px;
+  --btn-bg: var(--ink);
+  --btn-fg: var(--ink-foreground);
+  --btn-fill: var(--signal);
+  --btn-fg-hover: var(--signal-foreground);
+  --btn-shadow: 0 10px 24px -16px oklch(0.20 0.03 255 / 0.4);
+  --btn-shadow-hover: 0 16px 30px -16px color-mix(in oklab, var(--signal) 70%, transparent);
+}
+@utility btn-signal {
+  --btn-bw: 0px;
+  --btn-bg: var(--ink);
+  --btn-fg: var(--ink-foreground);
+  --btn-fill: var(--signal);
+  --btn-fg-hover: var(--signal-foreground);
+  --btn-shadow: 0 10px 24px -16px oklch(0.20 0.03 255 / 0.4);
+  --btn-shadow-hover: 0 16px 30px -16px color-mix(in oklab, var(--signal) 70%, transparent);
+}
+@utility btn-outline {
+  --btn-bg: var(--color-card);
+  --btn-fg: var(--color-foreground);
+  --btn-border: var(--btn-outline-line);
+  --btn-fill: var(--color-muted);
+  --btn-fg-hover: var(--color-foreground);
+  --btn-border-hover: var(--color-foreground);
+  --btn-shadow: none;
+  --btn-shadow-hover: 0 14px 28px -20px color-mix(in oklab, var(--ink) 55%, transparent);
+}
+:root.dark .btn-ink {
+  --btn-bg: oklch(0.94 0.008 120);
+  --btn-fg: oklch(0.18 0.012 160);
+  --btn-shadow: 0 12px 28px -18px oklch(0.02 0.01 160 / 0.8);
+  --btn-shadow-hover: 0 16px 34px -16px color-mix(in oklab, var(--signal) 55%, transparent);
+}
+:root.dark .btn-signal {
+  --btn-bg: var(--signal);
+  --btn-fg: var(--signal-foreground);
+  --btn-fill: oklch(0.96 0.006 95);
+  --btn-fg-hover: oklch(0.18 0.012 160);
+  --btn-shadow: 0 12px 28px -16px color-mix(in oklab, var(--signal) 70%, transparent);
+  --btn-shadow-hover: 0 16px 34px -16px oklch(0.96 0.006 95 / 0.4);
+}
+/* The CTA band is deep green in both themes: lime button, light fill on hover. */
+.cta-band-button {
+  --btn-bw: 0px;
+  --btn-bg: var(--signal);
+  --btn-fg: var(--signal-foreground);
+  --btn-fill: oklch(0.97 0.03 128);
+  --btn-fg-hover: var(--signal-foreground);
+  --btn-shadow: 0 12px 28px -16px color-mix(in oklab, var(--signal) 55%, transparent);
+  --btn-shadow-hover: 0 16px 34px -16px oklch(0.97 0.03 128 / 0.45);
+}
+
+/* Disabled sits after the variants (and outranks the dark overrides) so it always wins. */
+:root .btn:disabled,
+:root .btn[aria-disabled="true"] {
+  --btn-bw: 1px;
+  --btn-bg: var(--muted);
+  --btn-fg: var(--muted-foreground);
+  --btn-border: var(--border);
+  background-color: var(--btn-bg);
+  box-shadow: none;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+:root .btn:disabled::before,
+:root .btn[aria-disabled="true"]::before {
+  display: none;
+}
+/* Icon nudge inside buttons and links: arrows travel along their own direction. */
+.btn-arrow,
+.btn-arrow-up {
+  flex: none;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.link-arrow:hover .btn-arrow {
+  transform: translateX(3px);
+}
+.link-arrow:hover .btn-arrow-up {
+  transform: translate(2px, -2px);
+}
+@media (hover: hover) {
+  .btn:hover .btn-arrow { transform: translateX(3px); }
+  .btn:hover .btn-arrow-up { transform: translate(2px, -2px); }
+}
+
+/* Underlined call-to-action link */
+@utility link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  text-underline-offset: 4px;
+  transition:
+    text-underline-offset var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+}
+.link-arrow:hover {
+  text-underline-offset: 7px;
+  color: color-mix(in oklab, var(--foreground) 70%, var(--ring));
+}
+
+/* Selectable chips (service picker) */
+@utility chip {
+  border: 1px solid var(--color-border);
+  background-color: var(--color-background);
+  color: var(--color-muted-foreground);
+  transition:
+    transform var(--dur-fast) ease,
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+}
+.chip:hover {
+  transform: translateY(-1px);
+  background-color: var(--color-muted);
+  border-color: color-mix(in oklab, var(--border) 50%, var(--ring));
+  color: var(--color-foreground);
+}
+.chip:active {
+  transform: translateY(0) scale(0.97);
+}
+.chip[aria-pressed="true"] {
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-ink-foreground);
+}
+
+/* Dark theme: the picker must read clearly on a dark card —
+   unselected chips lift off the card, the chosen one fills signal lime. */
+.dark .chip {
+  background-color: color-mix(in oklab, var(--card) 55%, var(--muted));
+  border-color: color-mix(in oklab, var(--border) 80%, var(--ring));
+  color: color-mix(in oklab, var(--muted-foreground) 55%, var(--foreground));
+}
+
+.dark .chip:hover {
+  background-color: var(--muted);
+  color: var(--color-foreground);
+}
+.dark .chip[aria-pressed="true"] {
+  background-color: var(--color-signal);
+  border-color: var(--color-signal);
+  color: var(--color-signal-foreground);
+  box-shadow: 0 8px 22px -10px color-mix(in oklab, var(--signal) 70%, transparent);
+}
+
+
+/* Skill / tag pills */
+@utility pill {
+  border: 1px solid var(--color-border);
+  background-color: var(--color-card);
+  transition:
+    transform var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    background-color var(--dur-fast) ease;
+}
+.pill:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in oklab, var(--border) 45%, var(--ring));
+  background-color: var(--color-muted);
+}
+
+/* Footer links */
+footer a {
+  transition:
+    color var(--dur-fast) ease,
+    padding-left var(--dur-fast) ease;
+}
+footer a:hover {
+  color: var(--color-foreground);
+}
+/* Plain text links in the footer lists nudge 4px on hover; pills and buttons keep their own padding. */
+footer .footer-link:hover {
+  padding-left: 4px;
+}
+
+/* Footer brand name (Footer in SiteChrome.tsx): the first thing in the footer, the brand name set as one full-width
+   line with a slow, moving gradient through the letters. Its box is a size container, so the font size is a share
+   of the box width (cqw) and the name runs edge to edge of the content column at every width. --fb-ratio is the
+   width of "Koder Imran" in em in Bricolage Grotesque 800 at -0.045em (measured: the ink is 4.943em wide, the
+   advance 4.968em), which leaves about 0.03em of air in all. The text is pushed left by 0.022em (measured in the
+   browser; the first glyph has a 0.04em left bearing) so the ink sits level on both edges. The optical size is
+   pinned (opsz 96) so the ratio does not change with the font size. If the brand name changes, measure the new
+   ratio. The gradient (--fb-1 to --fb-4) is twice as wide as the text and drifts across it (footer-brand-flow);
+   light theme uses deeper greens so the letters stay readable on the near-white page, dark theme uses lime and
+   teal. It stands still when reduced motion is on. */
+.footer-brand {
+  --fb-ratio: 4.975;
+  --fb-1: oklch(0.30 0.075 152);
+  --fb-2: oklch(0.47 0.12 150);
+  --fb-3: oklch(0.70 0.17 130);
+  --fb-4: oklch(0.55 0.10 205);
+  container-type: inline-size;
+  overflow: hidden;
+  user-select: none;
+}
+:root.dark .footer-brand {
+  --fb-1: oklch(0.96 0.03 130);
+  --fb-2: oklch(0.88 0.18 128);
+  --fb-3: oklch(0.80 0.13 165);
+  --fb-4: oklch(0.76 0.12 205);
+}
+.footer-brand > span {
+  display: block;
+  white-space: nowrap;
+  margin-left: -0.022em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 96;
+  letter-spacing: -0.045em;
+  line-height: 0.8;
+  font-size: 20vw;
+  font-size: calc(100cqw / var(--fb-ratio));
+  color: var(--fb-2);
+  background-image: linear-gradient(100deg, var(--fb-1) 0%, var(--fb-2) 22%, var(--fb-3) 44%, var(--fb-4) 66%, var(--fb-2) 86%, var(--fb-1) 100%);
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: footer-brand-flow 14s ease-in-out infinite alternate;
+}
+@keyframes footer-brand-flow {
+  to {
+    background-position: 100% 50%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-brand > span {
+    animation: none;
+    background-position: 35% 50%;
+  }
+}
+
+/* FAQ smooth open/close */
+@utility faq-item {
+  overflow: hidden;
+}
+.faq-item::details-content {
+  transition:
+    height var(--dur-base) var(--ease-out),
+    content-visibility var(--dur-base) allow-discrete;
+  height: 0;
+}
+.faq-item[open]::details-content {
+  height: auto;
+}
+
+/* Mobile menu drop-in */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility animate-menu-in {
+  animation: menu-in var(--dur-base) var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .js .reveal:not(.is-visible) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-rise,
+  .animate-menu-in,
+  .hero-background-photo {
+    animation: none;
+  }
+  .hover-lift,
+  .hover-lift:hover {
+    transform: none;
+    transition: none;
+  }
+  .faq-item::details-content {
+    transition: none;
+  }
+  .btn::before {
+    transition: none;
+  }
+  .btn:active,
+  .chip:hover,
+  .chip:active,
+  .pill:hover,
+  .btn-arrow,
+  .btn-arrow-up,
+  .btn:hover .btn-arrow,
+  .btn:hover .btn-arrow-up {
+    transform: none;
+  }
+  .btn-spinner { animation-duration: 2400ms; }
+}
+
+
+/* Light theme only: stronger copy contrast over the hero photo. */
+:root:not(.dark) .hero-copy .text-muted-foreground {
+  color: color-mix(in oklab, var(--foreground) 78%, var(--background));
+}
+:root:not(.dark) .hero-title {
+  text-shadow: 0 1px 14px color-mix(in oklab, var(--background) 85%, transparent);
+}
+
+
+/* ===== Responsive refinements ===== */
+@media (width < 768px) {
+  :root { --page-gutter: clamp(1rem, 4.5vw, 1.25rem); }
+
+  html, body { max-width: 100%; overflow-x: clip; }
+  img, video, svg { max-width: 100%; }
+
+  /* Home hero: scale the portrait with the viewport instead of keeping it fixed. */
+  .hero-background-photo {
+    top: 0;
+    right: 50%;
+    width: clamp(8.5rem, 39vw, 14rem);
+    height: auto;
+    max-height: none;
+    aspect-ratio: 4 / 5;
+    transform: translateX(50%);
+    object-fit: cover;
+  }
+  .hero-photo-blend {
+    height: clamp(16rem, 66vw, 20rem);
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      color-mix(in oklab, var(--background) 12%, transparent) 48%,
+      var(--background) 100%
+    );
+  }
+  .hero-content {
+    padding-top: clamp(16.5rem, 67vw, 20rem);
+    padding-bottom: 5.5rem;
+  }
+  .hero-copy {
+    width: 100%;
+    max-width: 42rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .hero-copy > p:first-child { margin-inline: auto; }
+  /* Phones: the copy is one centred column under the photo and uses the whole width, so every text size
+     follows the viewport on a straight line from 320px to 767px (and is held below 320px), instead of
+     sitting at a fixed size. The sizes are rem + vw, so a larger root font size still scales them.
+       title     23px at 320 -> 52px at 767 (same as on a wide desktop; 28px at 390 as before)
+       "Hi, I'm" 34px at 320 -> 44px at 767 (36px at 390 as before)
+       paragraph 16.5px at 320 -> 21px at 767
+       note      14px -> 16px, button label 15px -> 17px */
+  .hero-copy {
+    --hero-body-fluid: calc(100vw - 320px);
+  }
+  .hero-copy .hero-title {
+    font-size: clamp(1.45rem, calc(1.45rem + 0.0644 * var(--hero-body-fluid)), 3.25rem);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  .hero-copy > p:first-child { font-size: clamp(2.15rem, calc(2.15rem + 0.0212 * var(--hero-body-fluid)), 2.75rem); }
+  .hero-copy > p:nth-of-type(2) { font-size: clamp(1.03125rem, calc(1.03125rem + 0.01007 * var(--hero-body-fluid)), 1.3125rem); }
+  .hero-copy > p:last-child { font-size: clamp(0.875rem, calc(0.875rem + 0.0045 * var(--hero-body-fluid)), 1rem); }
+  .hero-title-line { white-space: normal; }
+  .hero-copy > p:not(:first-child) { margin-inline: auto; }
+  /* Phones (photo on its own line above the copy): the two buttons are stacked, one above the other. */
+  .hero-copy > div { width: 100%; flex-direction: column; }
+  .hero-copy > div > a { width: 100%; }
+  .hero-specialism {
+    right: 50%;
+    bottom: 1rem;
+    transform: translateX(50%);
+    align-items: center;
+    width: max-content;
+    max-width: calc(100% - 2 * var(--page-gutter));
+  }
+  .hero-specialism-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* Page-level intro sections and their actions remain balanced on phones. */
+  .page-hero-content,
+  .portfolio-hero-content {
+    text-align: center;
+  }
+  .page-hero-content > *,
+  .portfolio-hero-content > * { margin-left: auto; margin-right: auto; }
+  .page-hero-content .page-hero-actions,
+  .portfolio-hero-content .page-hero-actions {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+  }
+  .page-hero-content .page-hero-actions a,
+  .portfolio-hero-content .page-hero-actions a { width: 100%; }
+
+  /* Comfortable mobile spacing and prevent long content from forcing overflow. */
+  .container-page { min-width: 0; }
+  .container-page > * { min-width: 0; }
+  .site-header-row { min-height: 3.75rem; }
+  .site-header-logo { height: 2.15rem; }
+  .site-header[data-compact="true"] .site-header-logo { height: 1.6rem; }
+  .site-header[data-compact="true"] { margin-bottom: 0.75rem; }
+  .site-header-row > div:last-child { margin-left: auto; }
+  .site-header .btn { white-space: nowrap; }
+  .page-frame { overflow-x: clip; }
+  .faq-item { padding: 1.125rem; }
+  .faq-item summary { gap: 0.75rem; }
+  .faq-item summary > span { flex-shrink: 0; }
+  form.rounded-3xl { padding: 1.25rem; }
+  .hero-specialism-chip { font-size: 0.65rem; }
+  .footer, footer { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 380px) {
+  .hero-content { padding-top: clamp(15.5rem, 68vw, 17rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-background-photo { scroll-behavior: auto; }
+}
+
+@media (width < 768px) {
+  .page-hero-content > .page-hero-cta { display: flex; width: 100%; }
+}
+
+/* Inner-page hero title: same responsive sizes as the home hero title. */
+.page-hero-title { font-size: 2.25rem; line-height: 1.05; letter-spacing: 0; }
+@media (width < 768px) {
+  .page-hero-title { font-size: clamp(1.65rem, 7.1vw, 2.25rem); line-height: 1.08; }
+}
+@media (max-width: 380px) {
+  .page-hero-title { font-size: clamp(1.5rem, 7vw, 1.75rem); }
+}
+@media (min-width: 768px) and (width < 1024px) {
+  .page-hero-title { font-size: clamp(2.5rem, 4.4vw, 3rem); }
+}
+@media (min-width: 1024px) { .page-hero-title { font-size: 3rem; } }
+@media (min-width: 1200px) { .page-hero-title { font-size: 3.25rem; } }
+
+
+/* Home service cards: four distinct, restrained gradients in both themes. */
+.home-service-card {
+  transition: border-color var(--dur-base) ease, box-shadow var(--dur-base) ease;
+}
+.home-service-card--1 {
+  background: linear-gradient(135deg, color-mix(in oklab, oklch(0.9 0.17 128) 10%, var(--card)), color-mix(in oklab, oklch(0.82 0.09 165) 6%, var(--card)) 58%, var(--card)) !important;
+}
+.home-service-card--2 {
+  background: linear-gradient(135deg, color-mix(in oklab, oklch(0.82 0.09 225) 9%, var(--card)), color-mix(in oklab, oklch(0.86 0.07 250) 5%, var(--card)) 58%, var(--card)) !important;
+}
+.home-service-card--3 {
+  background: linear-gradient(135deg, color-mix(in oklab, oklch(0.84 0.11 75) 9%, var(--card)), color-mix(in oklab, oklch(0.86 0.08 45) 5%, var(--card)) 58%, var(--card)) !important;
+}
+.home-service-card--4 {
+  background: linear-gradient(135deg, color-mix(in oklab, oklch(0.82 0.09 300) 8%, var(--card)), color-mix(in oklab, oklch(0.84 0.08 220) 5%, var(--card)) 58%, var(--card)) !important;
+}
+/* One shared sage tint for every card (the four-hue set clashed with the light theme). */
+.dark .home-service-card--1,
+.dark .home-service-card--2,
+.dark .home-service-card--3,
+.dark .home-service-card--4 {
+  background: linear-gradient(135deg, oklch(0.26 0.025 145 / 0.55), oklch(0.235 0.012 160 / 0.82) 62%, var(--card)) !important;
+}
+/* Plain title in both themes, on the same --foreground as every other heading.
+   Hierarchy against the description comes from --muted-foreground, size and weight,
+   not from a separate hue; the lime accent stays for the one main CTA. */
+.home-service-title { color: var(--foreground); }
+@keyframes service-card-arrive {
+  from { opacity: 0.55; transform: translate3d(0, 28px, -50px) scale(0.975); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+
+/* Services page: stacked service cards reuse the homepage service-card visual system. */
+.service-detail-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.service-detail-section {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+
+
+/* Brand-led testimonial marquee: cards gently emerge near the visual centre. */
+.testimonial-marquee-window { position: relative; width: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.08) 12%, rgb(0 0 0 / 0.35) 22%, rgb(0 0 0 / 0.80) 35%, #000 45%, #000 55%, rgb(0 0 0 / 0.80) 65%, rgb(0 0 0 / 0.35) 78%, rgb(0 0 0 / 0.08) 88%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.08) 12%, rgb(0 0 0 / 0.35) 22%, rgb(0 0 0 / 0.80) 35%, #000 45%, #000 55%, rgb(0 0 0 / 0.80) 65%, rgb(0 0 0 / 0.35) 78%, rgb(0 0 0 / 0.08) 88%, transparent 100%); }
+.testimonial-marquee-track { display: flex; width: max-content; gap: 1rem; will-change: transform; }
+.testimonial-marquee-track--right { animation: testimonial-drift-right 88s linear infinite; }
+.testimonial-marquee-track--left { animation: testimonial-drift-left 98s linear infinite; }
+.testimonial-marquee-card { opacity: 1; transform: scale(1); }
+.testimonial-marquee:hover .testimonial-marquee-track, .testimonial-marquee:focus-within .testimonial-marquee-track { animation-play-state: paused; }
+@keyframes testimonial-drift-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@keyframes testimonial-drift-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .testimonial-marquee-track--right, .testimonial-marquee-track--left { animation: none; } .testimonial-marquee-window { overflow-x: auto; -webkit-mask-image: none; mask-image: none; scrollbar-width: thin; } .testimonial-marquee-card { opacity: 1; transform: none; } }
+
+
+/* Light theme: one continuous, restrained atmosphere across Process, Reviews and FAQ. */
+:root:not(.dark) .home-proof-atmosphere {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 78% 48% at 8% 2%, oklch(0.91 0.035 132 / 0.34) 0%, transparent 72%),
+    radial-gradient(ellipse 72% 54% at 94% 48%, oklch(0.91 0.025 215 / 0.28) 0%, transparent 74%),
+    radial-gradient(ellipse 80% 46% at 48% 100%, oklch(0.93 0.025 155 / 0.25) 0%, transparent 76%),
+    linear-gradient(115deg, oklch(0.985 0.008 120) 0%, oklch(0.982 0.006 95) 48%, oklch(0.98 0.009 205) 100%);
+}
+:root:not(.dark) .home-proof-atmosphere .testimonial-section {
+  background: transparent;
+}
+
+/* Dark theme: keep Process, Reviews and FAQ on one continuous surface. */
+.dark .home-proof-atmosphere {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 78% 48% at 8% 2%, oklch(0.34 0.055 135 / 0.24) 0%, transparent 72%),
+    radial-gradient(ellipse 72% 54% at 94% 48%, oklch(0.29 0.035 220 / 0.22) 0%, transparent 74%),
+    radial-gradient(ellipse 80% 46% at 48% 100%, oklch(0.31 0.04 160 / 0.2) 0%, transparent 76%),
+    linear-gradient(115deg, oklch(0.195 0.018 150) 0%, oklch(0.18 0.008 160) 48%, oklch(0.19 0.018 205) 100%);
+}
+.dark .home-proof-atmosphere .testimonial-section {
+  background: transparent;
+}
+
+
+
+/* Hero layers, back to front: photo stage, location badge, hero copy. */
+.hero-photo-stage { z-index: 1; }
+.hero-background-photo { z-index: 2; }
+.hero-content { z-index: 2; }
+
+/* Hero location badge: "Dhaka" in the bottom right corner of the hero, with a live dot that
+   beeps twice and rests (a sonar double beep). Only transform and opacity move, on a 0.5rem dot. */
+.hero-location-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.hero-location {
+  --beep: oklch(0.6 0.18 148);
+  position: absolute;
+  right: var(--page-gutter);
+  bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.95rem 0.5rem 0.85rem;
+  border: 1px solid var(--hero-badge-border);
+  border-radius: 999px;
+  background: var(--hero-badge-glass);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: var(--hero-badge-shadow);
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+:root.dark .hero-location { --beep: var(--signal); }
+.hero-location-dot {
+  position: relative;
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--beep);
+  animation: hero-location-dot 2.4s ease-in-out infinite;
+}
+.hero-location-dot::before,
+.hero-location-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--beep);
+  opacity: 0;
+  animation: hero-location-ring 2.4s ease-out infinite;
+}
+/* The second ring starts a beat after the first: beep, beep, rest. */
+.hero-location-dot::after { animation-delay: 0.34s; }
+@keyframes hero-location-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  38%, 100% { transform: scale(2.8); opacity: 0; }
+}
+@keyframes hero-location-dot {
+  0%, 14%, 100% { transform: scale(1); }
+  5%, 19% { transform: scale(1.25); }
+}
+@media (min-width: 768px) {
+  /* Light theme: the pill sits over the solid dark suit, so it needs a clean, nearly opaque face. */
+  :root:not(.dark) .hero-location {
+    background: color-mix(in oklab, var(--card) 92%, transparent);
+  }
+}
+@media (width < 768px) {
+  /* On phones the hero copy is centred, so the badge is centred under it. */
+  .hero-location {
+    right: auto;
+    left: 50%;
+    bottom: 1.25rem;
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* No movement: the dot keeps a still halo so it still reads as "live". */
+  .hero-location-dot { animation: none; box-shadow: 0 0 0 0.2rem color-mix(in oklab, var(--beep) 28%, transparent); }
+  .hero-location-dot::before,
+  .hero-location-dot::after { display: none; }
+}
+
+
+/* Service-specific vertical journey: one shared design language, tailored steps. */
+.process-showcase { width: 100%; }
+.process-service-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding-bottom: 1.5rem;
+}
+.process-service-tab {
+  min-height: 2.75rem;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid color-mix(in oklab, var(--border) 82%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--card) 76%, transparent);
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+.process-service-tab:hover {
+  color: var(--foreground);
+  border-color: color-mix(in oklab, var(--signal) 48%, var(--border));
+  transform: translateY(-1px);
+}
+.process-service-tab[aria-pressed="true"] {
+  color: var(--signal-foreground);
+  border-color: var(--signal);
+  background: var(--signal);
+  box-shadow: 0 7px 22px -15px color-mix(in oklab, var(--signal) 85%, transparent);
+}
+ .process-journey {
+  position: relative;
+  display: grid;
+  margin: 0;
+  padding: 1.1rem 0 0;
+  list-style: none;
+}
+.process-journey::before {
+  content: "";
+  position: absolute;
+  top: 2.6rem;
+  bottom: 2.6rem;
+  left: 1.45rem;
+  width: 1px;
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--signal) 72%, var(--border)), var(--border) 72%, transparent);
+}
+.process-journey-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: clamp(1rem, 2.2vw, 1.8rem);
+  padding: 1.5rem 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 52%, transparent);
+}
+.process-journey-step:last-child { border-bottom: 0; }
+.process-journey-number {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 1px solid color-mix(in oklab, var(--signal) 42%, var(--border));
+  border-radius: 1rem;
+  background: var(--card);
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  box-shadow: 0 5px 18px -14px color-mix(in oklab, var(--foreground) 38%, transparent);
+}
+.process-journey-copy { min-width: 0; padding-top: 0.15rem; }
+.process-journey-copy h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.08rem, 1.8vw, 1.35rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+.process-journey-copy p {
+  max-width: 48rem;
+  margin: 0.55rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+.process-journey-phase {
+  padding-top: 0.55rem;
+  color: var(--muted-foreground);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .process-service-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: calc(var(--page-gutter) * -1);
+    padding: 0 var(--page-gutter) 1rem;
+    scrollbar-width: none;
+  }
+  .process-service-tabs::-webkit-scrollbar { display: none; }
+  .process-service-tab { flex: 0 0 auto; }
+  .process-journey-step {
+    grid-template-columns: 2.65rem minmax(0, 1fr);
+    column-gap: 0.9rem;
+    padding: 1.2rem 0;
+  }
+  .process-journey::before { left: 1.27rem; }
+  .process-journey-number { width: 2.65rem; height: 2.65rem; border-radius: 0.85rem; }
+  .process-journey-phase { display: none; }
+}
+
+/* Numbered FAQ: editorial question rows with a restrained lime interaction cue. */
+.faq-numbered {
+  overflow: hidden;
+  margin-top: 2.5rem;
+  padding-block: 0.45rem;
+  border-top: var(--rule-width) solid var(--rule);
+  border-bottom: var(--rule-width) solid var(--rule);
+}
+.faq-numbered-item {
+  border-bottom: var(--rule-width) solid var(--rule);
+}
+.faq-numbered-item:last-child { border-bottom: 0; }
+.faq-numbered-item summary {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr) 2.5rem;
+  align-items: center;
+  gap: 1rem;
+  min-height: 5.5rem;
+  padding: 1.15rem 0.25rem;
+  cursor: pointer;
+  list-style: none;
+}
+.faq-numbered-item summary::-webkit-details-marker { display: none; }
+.faq-number {
+  color: var(--muted-foreground);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  transition: color var(--dur-fast) ease;
+}
+.faq-question {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.55vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+  transition: color var(--dur-fast) ease;
+}
+.faq-toggle {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  justify-self: end;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted-foreground);
+  font-size: 1.35rem;
+  line-height: 1;
+  transition: transform var(--dur-fast) ease, color var(--dur-fast) ease, background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+.faq-numbered-item summary:hover .faq-question,
+.faq-numbered-item[open] .faq-question { color: var(--foreground); }
+.faq-numbered-item summary:hover .faq-number,
+.faq-numbered-item[open] .faq-number { color: color-mix(in oklab, var(--signal) 72%, var(--foreground)); }
+.faq-numbered-item[open] .faq-toggle {
+  transform: rotate(45deg);
+  color: var(--signal-foreground);
+  border-color: var(--signal);
+  background: var(--signal);
+}
+.faq-answer {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr) 2.5rem;
+  gap: 1rem;
+  padding: 0 0.25rem 1.6rem;
+}
+.faq-answer p {
+  grid-column: 2;
+  max-width: 52rem;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+@media (max-width: 640px) {
+  .faq-numbered-item summary {
+    grid-template-columns: 2.1rem minmax(0, 1fr) 2.25rem;
+    gap: 0.65rem;
+    min-height: 4.9rem;
+  }
+  .faq-answer {
+    grid-template-columns: 2.1rem minmax(0, 1fr) 2.25rem;
+    gap: 0.65rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .process-service-tab, .faq-number, .faq-question, .faq-toggle { transition: none; }
+}
+
+
+/* Purposeful text reveals: reserve the stronger motion for meaningful copy. */
+/* Resting clip leaves room for descenders and italic overhang (tight line-heights would
+   otherwise cut g/y/p and serif italics for good). Hidden only before reveal, and only with JS. */
+.text-reveal {
+  clip-path: inset(-0.2em -0.12em -0.35em -0.12em);
+  transition:
+    clip-path var(--dur-enter) var(--ease-out),
+    opacity var(--dur-slow) ease,
+    transform var(--dur-enter) var(--ease-out);
+  transition-delay: 90ms;
+}
+.js .reveal:not(.is-visible) .text-reveal {
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  transform: translateY(0.16em);
+}
+/* Page titles are the LCP element: visible from the first frame, they only settle upward. */
+.title-settle {
+  animation: title-settle var(--dur-enter) var(--ease-out) both;
+}
+@keyframes title-settle {
+  from { transform: translateY(0.16em); }
+  to { transform: none; }
+}
+.text-reveal-load {
+  animation: text-reveal-load var(--dur-enter) var(--ease-out) both;
+}
+@keyframes text-reveal-load {
+  from { clip-path: inset(0 0 100% 0); opacity: 0; transform: translateY(0.16em); }
+  to { clip-path: inset(-0.2em -0.12em -0.35em -0.12em); opacity: 1; transform: translateY(0); }
+}
+.process-step-title {
+  animation: text-reveal-load var(--dur-slow) var(--ease-out) both;
+}
+.faq-numbered-item[open] .faq-answer p {
+  animation: text-reveal-load var(--dur-slow) var(--ease-out) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .text-reveal,
+  .js .reveal:not(.is-visible) .text-reveal,
+  .text-reveal-load,
+  .title-settle,
+  .process-step-title,
+  .faq-numbered-item[open] .faq-answer p {
+    animation: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* The header pill has its own icon-fill motion, so it skips the generic wipe. */
+.header-book-call::before { display: none; }
+/* The header pill sizes itself from its badge, so it carries no border. All of its measures are
+   whole pixels (2rem badge + 0.25rem ring on each side = 40px, the same as .btn-sm), so the edges
+   land on the pixel grid and stay crisp. */
+.header-book-call { border-width: 0; }
+.header-book-call {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  gap: 0.625rem;
+  padding: 0.25rem 0.25rem 0.25rem 1.25rem;
+  color: var(--btn-primary-fg);
+}
+.header-book-call::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  /* The fill lives in the 0.25rem ring around the badge, exactly where the badge sits. */
+  inset: 0.25rem;
+  background: var(--signal);
+  /* Resting: only the 2rem badge circle at the right end. Hover: the whole inner pill. The
+     height never changes, the circle just stretches left. clip-path animates without
+     re-laying-out the button. */
+  clip-path: inset(0 0 0 calc(100% - 2rem) round 9999px);
+  transition: clip-path var(--dur-slow) var(--ease-out);
+}
+.header-book-call:hover::after,
+.header-book-call:focus-visible::after {
+  clip-path: inset(0 0 0 0 round 9999px);
+}
+.header-book-call-label,
+.header-book-call .hero-audit-icon {
+  position: relative;
+  z-index: 1;
+}
+.header-book-call:hover,
+.header-book-call:focus-visible {
+  color: var(--ink) !important;
+  /* The pill keeps its dark ring on hover, so it opts out of the generic background swap. */
+  background-color: var(--btn-bg);
+}
+.header-book-call .hero-audit-icon {
+  background: transparent;
+  color: var(--ink);
+  transition: transform var(--dur-slow) var(--ease-out), color var(--dur-base) ease;
+}
+.header-book-call:hover .hero-audit-icon,
+.header-book-call:focus-visible .hero-audit-icon {
+  transform: rotate(45deg);
+}
+
+/* Dark theme: expand the dark icon badge and keep the label light. */
+:root.dark .header-book-call::after {
+  background: var(--signal-foreground);
+}
+:root.dark .header-book-call:hover,
+:root.dark .header-book-call:focus-visible {
+  color: var(--foreground) !important;
+}
+:root.dark .header-book-call .hero-audit-icon {
+  color: var(--foreground);
+}
+:root.dark .header-book-call:hover .hero-audit-icon,
+:root.dark .header-book-call:focus-visible .hero-audit-icon {
+  color: var(--foreground);
+}
+.hero-audit-icon {
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 2rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: var(--signal);
+  color: var(--signal-foreground);
+  transition: transform var(--dur-base) var(--ease-out), background-color var(--dur-base) ease, color var(--dur-base) ease;
+}
+:root.dark .hero-audit-icon {
+  background: var(--signal-foreground);
+  color: var(--signal);
+}
+/* Full-width variant (mobile menu): label and icon sit side by side, centred.
+   The icon carries its own badge colour, and on hover the fill spreads across
+   the whole pill instead of growing from the right edge. */
+.header-book-call--block { justify-content: center; padding: 0.25rem; }
+.header-book-call--block::after {
+  clip-path: inset(0 0 0 0 round 9999px);
+  opacity: 0;
+  transition: opacity var(--dur-base) ease;
+}
+.header-book-call--block:hover::after,
+.header-book-call--block:focus-visible::after { opacity: 1; }
+.header-book-call--block .hero-audit-icon { background: var(--signal); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-audit-icon { transition: none; }
+}
+
+
+/* Responsive hardening: prevent intrinsic content from forcing viewport overflow. */
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+:where(main, section, article, aside, header, footer, nav, form, fieldset) {
+  min-width: 0;
+}
+:where(h1, h2, h3, h4, p, li, a, button, label, dt, dd) {
+  overflow-wrap: break-word;
+}
+input,
+select,
+textarea,
+button {
+  max-width: 100%;
+}
+.container-page > *,
+.page-frame > *,
+.hero-row > *,
+.process-journey-step > * {
+  min-width: 0;
+}
+.page-hero-actions,
+.page-hero-content > .page-hero-cta {
+  flex-wrap: wrap;
+}
+.contact-link,
+.contact-details a {
+  overflow-wrap: anywhere;
+}
+
+/* Small screens: use the available width instead of fixed desktop gutters. */
+@media (width < 768px) {
+  :root {
+    --page-gutter: clamp(1rem, 4.5vw, 1.25rem);
+  }
+  .container-page {
+    padding-inline: var(--page-gutter);
+  }
+  .hero-copy,
+  .hero-copy .hero-title,
+  .page-hero-title {
+    max-width: 100%;
+  }
+  .hero-copy > div > a,
+  .page-hero-actions > a,
+  .page-hero-content > .page-hero-cta {
+    min-width: 0;
+  }
+  .hero-specialism {
+    max-width: calc(100% - 2 * var(--page-gutter));
+  }
+  .home-service-card,
+  .cta-band-button {
+    min-width: 0;
+  }
+  .cta-band-button {
+    width: 100%;
+    justify-content: center;
+    white-space: normal;
+  }
+  .faq-numbered-item summary {
+    grid-template-columns: 1.8rem minmax(0, 1fr) 2.25rem;
+  }
+  .faq-answer {
+    grid-template-columns: 1.8rem minmax(0, 1fr) 2.25rem;
+  }
+  .footer a,
+  footer a {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Very narrow phones: keep controls tappable without squeezing text. */
+@media (max-width: 380px) {
+  .hero-content {
+    padding-inline: var(--page-gutter);
+  }
+  .hero-copy > div {
+    gap: 0.65rem;
+  }
+  .hero-copy > div > a {
+    justify-content: center;
+    padding-inline: 1.1rem;
+  }
+  .home-service-card > .relative.z-10 {
+    padding: 1.1rem;
+  }
+  .faq-numbered-item summary,
+  .faq-answer {
+    grid-template-columns: 1.5rem minmax(0, 1fr) 2rem;
+    gap: 0.55rem;
+  }
+  .faq-toggle {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+/* Respect reduced-motion settings across all responsive interactions. */
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-marquee-track{
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* Mobile hero portrait: feather every image edge into the hero canvas in both themes. */
+@media (width < 768px) {
+  :root {
+    /* Scale the portrait stage with viewport width so the copy follows it naturally. */
+    --hero-mobile-photo-height: 24rem;
+  }
+
+  .hero-background-photo {
+    left: 50%;
+    right: auto;
+    width: 100vw;
+    max-width: none;
+    height: var(--hero-mobile-photo-height);
+    transform: translateX(-50%);
+    object-fit: cover;
+    object-position: center top;
+    /* A broad radial feather removes the visible side boundary and softens the lower edge. */
+    -webkit-mask-image: radial-gradient(
+      ellipse 92% 82% at 50% 36%,
+      #000 0%,
+      #000 34%,
+      rgb(0 0 0 / 0.88) 49%,
+      rgb(0 0 0 / 0.58) 67%,
+      rgb(0 0 0 / 0.24) 85%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 92% 82% at 50% 36%,
+      #000 0%,
+      #000 34%,
+      rgb(0 0 0 / 0.88) 49%,
+      rgb(0 0 0 / 0.58) 67%,
+      rgb(0 0 0 / 0.24) 85%,
+      transparent 100%
+    );
+  }
+
+  /* Keep the image-to-copy transition gradual and use the active theme canvas color. */
+  .hero-photo-blend {
+    height: var(--hero-mobile-photo-height);
+    background: none;
+  }
+
+  .hero-content {
+    padding-top: var(--hero-mobile-photo-height);
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      transparent calc(var(--hero-mobile-photo-height) * 0.70),
+      color-mix(in oklab, var(--background) 18%, transparent) calc(var(--hero-mobile-photo-height) * 0.80),
+      color-mix(in oklab, var(--background) 52%, transparent) calc(var(--hero-mobile-photo-height) * 0.91),
+      var(--background) var(--hero-mobile-photo-height),
+      var(--background) 100%
+    );
+  }
+
+  /* Keep both mobile hero CTAs at the same rendered height; their label follows the viewport like the
+     other hero text (15px at 320px up to 17px at 767px). */
+  .hero-copy > div > a {
+    height: 3.5rem;
+    min-height: 3.5rem;
+    box-sizing: border-box;
+    padding-block: 0;
+    font-size: clamp(0.9375rem, calc(0.9375rem + 0.0045 * var(--hero-body-fluid)), 1.0625rem);
+  }
+}
+/* Home hero buttons, 768px and up: one row. (Below 768px, where the photo sits on its own line above the
+   copy, the two buttons are stacked instead: see the width < 768px rules.)
+   The row is a size container and the buttons size themselves from the room the row has, not from the
+   viewport. With 384px or more (the pair at desktop size is 379px) they keep the desktop look: 15px
+   text, 28px side padding, arrows. In the narrow end of the tablet range (the copy column is about 350px)
+   the arrows go first, so the label keeps its full size and the 28px of air beside it; only below 331px
+   (not reached by the tablet layout, but possible with a large root font size) do the text and the padding
+   shrink smoothly (down to 12px and 8px). So the pair never wraps, clips or overflows. The sizes never grow
+   past the rem sizes of .btn-lg, so a larger root font size cannot push the pair out of the row. */
+@media (min-width: 768px) {
+  .hero-copy > div {
+    container-type: inline-size;
+    flex-wrap: nowrap;
+    gap: min(0.75rem, 12px);
+  }
+  .hero-copy > div > a {
+    min-width: 0;
+    white-space: nowrap;
+    gap: min(0.5rem, 8px);
+    font-size: min(0.9375rem, clamp(12px, calc(2.479cqi + 6.9px), 15px));
+    padding-inline: calc(min(1.75rem, clamp(8px, calc(16.53cqi - 26.72px), 28px)) + 1px - var(--btn-bw));
+  }
+  /* The 16px icon at 15px text, scaled with the text. */
+  .hero-copy > div > a > svg {
+    width: calc(16em / 15);
+    height: calc(16em / 15);
+  }
+  @container (width < 24rem) {
+    .hero-copy > div > a > svg { display: none; }
+  }
+}
+
+/* Home hero, tablet (768-1023px).
+   The hero is one composition that scales with the viewport and is exactly the desktop hero at
+   1024px (portrait 46% of the width and 53.1% as tall, copy about 480px, title 48px). Nothing jumps
+   at 1024px, and the portrait is never cropped harder as the window narrows: it only gets smaller.
+   The portrait box is sized by its aspect ratio and sits on the bottom edge. The hero is as tall as
+   the portrait or the copy, whichever is taller. */
+@media (min-width: 768px) and (width < 1024px) {
+  .hero-content {
+    min-height: clamp(30rem, 53.1vw, 34rem);
+    padding-block: clamp(2.75rem, calc(2.75rem + 0.078 * (100vw - 768px)), 4rem);
+  }
+
+  .hero-row {
+    align-items: center;
+    gap: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  /* 400px at 768px up to 480px at 1023px. The copy box may reach under the portrait box's empty left
+     margin (the head starts about a quarter of the way into the box), never under the head. */
+  .hero-copy {
+    width: calc(25rem + 0.3137 * (100vw - 768px));
+    max-width: none;
+  }
+
+  /* 40px at 768px up to 48px at 1024px; "Hi, I'm" keeps the desktop ratio to the title. */
+  .hero-copy .hero-title {
+    font-size: calc(1rem + 3.125vw);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  .hero-title-line { white-space: normal; }
+  /* No top margin on the first line: the copy box is centred in the hero, and that 20px would sit
+     inside the box with nothing to match it below, pushing the visible text about 20px low. */
+  .hero-copy > p:first-child {
+    margin-top: 0;
+    font-size: calc(0.77rem + 2.4vw);
+  }
+  .hero-copy > p:nth-of-type(2) { font-size: 1rem; }
+
+  .hero-background-photo {
+    top: auto;
+    bottom: 0;
+    width: 46%;
+    height: auto;
+    aspect-ratio: 471 / 544;
+    max-width: none;
+    max-height: none;
+  }
+}
+
+/* Home hero, compact tablet (768-903px).
+   From 904px up the portrait fills the hero: 30rem tall, head about 33px below the top edge. Below
+   904px the hero used to stay 30rem while the portrait kept shrinking with the width, so the head sank
+   (33px to 99px at 768px) and got 16% smaller, with an empty strip above it. Here the portrait is
+   frozen at its 904px size and position, so the head never moves, and the copy gives way instead:
+   the column narrows (350px at 768px up to the 443px it has at 904px, always clear of the head), the
+   title scales down with the screen (36px up to 44px), the two buttons stay on one row (they shrink to
+   fit, see "Home hero buttons"), and the vertical rhythm is tightened so the copy still fits the 30rem
+   hero (taller copy would push the hero past the portrait and bring the empty strip back). */
+@media (min-width: 768px) and (width < 904px) {
+  .hero-content {
+    min-height: 30rem;
+    padding-block: 2.25rem;
+  }
+
+  /* 30rem x 471/544: the exact box the portrait has at 904px. */
+  .hero-background-photo {
+    width: calc(30rem * 471 / 544);
+    height: 30rem;
+  }
+
+  .hero-copy {
+    width: calc(21.875rem + 0.683 * (100vw - 768px));
+    --hero-title-size: calc(2.25rem + 0.0607 * (100vw - 768px));
+  }
+  .hero-copy .hero-title {
+    font-size: var(--hero-title-size);
+    margin-top: 0.875rem;
+  }
+  /* "Hi, I'm" keeps the same ratio to the title as everywhere else (0.77). */
+  .hero-copy > p:first-child { font-size: calc(var(--hero-title-size) * 0.77); }
+  .hero-copy > p:nth-of-type(2) { margin-top: 1rem; }
+
+  /* The row stops 0.75rem short of the copy column, so at the narrow end the right button does not touch the
+     left shoulder tip (it only matters up to about 800px; wider, the buttons are narrower than the column). */
+  .hero-copy > div { margin-top: 1.25rem; max-width: calc(100% - 0.75rem); }
+  .hero-copy > p:last-child { margin-top: 1rem; }
+}
+
+@media (min-width: 1024px) {
+  .hero-content {
+    min-height: clamp(34rem, calc(8.93vw + 28.29rem), 39rem);
+    padding-block: 4rem;
+  }
+
+  :root { --hero-photo-max-h: 39rem; --hero-photo-max-w: 46%; }
+  .hero-background-photo {
+    height: 100%;
+    max-height: var(--hero-photo-max-h);
+    max-width: var(--hero-photo-max-w);
+  }
+
+  .hero-copy .hero-title {
+    font-size: clamp(3rem, 4.34vw, 3.25rem);
+  }
+
+  /* No top margin on the first line (same as the tablet rule): the copy box is centred in the hero, so
+     a 20px margin inside it would push the visible text about 20px low. */
+  .hero-copy > p:first-child {
+    margin-top: 0;
+    font-size: clamp(2.25rem, 3.6vw, 2.75rem);
+  }
+
+  .hero-copy > p:nth-of-type(2) {
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
+  }
+}
+
+/* Dark theme atmosphere: a restrained, continuous gradient across every viewport. */
+:root.dark .page-frame {
+  min-height: 100vh;
+  /* The gradient itself lives in the --gradient-page token. */
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* Dark theme: keep the facial focal area clear while extending the feather
+   across the wide, illuminated side-background so no vertical photo edge remains. */
+:root.dark .hero-background-photo {
+  -webkit-mask-image: radial-gradient(ellipse 59% 78% at 55% 39%,
+    #000 0%, #000 30%, rgb(0 0 0 / 0.88) 43%, rgb(0 0 0 / 0.52) 62%, rgb(0 0 0 / 0.18) 82%, transparent 100%);
+  mask-image: radial-gradient(ellipse 59% 78% at 55% 39%,
+    #000 0%, #000 30%, rgb(0 0 0 / 0.88) 43%, rgb(0 0 0 / 0.52) 62%, rgb(0 0 0 / 0.18) 82%, transparent 100%);
+}
+
+/* On phones the portrait is cropped differently, so use a broader vertical
+   feather while retaining a stronger fade on both horizontal edges. */
+@media (width < 768px) {
+  :root.dark .hero-background-photo {
+    -webkit-mask-image: radial-gradient(ellipse 76% 69% at 50% 34%,
+      #000 0%, #000 29%, rgb(0 0 0 / 0.86) 44%, rgb(0 0 0 / 0.48) 65%, rgb(0 0 0 / 0.16) 84%, transparent 100%);
+    mask-image: radial-gradient(ellipse 76% 69% at 50% 34%,
+      #000 0%, #000 29%, rgb(0 0 0 / 0.86) 44%, rgb(0 0 0 / 0.48) 65%, rgb(0 0 0 / 0.16) 84%, transparent 100%);
+  }
+}
+:root.dark .hero-photo-blend {
+  /* Keep the portrait pixels untouched; the transition lives in the hero backdrop. */
+  background: none;
+}
+
+/* Let the page canvas carry the atmosphere continuously from Hero into Stats.
+   The Hero wash fades out at its lower edge instead of ending as a hard band. */
+:root.dark .hero-backdrop::before {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
+}
+
+:root.dark .home-stats-section {
+  background: transparent;
+  border-top: 0;
+}
+
+:root.dark .home-services-section {
+  /* Let the page-level gradient remain continuous through the Services section. */
+  background: transparent;
+  border-top: 0;
+}
+
+:root.dark .home-section-divider.bg-secondary\/50 {
+  background-color: transparent;
+}
+
+/* Preserve card separation while keeping the surrounding canvas atmospheric. */
+:root.dark .home-service-card {
+  border-color: color-mix(in oklab, var(--border) 82%, transparent);
+  box-shadow:
+    0 18px 46px -34px oklch(0.04 0.01 170 / 0.88),
+    inset 0 1px 0 color-mix(in oklab, var(--foreground) 4%, transparent);
+}
+
+:root.dark .home-proof-atmosphere {
+  background:
+    radial-gradient(ellipse 78% 48% at 8% 2%, oklch(0.34 0.055 135 / 0.18) 0%, transparent 72%),
+    radial-gradient(ellipse 72% 54% at 94% 48%, oklch(0.29 0.035 220 / 0.16) 0%, transparent 74%),
+    radial-gradient(ellipse 80% 46% at 48% 100%, oklch(0.31 0.04 160 / 0.14) 0%, transparent 76%),
+    linear-gradient(115deg, color-mix(in oklab, oklch(0.195 0.018 150) 62%, transparent) 0%, transparent 48%, color-mix(in oklab, oklch(0.19 0.018 205) 60%, transparent) 100%);
+}
+
+
+/* Dark theme desktop: bias the radial feather slightly left so the right photo edge
+   dissolves further into the hero backdrop without changing the face or mobile mask. */
+@media (min-width: 1024px) {
+  :root.dark .hero-background-photo {
+    -webkit-mask-image: radial-gradient(
+      ellipse 59% 78% at 51% 39%,
+      #000 0%,
+      #000 30%,
+      rgb(0 0 0 / 0.88) 43%,
+      rgb(0 0 0 / 0.52) 62%,
+      rgb(0 0 0 / 0.18) 82%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 59% 78% at 51% 39%,
+      #000 0%,
+      #000 30%,
+      rgb(0 0 0 / 0.88) 43%,
+      rgb(0 0 0 / 0.52) 62%,
+      rgb(0 0 0 / 0.18) 82%,
+      transparent 100%
+    );
+  }
+}
+
+/* Mobile hero: responsive portrait height and seamless image-to-canvas blending
+   shared by light and dark themes. */
+@media (width < 768px) {
+  :root {
+    --hero-mobile-photo-height: clamp(22rem, 75vw, 34rem);
+  }
+
+  .hero-background-photo,
+  :root.dark .hero-background-photo,
+  :root:not(.dark) .hero-background-photo {
+    left: 50%;
+    right: auto;
+    width: 100vw;
+    max-width: none;
+    height: var(--hero-mobile-photo-height);
+    transform: translateX(-50%);
+    object-fit: cover;
+    object-position: center top;
+    /* Wider feather at the perimeter dissolves the photo boundary into the hero canvas. */
+    -webkit-mask-image: radial-gradient(
+      ellipse 74% 84% at 50% 34%,
+      #000 0%,
+      #000 30%,
+      rgb(0 0 0 / 0.90) 44%,
+      rgb(0 0 0 / 0.62) 62%,
+      rgb(0 0 0 / 0.28) 82%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 74% 84% at 50% 34%,
+      #000 0%,
+      #000 30%,
+      rgb(0 0 0 / 0.90) 44%,
+      rgb(0 0 0 / 0.62) 62%,
+      rgb(0 0 0 / 0.28) 82%,
+      transparent 100%
+    );
+  }
+
+  /* Keep the photo layer clean; blend its lower edge into the content canvas below. */
+  .hero-photo-blend {
+    height: var(--hero-mobile-photo-height);
+    background: none;
+  }
+
+  .hero-content {
+    padding-top: var(--hero-mobile-photo-height);
+    /* The gradient starts before the photo ends, so no hard seam forms between
+       the portrait and the content surface. Uses the active theme canvas color. */
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      transparent calc(var(--hero-mobile-photo-height) * 0.66),
+      color-mix(in oklab, var(--background) 12%, transparent) calc(var(--hero-mobile-photo-height) * 0.76),
+      color-mix(in oklab, var(--background) 48%, transparent) calc(var(--hero-mobile-photo-height) * 0.89),
+      var(--background) var(--hero-mobile-photo-height),
+      var(--background) 100%
+    );
+  }
+}
+
+
+/* ==========================================================================
+   LIGHT THEME COLOR SYSTEM — unified neutral / sage / brand-lime hierarchy
+   60% primary canvas · 30% secondary surfaces · 10% controlled brand accent
+   Dark theme declarations and component geometry remain intentionally intact.
+   ========================================================================== */
+
+/* Header, separators and page-level surfaces use the same neutral family. */
+:root:not(.dark) .site-header { border-color: var(--rule); }
+/* Nothing shows through the light header, so there is nothing to blur (and no filter to repaint while scrolling). */
+:root:not(.dark) .site-header,
+:root:not(.dark) .site-header[data-compact="true"] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:root:not(.dark) .home-section-divider.bg-secondary\/50 { background-color: var(--secondary); }
+:root:not(.dark) .bg-grid { background-color: transparent; }
+
+/* Services: remove the unrelated blue, amber and purple card tints. */
+:root:not(.dark) .home-service-card,
+:root:not(.dark) .home-service-card--1,
+:root:not(.dark) .home-service-card--2,
+:root:not(.dark) .home-service-card--3,
+:root:not(.dark) .home-service-card--4 {
+  background: linear-gradient(145deg,
+    color-mix(in oklab, var(--card) 96%, var(--secondary)) 0%,
+    var(--card) 72%) !important;
+  border-color: var(--border);
+  box-shadow: 0 14px 38px -30px oklch(0.22 0.025 255 / 0.28);
+}
+
+/* ==========================================================================
+   Accent surfaces — named components instead of utility-class selectors.
+   Light: soft sage (never saturated lime). Dark: the original lime tints.
+   ========================================================================== */
+.service-chip {
+  color: oklch(0.34 0.055 145);
+  background: oklch(0.95 0.025 135);
+  border-color: oklch(0.86 0.035 140);
+}
+.dark .service-chip {
+  color: var(--foreground);
+  background: oklch(0.78 0.18 130 / 0.1);
+  border-color: oklch(0.78 0.18 130 / 0.35);
+}
+.service-audience {
+  background: oklch(0.965 0.018 140);
+  border-color: oklch(0.89 0.025 140);
+}
+.service-audience-label { color: oklch(0.39 0.075 145); }
+.dark .service-audience {
+  background: oklch(0.78 0.18 130 / 0.07);
+  border-color: oklch(0.78 0.18 130 / 0.25);
+}
+.dark .service-audience-label { color: oklch(0.82 0.16 130); }
+.service-icon-tile {
+  color: oklch(0.48 0.14 135);
+  background: oklch(0.78 0.18 130 / 0.1);
+  border-color: oklch(0.86 0.035 140);
+}
+.dark .service-icon-tile {
+  color: oklch(0.84 0.17 130);
+  border-color: oklch(0.78 0.18 130 / 0.35);
+}
+.work-tag {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.dark .work-tag { background: color-mix(in oklab, var(--accent) 70%, transparent); }
+.review-avatar {
+  background: var(--accent);
+  color: oklch(0.3 0.05 145);
+}
+.dark .review-avatar {
+  background: oklch(90% 0.17 128);
+  color: oklch(23% 0.05 145);
+}
+
+/* Accent text and brand gradient: one named class per role, both themes in one place. */
+.accent-text { color: oklch(0.36 0.105 140); }
+.dark .accent-text { color: var(--signal); }
+.accent-text-soft { color: oklch(48% 0.16 135); }
+.dark .accent-text-soft { color: oklch(90% 0.17 128); }
+.review-stars { color: oklch(0.43 0.085 145); }
+.dark .review-stars { color: oklch(90% 0.17 128); }
+.name-gradient {
+  background-image: linear-gradient(to right, oklch(0.46 0.16 137), oklch(0.54 0.19 132), oklch(0.42 0.16 148));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dark .name-gradient {
+  background-image: linear-gradient(to right, var(--signal), oklch(0.82 0.2 132), oklch(0.7 0.19 145));
+}
+
+/* Home section headers. Below 1024px (phones and tablets): title full width, description full width under it.
+   From 1024px up: title 50% / description 50% side by side. Type sizes still step up at 640px and 768px. */
+.section-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 1rem;
+  align-items: end;
+}
+.section-intro-title { min-width: 0; }
+/* Optional action (replaces the description): under the title below 1024px, right-aligned on the title baseline from 1024px. */
+.section-intro--action { row-gap: 1.25rem; }
+.section-intro-action { min-width: 0; display: flex; justify-content: flex-start; align-items: flex-end; }
+.section-intro-title h2 { font-size: 1.875rem; line-height: 1.12; overflow-wrap: anywhere; }
+.section-intro-text { min-width: 0; font-size: 1rem; line-height: 1.6; }
+@media (min-width: 640px) {
+  .section-intro-title h2 { font-size: 2.25rem; }
+}
+@media (min-width: 768px) {
+  .section-intro-title h2 { font-size: 3rem; line-height: 1.05; }
+  .section-intro-text { font-size: 1.125rem; }
+}
+@media (min-width: 1024px) {
+  .section-intro { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; row-gap: 0; }
+  .section-intro-action { justify-content: flex-end; padding-bottom: 0.25rem; }
+  .section-intro-text { padding-bottom: 0.4rem; }
+}
+
+/* Service card actions: the two buttons share one row (two equal halves) for as long as both labels fit on one
+   line. As soon as one of them would have to wrap, the second button drops below the first and both go full
+   width (stacked). There are no breakpoints: the browser decides from the real label widths, so it stays right
+   whatever the card width, the font size or the wording.
+   How: each button may not be narrower than its own label (min-width: max-content), so the flex line breaks
+   exactly when the two labels no longer fit side by side; flex: 1 1 0 makes them equal halves while they do.
+   The row is a size container so that a card narrower than 16rem (a label wider than the card, only possible
+   with a huge root font size) falls back to plain stacked full-width buttons whose label may wrap. */
+.service-cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; container-type: inline-size; }
+.service-cta-row > a { flex: 1 1 100%; }
+@container (width >= 16rem) {
+  .service-cta-row > a { flex: 1 1 0; min-width: max-content; max-width: 100%; }
+}
+
+/* Service detail icons and package labels: soft sage, never high-saturation lime. */
+:root:not(.dark) .service-detail-section .bg-accent,
+:root:not(.dark) .contact-details .bg-accent,
+:root:not(.dark) .contact-link .bg-accent {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+:root:not(.dark) .service-detail-section .bg-accent\/50,
+:root:not(.dark) .service-detail-section .bg-accent\/20 {
+  background-color: color-mix(in oklab, var(--accent) 58%, var(--card));
+}
+
+/* Portfolio and case-study surfaces share the same card, border and badge system. */
+:root:not(.dark) .home-proof-atmosphere {
+  background: linear-gradient(180deg,
+    oklch(0.978 0.012 140) 0%,
+    var(--background) 46%,
+    oklch(0.975 0.01 150) 100%);
+}
+:root:not(.dark) .home-proof-atmosphere .testimonial-section { background: transparent; }
+:root:not(.dark) .home-proof-atmosphere .testimonial-marquee-card {
+  background: color-mix(in oklab, var(--card) 96%, var(--secondary));
+  color: var(--foreground);
+  border-color: var(--border);
+  box-shadow: 0 14px 38px -30px oklch(0.22 0.025 255 / 0.28);
+}
+:root:not(.dark) .process-service-tab {
+  background: var(--card);
+  border-color: var(--border);
+  color: var(--muted-foreground);
+}
+:root:not(.dark) .process-service-tab:hover {
+  background: oklch(0.97 0.018 140);
+  border-color: oklch(0.80 0.055 140);
+  color: oklch(0.29 0.045 150);
+}
+:root:not(.dark) .process-service-tab[aria-pressed="true"] {
+  color: oklch(0.29 0.045 150);
+  border-color: oklch(0.82 0.055 140);
+  background: oklch(0.94 0.035 132);
+  box-shadow: 0 6px 18px -14px oklch(0.35 0.07 145 / 0.35);
+}
+:root:not(.dark) .process-journey::before {
+  background: linear-gradient(to bottom, oklch(0.78 0.07 140), var(--border) 72%, transparent);
+}
+:root:not(.dark) .process-journey-number {
+  border-color: oklch(0.85 0.035 140);
+  background: var(--card);
+  color: oklch(0.34 0.055 145);
+}
+:root:not(.dark) .faq-numbered-item[open] .faq-toggle {
+  color: oklch(0.29 0.045 150);
+  border-color: oklch(0.82 0.055 140);
+  background: oklch(0.94 0.035 132);
+}
+
+/* Brand accents remain visible in small, intentional roles. */
+:root:not(.dark) .process-journey-phase,
+:root:not(.dark) .faq-numbered-item[open] .faq-number {
+  color: oklch(0.42 0.07 145);
+}
+:root:not(.dark) .portfolio-project-card,
+:root:not(.dark) .service-detail-section { border-color: var(--border); }
+:root:not(.dark) .contact-details a:hover { color: oklch(0.34 0.07 145); }
+
+
+
+/* ===== Ambient background motion =====
+   Slow, decorative layers behind the content: glows drift (Hero, page heroes, Reviews), a faint
+   grid slides (Process), a light bar sweeps across the CTA band. Only transform and opacity
+   animate. Phones keep just the hero breathe and the CTA sweep; reduced motion stops every loop. */
+:root {
+  --amb-k: 0.75; /* travel distance: light surfaces move less so white never looks dirty */
+  --amb-glow-1: oklch(0.88 0.09 140 / 0.5);
+  --amb-glow-2: oklch(0.9 0.06 215 / 0.42);
+  --amb-glow-lime: oklch(0.9 0.15 128 / 0.26);
+  --amb-grid: oklch(0.5 0.03 150 / 0.06);
+  --amb-sweep: oklch(0.9 0.17 128 / 0.26); /* the band is the same deep green in both themes */
+}
+:root.dark {
+  --amb-k: 1;
+  --amb-glow-1: oklch(0.34 0.075 142 / 0.55);
+  --amb-glow-2: oklch(0.36 0.08 220 / 0.6);
+  --amb-glow-lime: oklch(0.88 0.19 128 / 0.22);
+  --amb-grid: oklch(0.85 0.05 130 / 0.09);
+}
+.ambient-host,
+.ambient-grid-host {
+  position: relative;
+  isolation: isolate;
+}
+.ambient-host { overflow: hidden; }
+.ambient-grid-host { overflow-y: clip; }
+
+.ambient-glows {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, opacity;
+}
+.ambient-glow-a {
+  width: 70%; height: 90%; left: -12%; top: -30%;
+  background: radial-gradient(closest-side, var(--amb-glow-1), transparent);
+  animation: amb-drift-a 36s ease-in-out infinite alternate;
+}
+.ambient-glow-b {
+  width: 62%; height: 90%; right: -14%; top: -20%;
+  background: radial-gradient(closest-side, var(--amb-glow-2), transparent);
+  animation: amb-drift-b 36s ease-in-out infinite alternate;
+}
+.ambient-glow-c {
+  width: 46%; height: 70%; left: -8%; top: -24%;
+  opacity: 0.8;
+  background: radial-gradient(closest-side, var(--amb-glow-lime), transparent);
+  animation: amb-breathe 14s ease-in-out infinite alternate;
+}
+/* Reviews: the two glows travel the other way and a little further, with no breathe (the marquee already moves). */
+.ambient-glows--proof .ambient-glow-a {
+  width: 60%; height: 100%; left: -10%; top: -10%;
+  animation: amb-proof-a 44s ease-in-out infinite alternate;
+}
+.ambient-glows--proof .ambient-glow-b {
+  width: 58%; height: 100%; right: -12%; top: auto; bottom: -20%;
+  animation: amb-proof-b 44s ease-in-out infinite alternate;
+}
+/* Home package band: wider glows over the middle of the band; the layer fades out at the top and bottom so the band
+   blends into the sections around it. Slow, long loops (the band is a rest between two busy sections). */
+.ambient-glows--package {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 68%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 68%, transparent 100%);
+}
+/* The light surface needs a little more colour than the hero glows for the band to read as a gradient at all. */
+:root:not(.dark) .ambient-glows--package {
+  --amb-glow-1: oklch(0.85 0.115 140 / 0.62);
+  --amb-glow-2: oklch(0.87 0.085 200 / 0.55);
+  --amb-glow-lime: oklch(0.9 0.16 128 / 0.42);
+}
+.ambient-glows--package .ambient-glow-a {
+  width: 64%; height: 150%; left: -10%; top: -25%;
+  animation: amb-pkg-a 34s ease-in-out infinite alternate;
+}
+.ambient-glows--package .ambient-glow-b {
+  width: 58%; height: 150%; right: -10%; top: -20%;
+  animation: amb-pkg-b 40s ease-in-out infinite alternate;
+}
+.ambient-glows--package .ambient-glow-c {
+  width: 42%; height: 110%; left: 28%; top: -5%;
+  opacity: 0.7;
+  animation: amb-breathe 16s ease-in-out infinite alternate;
+}
+@keyframes amb-pkg-a { to { transform: translate(calc(90px * var(--amb-k)), calc(26px * var(--amb-k))); } }
+@keyframes amb-pkg-b { to { transform: translate(calc(-90px * var(--amb-k)), calc(-22px * var(--amb-k))); } }
+@keyframes amb-drift-a { to { transform: translate(calc(24px * var(--amb-k)), calc(16px * var(--amb-k))); } }
+@keyframes amb-drift-b { to { transform: translate(calc(-24px * var(--amb-k)), calc(-14px * var(--amb-k))); } }
+@keyframes amb-proof-a { to { transform: translate(calc(32px * var(--amb-k)), calc(-12px * var(--amb-k))); } }
+@keyframes amb-proof-b { to { transform: translate(calc(-32px * var(--amb-k)), calc(12px * var(--amb-k))); } }
+@keyframes amb-breathe { from { opacity: 0.55; } to { opacity: 1; } }
+
+/* Process grid: full-bleed like the section rules; one cell per loop so it repeats seamlessly. */
+.ambient-grid {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: -48px;
+  bottom: -48px;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  background-image:
+    linear-gradient(var(--amb-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--amb-grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 90% at 50% 50%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 90% at 50% 50%, #000 30%, transparent 100%);
+  will-change: transform;
+  animation: amb-grid 40s linear infinite;
+}
+@keyframes amb-grid { to { transform: translate(48px, 48px); } }
+
+/* Closing call-to-action card (CtaBand in SiteChrome.tsx). Light theme: a light sage card, so it sits with the page
+   instead of being a dark block: a pale card-to-sage gradient, a lime glow top left and a teal one bottom right,
+   faint rings bottom right, a lime hairline along the top edge and a white sheen that sweeps across. Dark theme:
+   the deep green card (it already sits well on the dark page). All colours come from the variables below. */
+.cta-band {
+  --cta-fg: var(--foreground);
+  --cta-strong: var(--foreground);
+  --cta-muted: var(--muted-foreground);
+  --cta-accent: oklch(0.36 0.105 140);
+  --cta-ring: oklch(0.45 0.09 145 / 0.16);
+  --cta-edge: oklch(0.80 0.17 128 / 0.85);
+  --amb-sweep: oklch(1 0 0 / 0.7);
+  color: var(--cta-fg);
+  border: 1px solid oklch(0.87 0.03 145);
+  background:
+    radial-gradient(ellipse 75% 120% at 0% 0%, oklch(0.90 0.17 128 / 0.22), transparent 68%),
+    radial-gradient(ellipse 65% 100% at 100% 100%, oklch(0.82 0.07 190 / 0.2), transparent 72%),
+    linear-gradient(135deg, var(--card), oklch(0.952 0.028 145));
+  box-shadow: var(--shadow-soft);
+}
+:root.dark .cta-band {
+  --cta-fg: oklch(0.96 0.008 95);
+  --cta-strong: oklch(0.98 0.006 95);
+  --cta-muted: oklch(0.82 0.012 150);
+  --cta-accent: oklch(0.90 0.17 128);
+  --cta-ring: oklch(1 0 0 / 0.06);
+  --cta-edge: oklch(0.90 0.17 128 / 0.5);
+  --amb-sweep: oklch(0.9 0.17 128 / 0.26);
+  border-color: oklch(0.34 0.025 155 / 0.45);
+  background:
+    radial-gradient(ellipse 75% 120% at 0% 0%, oklch(0.9 0.17 128 / 0.16), transparent 68%),
+    radial-gradient(ellipse 65% 100% at 100% 100%, oklch(0.62 0.09 205 / 0.12), transparent 72%),
+    oklch(0.235 0.035 155);
+  box-shadow: 0 24px 60px -38px oklch(0.18 0.025 155 / 0.55);
+}
+.cta-band::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  right: -9rem;
+  bottom: -17rem;
+  width: 34rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 3.2rem, var(--cta-ring) 3.2rem calc(3.2rem + 1px));
+  -webkit-mask-image: radial-gradient(circle, #000 25%, transparent 70%);
+  mask-image: radial-gradient(circle, #000 25%, transparent 70%);
+}
+.cta-band::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cta-edge), transparent);
+}
+.cta-band-accent { color: var(--cta-accent); }
+.cta-band-text { color: var(--cta-muted); }
+.cta-band-strong { color: var(--cta-strong); }
+
+/* CTA band: a light bar crosses in about 1.5s, then rests until the next loop (8.2s). The layer is
+   3x the band wide so the percentages in the keyframes scale with the band; the bar starts and ends
+   fully outside it, even skewed. */
+.cta-sweep {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -100%;
+  width: 300%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent calc(50% - 70px), var(--amb-sweep) 50%, transparent calc(50% + 70px));
+  transform: translateX(-37%) skewX(-24deg);
+  will-change: transform;
+  animation: amb-sweep 8.2s ease-out infinite;
+}
+@keyframes amb-sweep {
+  0% { transform: translateX(-37%) skewX(-24deg); }
+  18%, 100% { transform: translateX(37%) skewX(-24deg); }
+}
+
+/* The Reviews and package variants set their own animation with a more specific selector, so the phone and
+   reduced-motion limits name them too (and sit after them): without that, they kept moving on phones and with
+   "reduce motion" on. */
+@media (width < 768px) {
+  .ambient-glow-a,
+  .ambient-glow-b,
+  .ambient-grid { animation: none; will-change: auto; }
+  .ambient-glows--proof .ambient-glow,
+  .ambient-glows--package .ambient-glow { animation: none; will-change: auto; }
+  /* The band is tall and narrow on phones: broad, flat washes instead of two round spots. */
+  .ambient-glows--package .ambient-glow-a { width: 140%; height: 62%; left: -30%; top: 6%; }
+  .ambient-glows--package .ambient-glow-b { width: 140%; height: 62%; right: -30%; top: auto; bottom: 4%; }
+  .ambient-glows--package .ambient-glow-c { width: 90%; height: 44%; left: 5%; top: 30%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-glow,
+  .ambient-grid,
+  .ambient-glows--proof .ambient-glow,
+  .ambient-glows--package .ambient-glow { animation: none; will-change: auto; }
+  .cta-sweep { display: none; }
+}
+
+/* The hero glows sit behind the portrait; on white they pooled green and blue around it. Keep them lighter in the light theme. */
+:root:not(.dark) .hero-backdrop .ambient-glow-a { opacity: 0.6; }
+:root:not(.dark) .hero-backdrop .ambient-glow-b { opacity: 0.35; }
+
+
+/* ===== Hero portrait: one transparent cut-out for both themes =====
+   One mask per theme, used at every breakpoint (phones, tablet and desktop alike): there is no
+   breakpoint-specific override, so the portrait blends the same way at every width.
+   The photo is a head-and-shoulders cut-out with a black suit. A black edge that fades through partial
+   opacity reads as grey smoke on a light canvas, so the blend is one smooth round fade that only starts
+   below the shoulders: the face, hair and shoulders stay fully clear and the suit dissolves downwards
+   and rounds off from the shoulder tips. Light keeps ~85% of the frame clear, dark ~80%. Only the mask
+   changes; the photo is never filtered. The mask is in element coordinates, so every breakpoint shares it.
+   The second layer (intersected, see mask-composite on .hero-background-photo) only softens the last 5% at
+   each side, where the cropped box would otherwise leave a short vertical edge at the shoulder tips. */
+:root:not(.dark) {
+  --hero-portrait-mask: radial-gradient(ellipse 80% 64% at 50% 36%,
+    #000 0%, #000 76.0%,
+    rgb(0 0 0 / 0.957) 79.0%,
+    rgb(0 0 0 / 0.844) 82.0%,
+    rgb(0 0 0 / 0.684) 85.0%,
+    rgb(0 0 0 / 0.500) 88.0%,
+    rgb(0 0 0 / 0.316) 91.0%,
+    rgb(0 0 0 / 0.156) 94.0%,
+    rgb(0 0 0 / 0.043) 97.0%,
+    transparent 100.0%),
+    linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+:root.dark {
+  --hero-portrait-mask: radial-gradient(ellipse 80% 64% at 50% 36%,
+    #000 0%, #000 68.0%,
+    rgb(0 0 0 / 0.957) 72.0%,
+    rgb(0 0 0 / 0.844) 76.0%,
+    rgb(0 0 0 / 0.684) 80.0%,
+    rgb(0 0 0 / 0.500) 84.0%,
+    rgb(0 0 0 / 0.316) 88.0%,
+    rgb(0 0 0 / 0.156) 92.0%,
+    rgb(0 0 0 / 0.043) 96.0%,
+    transparent 100.0%),
+    linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+:root:not(.dark) .hero-background-photo,
+:root.dark .hero-background-photo {
+  -webkit-mask-image: var(--hero-portrait-mask);
+  mask-image: var(--hero-portrait-mask);
+}
+/* On phones the portrait is a square so the whole bust shows and the fade starts at the shoulders at every width. */
+@media (width < 768px) {
+  :root { --hero-mobile-photo-height: min(100vw, 34rem); }
+  .hero-background-photo,
+  :root.dark .hero-background-photo,
+  :root:not(.dark) .hero-background-photo {
+    width: var(--hero-mobile-photo-height);
+  }
+}
+/* Dark theme: a soft green light behind the head separates black hair and suit from the dark canvas.
+   It is CSS behind the photo, not an effect on it. */
+:root.dark .hero-photo-stage::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: var(--page-gutter);
+  width: 46%;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 55% at 50% 38%, oklch(0.45 0.09 150 / 0.5), transparent 70%);
+}
+@media (width < 768px) {
+  :root.dark .hero-photo-stage::before {
+    top: 0;
+    bottom: auto;
+    right: auto;
+    left: 50%;
+    width: var(--hero-mobile-photo-height);
+    height: var(--hero-mobile-photo-height);
+    transform: translateX(-50%);
+  }
+}
+/* Tablet: the glow follows the portrait box (same width, same aspect ratio, same bottom edge). */
+@media (min-width: 768px) and (width < 1024px) {
+  :root.dark .hero-photo-stage::before {
+    top: auto;
+    bottom: 0;
+    width: 46%;
+    height: auto;
+    aspect-ratio: 471 / 544;
+  }
+}
+/* Compact tablet: the portrait box is frozen (see the hero rules above), so the glow is too. */
+@media (min-width: 768px) and (width < 904px) {
+  :root.dark .hero-photo-stage::before {
+    width: calc(30rem * 471 / 544);
+    height: 30rem;
+  }
+}
+
+/* E-commerce Service Package page: the floating cards of the hero illustration drift gently up and down. */
+@keyframes bundle-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+.bundle-float { animation: bundle-float 5.5s ease-in-out infinite alternate; }
+.bundle-float--late { animation-delay: -2.7s; }
+@media (prefers-reduced-motion: reduce) {
+  .bundle-float { animation: none; }
+}

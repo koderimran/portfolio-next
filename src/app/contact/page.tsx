@@ -1,0 +1,20 @@
+import type { Metadata } from "next";
+import { ID, breadcrumbId, breadcrumbJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
+import { ContactSection } from "@/components/ContactSection";
+import { JsonLd } from "@/components/JsonLd";
+
+export const metadata: Metadata = pageMetadata("/contact");
+
+const JSON_LD = [
+  webPageJsonLd("/contact", "ContactPage", { mainEntity: { "@id": ID.business }, breadcrumb: { "@id": breadcrumbId("/contact") } }),
+  breadcrumbJsonLd("/contact", "Contact"),
+];
+
+export default function ContactPage() {
+  return (
+    <>
+      <JsonLd data={JSON_LD} />
+      <ContactSection />
+    </>
+  );
+}

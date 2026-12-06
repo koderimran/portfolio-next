@@ -1,0 +1,63 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { PAGE_SEO } from "@/lib/seo";
+
+const ROOT = process.cwd();
+const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
+
+// The Next.js App Router matches a URL to a folder with a page.tsx. These checks stand in for the old
+// "matches a page for /" routing test: no page may fall back to the 404.
+describe("App structure", () => {
+  it("has a root layout, a 404 page and an error page", () => {
+    expect(existsSync(join(ROOT, "src/app/layout.tsx"))).toBe(true);
+    expect(existsSync(join(ROOT, "src/app/not-found.tsx"))).toBe(true);
+    expect(existsSync(join(ROOT, "src/app/error.tsx"))).toBe(true);
+    // An error boundary has to be a client component.
+    expect(read("src/app/error.tsx").startsWith('"use client"')).toBe(true);
+  });
+
+  it("has a page.tsx for every path in PAGE_SEO (the dynamic service pages share one file)", () => {
+    for (const path of Object.keys(PAGE_SEO)) {
+      const dir = path === "/" ? "" : path.startsWith("/services/") ? "services/[slug]" : path.slice(1);
+      expect(existsSync(join(ROOT, "src/app", dir, "page.tsx")), path).toBe(true);
+    }
+  });
+
+  it("gives every page its own metadata, and the root layout the site-wide defaults", () => {
+    for (const path of Object.keys(PAGE_SEO)) {
+      if (path.startsWith("/services/")) continue;
+      const dir = path === "/" ? "" : path.slice(1);
+      expect(read(join("src/app", dir, "page.tsx")), path).toContain("export const metadata");
+    }
+    expect(read("src/app/services/[slug]/page.tsx")).toContain("export async function generateMetadata");
+    expect(read("src/app/layout.tsx")).toContain("export const metadata = rootMetadata()");
+  });
+
+  it("marks only the files that need the browser as client components", () => {
+    for (const file of ["SiteChrome", "ThemeProvider", "Reveal", "ContactSection", "Sections"]) {
+      expect(read(`src/components/${file}.tsx`).startsWith('"use client"'), file).toBe(true);
+    }
+    // These stay server components: plain markup, no state or effects.
+    for (const file of ["Portrait", "Ambient", "BundleVisuals", "HomeServices", "HomePackage", "JsonLd"]) {
+      expect(read(`src/components/${file}.tsx`).startsWith('"use client"'), file).toBe(false);
+    }
+  });
+
+  it("reads shared data from plain modules, never from a file marked \"use client\"", () => {
+    // A server component cannot read a value exported from a client file, only render its components.
+    // So the data tables of the service pages live in src/lib, not in Sections.tsx.
+    expect(read("src/lib/service-content.ts").startsWith('"use client"')).toBe(false);
+    expect(read("src/components/Sections.tsx")).not.toContain("export const SERVICE_");
+    expect(read("src/app/services/[slug]/page.tsx")).toContain('@/lib/service-content"');
+  });
+
+  it("exports only what Next.js allows from a page file", () => {
+    const allowed = new Set(["default", "metadata", "generateMetadata", "generateStaticParams", "dynamicParams"]);
+    const pages = ["page.tsx", "about/page.tsx", "portfolio/page.tsx", "services/page.tsx", "services/[slug]/page.tsx", "contact/page.tsx", "ecommerce-service-package/page.tsx"];
+    for (const page of pages) {
+      const names = [...read(join("src/app", page)).matchAll(/^export (default|const|async function|function) ?(\w+)?/gm)].map((m) => (m[1] === "default" ? "default" : m[2]));
+      for (const name of names) expect(allowed.has(name), `${page}: export ${name}`).toBe(true);
+    }
+  });
+});

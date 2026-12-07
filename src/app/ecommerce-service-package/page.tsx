@@ -5,13 +5,15 @@ import { BUNDLE } from "@/lib/bundle";
 import { OFFER } from "@/lib/offer";
 import { SITE } from "@/lib/site";
 import { ID, bundleJsonLd, breadcrumbId, breadcrumbJsonLd, faqPageJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
-import { Faq, SectionHead, SectionIntro } from "@/components/Sections";
-import { CtaBand } from "@/components/SiteChrome";
-import { AmbientGlow, AmbientGrid } from "@/components/Ambient";
-import { Reveal } from "@/components/Reveal";
-import { Portrait } from "@/components/Portrait";
-import { AdsVisual, AuditVisual, BundleHeroVisual, RedesignVisual, TrackingVisual } from "@/components/BundleVisuals";
-import { JsonLd } from "@/components/JsonLd";
+import { Faq } from "@/components/sections/Faq";
+import { SectionHead } from "@/components/sections/SectionHead";
+import { SectionIntro } from "@/components/sections/SectionIntro";
+import { CtaBand } from "@/components/sections/CtaBand";
+import { AmbientGlow, AmbientGrid } from "@/components/ui/Ambient";
+import { Reveal } from "@/components/ui/Reveal";
+import { Portrait } from "@/components/ui/Portrait";
+import { AdsVisual, AuditVisual, BundleHeroVisual, RedesignVisual, TrackingVisual } from "@/components/ui/BundleVisuals";
+import { JsonLd } from "@/components/ui/JsonLd";
 
 export const metadata: Metadata = pageMetadata("/ecommerce-service-package");
 

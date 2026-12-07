@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor, cleanup } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { ThemeProvider, useTheme } from "@/components/ThemeProvider";
+import { ThemeProvider, useTheme } from "@/components/layout/ThemeProvider";
 
 function Switch() {
   const { theme, toggleTheme } = useTheme();

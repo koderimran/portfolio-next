@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Sparkles, Wallet, ShieldCheck } from "lucide-react";
 import { SERVICES } from "@/lib/site";
 import { servicePage } from "@/lib/service-pages";
-import { Reveal } from "@/components/Reveal";
+import { Reveal } from "@/components/ui/Reveal";
 
 export function HomeServices() {
   return (

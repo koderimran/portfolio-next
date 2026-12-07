@@ -3,11 +3,11 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { WORKS, DEMO_STATS, SHOW_DEMO_BADGE } from "@/lib/site";
 import { breadcrumbId, breadcrumbJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
-import { Reveal } from "@/components/Reveal";
-import { Reviews } from "@/components/Sections";
-import { CtaBand } from "@/components/SiteChrome";
-import { AmbientGlow } from "@/components/Ambient";
-import { JsonLd } from "@/components/JsonLd";
+import { Reveal } from "@/components/ui/Reveal";
+import { Reviews } from "@/components/sections/Reviews";
+import { CtaBand } from "@/components/sections/CtaBand";
+import { AmbientGlow } from "@/components/ui/Ambient";
+import { JsonLd } from "@/components/ui/JsonLd";
 
 export const metadata: Metadata = pageMetadata("/portfolio");
 

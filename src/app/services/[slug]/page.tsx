@@ -8,13 +8,15 @@ import { BUNDLE } from "@/lib/bundle";
 import { servicePage, type ServicePage } from "@/lib/service-pages";
 import { SERVICES, SITE, type Service } from "@/lib/site";
 import { breadcrumbId, breadcrumbJsonLd, faqPageJsonLd, pageMetadata, serviceId, serviceJsonLd, servicePath, webPageJsonLd } from "@/lib/seo";
-import { Faq, SectionHead, SectionIntro } from "@/components/Sections";
+import { Faq } from "@/components/sections/Faq";
+import { SectionHead } from "@/components/sections/SectionHead";
+import { SectionIntro } from "@/components/sections/SectionIntro";
 import { SERVICE_PACKAGES, SERVICE_PROCESSES } from "@/lib/service-content";
-import { CtaBand } from "@/components/SiteChrome";
-import { AmbientGlow, AmbientGrid } from "@/components/Ambient";
-import { Reveal } from "@/components/Reveal";
-import { AdsVisual, RedesignVisual, TrackingVisual, WebsiteVisual } from "@/components/BundleVisuals";
-import { JsonLd } from "@/components/JsonLd";
+import { CtaBand } from "@/components/sections/CtaBand";
+import { AmbientGlow, AmbientGrid } from "@/components/ui/Ambient";
+import { Reveal } from "@/components/ui/Reveal";
+import { AdsVisual, RedesignVisual, TrackingVisual, WebsiteVisual } from "@/components/ui/BundleVisuals";
+import { JsonLd } from "@/components/ui/JsonLd";
 
 type Params = { slug: string };
 

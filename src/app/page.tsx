@@ -2,14 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ID, faqPageJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
-import { SectionHead, SectionIntro, WorkGrid, Reviews, Process, Faq } from "@/components/Sections";
-import { HomeServices } from "@/components/HomeServices";
-import { HomePackage } from "@/components/HomePackage";
-import { Reveal } from "@/components/Reveal";
-import { CtaBand } from "@/components/SiteChrome";
-import { AmbientGlow, AmbientGrid } from "@/components/Ambient";
-import { Portrait } from "@/components/Portrait";
-import { JsonLd } from "@/components/JsonLd";
+import { SectionHead } from "@/components/sections/SectionHead";
+import { SectionIntro } from "@/components/sections/SectionIntro";
+import { WorkGrid } from "@/components/sections/WorkGrid";
+import { Reviews } from "@/components/sections/Reviews";
+import { Process } from "@/components/sections/Process";
+import { Faq } from "@/components/sections/Faq";
+import { HomeServices } from "@/components/sections/HomeServices";
+import { HomePackage } from "@/components/sections/HomePackage";
+import { Reveal } from "@/components/ui/Reveal";
+import { CtaBand } from "@/components/sections/CtaBand";
+import { AmbientGlow, AmbientGrid } from "@/components/ui/Ambient";
+import { Portrait } from "@/components/ui/Portrait";
+import { JsonLd } from "@/components/ui/JsonLd";
 
 export const metadata: Metadata = pageMetadata("/");
 

@@ -3,10 +3,13 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { BUNDLE } from "@/lib/bundle";
 import { breadcrumbId, breadcrumbJsonLd, pageMetadata, servicesJsonLd, webPageJsonLd } from "@/lib/seo";
-import { PageHero, ServiceGrid, Process, SectionHead } from "@/components/Sections";
-import { CtaBand } from "@/components/SiteChrome";
-import { AmbientGrid } from "@/components/Ambient";
-import { JsonLd } from "@/components/JsonLd";
+import { PageHero } from "@/components/sections/PageHero";
+import { ServiceGrid } from "@/components/sections/ServiceGrid";
+import { Process } from "@/components/sections/Process";
+import { SectionHead } from "@/components/sections/SectionHead";
+import { CtaBand } from "@/components/sections/CtaBand";
+import { AmbientGrid } from "@/components/ui/Ambient";
+import { JsonLd } from "@/components/ui/JsonLd";
 
 export const metadata: Metadata = pageMetadata("/services");
 

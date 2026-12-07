@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { SITE } from "@/lib/site";
 import { ID, breadcrumbId, breadcrumbJsonLd, faqPageJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
-import { SectionHead, Faq } from "@/components/Sections";
-import { CtaBand } from "@/components/SiteChrome";
-import { AmbientGlow } from "@/components/Ambient";
-import { Reveal } from "@/components/Reveal";
-import { Portrait } from "@/components/Portrait";
-import { JsonLd } from "@/components/JsonLd";
+import { SectionHead } from "@/components/sections/SectionHead";
+import { Faq } from "@/components/sections/Faq";
+import { CtaBand } from "@/components/sections/CtaBand";
+import { AmbientGlow } from "@/components/ui/Ambient";
+import { Reveal } from "@/components/ui/Reveal";
+import { Portrait } from "@/components/ui/Portrait";
+import { JsonLd } from "@/components/ui/JsonLd";
 
 export const metadata: Metadata = pageMetadata("/about", { ogType: "profile" });
 

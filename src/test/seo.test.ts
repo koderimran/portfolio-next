@@ -127,7 +127,7 @@ describe("E-commerce Service Package", () => {
 
     expect(services).toContain("href={BUNDLE.path}");
     expect(services).not.toMatch(/Dialog|Modal/);
-    expect(existsSync(join(ROOT, "src/components/BundleModal.tsx"))).toBe(false);
+    expect(existsSync(join(ROOT, "src/components/sections/BundleModal.tsx"))).toBe(false);
   });
 
   it("has exactly one h1", () => {
@@ -198,11 +198,11 @@ describe("Service pages", () => {
   it("is linked from the home cards, the footer and the Services page, and the menu keeps /services", () => {
     const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
 
-    expect(read("src/components/HomeServices.tsx")).toContain("href={`/services/${");
-    expect(read("src/components/SiteChrome.tsx")).toContain("href={`/services/${");
-    expect(read("src/components/Sections.tsx")).toContain("href={`/services/${");
-    expect(read("src/components/SiteChrome.tsx")).toContain('{ to: "/services", label: "Services" }');
-    expect(read("src/components/HomeServices.tsx")).not.toContain("/services#service-");
+    expect(read("src/components/sections/HomeServices.tsx")).toContain("href={`/services/${");
+    expect(read("src/components/layout/Footer.tsx")).toContain("href={`/services/${");
+    expect(read("src/components/sections/ServiceGrid.tsx")).toContain("href={`/services/${");
+    expect(read("src/components/layout/Header.tsx")).toContain('{ to: "/services", label: "Services" }');
+    expect(read("src/components/sections/HomeServices.tsx")).not.toContain("/services#service-");
   });
 });
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ID, breadcrumbId, breadcrumbJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
-import { ContactSection } from "@/components/ContactSection";
-import { JsonLd } from "@/components/JsonLd";
+import { ContactSection } from "@/components/sections/ContactSection";
+import { JsonLd } from "@/components/ui/JsonLd";
 
 export const metadata: Metadata = pageMetadata("/contact");
 

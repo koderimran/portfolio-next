@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 import { SITE } from "@/lib/site";
-import { AmbientGlow } from "@/components/Ambient";
+import { AmbientGlow } from "@/components/ui/Ambient";
 
 const NEEDS = ["Google Ads", "GA4 / Tracking", "Shopify store", "WordPress / WooCommerce", "Not sure yet"];
 

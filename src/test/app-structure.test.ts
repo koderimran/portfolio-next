@@ -35,20 +35,42 @@ describe("App structure", () => {
   });
 
   it("marks only the files that need the browser as client components", () => {
-    for (const file of ["SiteChrome", "ThemeProvider", "Reveal", "ContactSection", "Sections"]) {
+    for (const file of [
+      "layout/Header",
+      "layout/Footer",
+      "layout/ThemeProvider",
+      "ui/Reveal",
+      "sections/ContactSection",
+      "sections/ServiceGrid",
+      "sections/WorkGrid",
+      "sections/Process",
+    ]) {
       expect(read(`src/components/${file}.tsx`).startsWith('"use client"'), file).toBe(true);
     }
-    // These stay server components: plain markup, no state or effects.
-    for (const file of ["Portrait", "Ambient", "BundleVisuals", "HomeServices", "HomePackage", "JsonLd"]) {
+    // These stay server components: plain markup, no state, effects or event handlers.
+    for (const file of [
+      "ui/Portrait",
+      "ui/Ambient",
+      "ui/BundleVisuals",
+      "ui/JsonLd",
+      "sections/CtaBand",
+      "sections/Faq",
+      "sections/HomePackage",
+      "sections/HomeServices",
+      "sections/PageHero",
+      "sections/Reviews",
+      "sections/SectionHead",
+      "sections/SectionIntro",
+    ]) {
       expect(read(`src/components/${file}.tsx`).startsWith('"use client"'), file).toBe(false);
     }
   });
 
   it("reads shared data from plain modules, never from a file marked \"use client\"", () => {
     // A server component cannot read a value exported from a client file, only render its components.
-    // So the data tables of the service pages live in src/lib, not in Sections.tsx.
+    // So the data tables of the service pages live in src/lib, not in ServiceGrid.tsx.
     expect(read("src/lib/service-content.ts").startsWith('"use client"')).toBe(false);
-    expect(read("src/components/Sections.tsx")).not.toContain("export const SERVICE_");
+    expect(read("src/components/sections/ServiceGrid.tsx")).not.toContain("export const SERVICE_");
     expect(read("src/app/services/[slug]/page.tsx")).toContain('@/lib/service-content"');
   });
 

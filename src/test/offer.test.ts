@@ -33,7 +33,7 @@ describe("Package offer", () => {
     // The component is the section itself (full width), not a card inside a boxed section.
     expect(home).not.toMatch(/<section[^>]*container-page[^>]*>\s*<HomePackage \/>/);
 
-    const component = read("src/components/HomePackage.tsx");
+    const component = read("src/components/sections/HomePackage.tsx");
     expect(component).toContain("href={BUNDLE.path}");
     // One primary button in the section.
     expect(component.match(/btn-signal/g)?.length).toBe(1);
@@ -63,7 +63,7 @@ describe("Package offer", () => {
   });
 
   it("does not repeat the offer box or the two notes in the home band", () => {
-    const component = read("src/components/HomePackage.tsx");
+    const component = read("src/components/sections/HomePackage.tsx");
 
     expect(component).not.toContain("OFFER.headline");
     expect(component).not.toContain("OFFER.fineprint");
@@ -73,7 +73,7 @@ describe("Package offer", () => {
   });
 
   it("replaced the old ticket banner: no HomeOffer component and no ticket styles are left", () => {
-    expect(existsSync(join(ROOT, "src/components/HomeOffer.tsx"))).toBe(false);
+    expect(existsSync(join(ROOT, "src/components/sections/HomeOffer.tsx"))).toBe(false);
     expect(read("src/app/page.tsx")).not.toContain("HomeOffer");
     expect(read("src/app/globals.css")).not.toContain("offer-ticket");
   });

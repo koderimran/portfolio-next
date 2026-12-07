@@ -2,8 +2,8 @@ import Link from "next/link";
 import { ArrowRight, BadgePercent, BarChart3, LayoutTemplate, Megaphone } from "lucide-react";
 import { BUNDLE } from "@/lib/bundle";
 import { OFFER } from "@/lib/offer";
-import { Reveal } from "@/components/Reveal";
-import { AmbientGlow } from "@/components/Ambient";
+import { Reveal } from "@/components/ui/Reveal";
+import { AmbientGlow } from "@/components/ui/Ambient";
 
 const PART_ICONS = { redesign: LayoutTemplate, tracking: BarChart3, ads: Megaphone } as const;
 

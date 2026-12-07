@@ -6,9 +6,7 @@ const ROOT = process.cwd();
 const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
 
 describe("Closing call-to-action band", () => {
-  const chrome = read("src/components/SiteChrome.tsx");
-  const start = chrome.indexOf("export function CtaBand");
-  const band = chrome.slice(start, chrome.indexOf("export function Footer"));
+  const band = read("src/components/sections/CtaBand.tsx");
   const css = read("src/app/globals.css");
 
   it("keeps its wording and one primary button", () => {

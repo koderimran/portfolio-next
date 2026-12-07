@@ -6,7 +6,7 @@ const ROOT = process.cwd();
 const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
 
 describe("Footer", () => {
-  const chrome = read("src/components/SiteChrome.tsx");
+  const chrome = read("src/components/layout/Footer.tsx");
   const footer = chrome.slice(chrome.indexOf("export function Footer"));
   const css = read("src/app/globals.css");
 

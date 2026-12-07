@@ -34,11 +34,33 @@ describe("Footer", () => {
     expect(words).toContain('{" "}');
   });
 
-  it("has two link columns, Services and Contact, and no Pages column", () => {
-    expect(footer).toContain(">Services</p>");
-    expect(footer).toContain(">Contact</p>");
+  it("has three link columns in the order Contact, Services, Social, and no Pages column", () => {
+    const contact = footer.indexOf(">Contact</p>");
+    const services = footer.indexOf(">Services</p>");
+    const social = footer.indexOf(">Social</p>");
+    expect(contact).toBeGreaterThan(-1);
+    expect(contact).toBeLessThan(services);
+    expect(services).toBeLessThan(social);
     expect(footer).not.toContain(">Pages</p>");
     expect(footer).not.toContain("FOOTER_PAGES");
+  });
+
+  it("puts the social links in the bottom columns only (no pills in the intro), each with an icon", () => {
+    expect(footer.match(/SITE\.socials\.map/g)?.length).toBe(1);
+    expect(footer.indexOf("SITE.socials.map")).toBeGreaterThan(footer.indexOf(">Social</p>"));
+    expect(footer).toContain("<SocialIcon label={s.label} />");
+    expect(footer).not.toContain("rounded-full");
+    // Every network in SITE.socials has its own mark, so none falls back to the globe.
+    const marks = chrome.slice(chrome.indexOf("const SOCIAL_MARKS"), chrome.indexOf("function SocialIcon"));
+    for (const label of ["LinkedIn", "Facebook", "Instagram", "X"]) expect(marks).toContain(`${label}:`);
+  });
+
+  it("puts an icon in front of the email, the phone and the location", () => {
+    expect(footer).toContain("<Mail className=\"footer-icon\"");
+    expect(footer).toContain("<Phone className=\"footer-icon\"");
+    expect(footer).toContain("<MapPin className=\"footer-icon\"");
+    // The icons are decoration: the text beside them carries the meaning.
+    expect(footer.match(/footer-icon[^>]*aria-hidden="true"/g)?.length).toBe(3);
   });
 
   it("draws both hairlines (above the link columns and above the copyright line) across the full width, not inside the container", () => {
@@ -89,9 +111,10 @@ describe("Footer", () => {
     expect(css).toContain(".footer-brand > .fb-axis {");
   });
 
-  it("nudges only the plain footer links on hover, not the pills or the button", () => {
+  it("nudges only the footer links on hover, not the button", () => {
     expect(css).toContain("footer .footer-link:hover");
     expect(footer).toContain("footer-link");
-    expect(footer).not.toMatch(/rounded-full[^"]*footer-link/);
+    expect(footer).not.toMatch(/Back to top[\s\S]{0,40}footer-link/);
+    expect(footer).not.toMatch(/footer-link[^>]*>\s*Back to top/);
   });
 });

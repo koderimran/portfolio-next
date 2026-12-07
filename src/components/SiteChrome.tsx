@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { Menu, X, Sun, Moon, ArrowUpRight, ArrowRight, ArrowUp } from "lucide-react";
+import { Menu, X, Sun, Moon, ArrowUpRight, ArrowRight, ArrowUp, Mail, Phone, MapPin, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SITE, SERVICES } from "@/lib/site";
 import { BUNDLE } from "@/lib/bundle";
@@ -194,6 +194,54 @@ export function CtaBand({
 }
 
 /**
+ * The marks of the social networks, drawn here on the same 24px grid with the same 2px round strokes as the lucide
+ * icons (lucide-react no longer ships brand icons from version 1, so they are not imported). Keyed by the `label` in
+ * `SITE.socials`; a network without a mark here gets a globe.
+ */
+const SOCIAL_MARKS: Record<string, ReactNode> = {
+  LinkedIn: (
+    <>
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </>
+  ),
+  Facebook: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />,
+  Instagram: (
+    <>
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </>
+  ),
+  X: (
+    <>
+      <path d="M4 4l11.733 16H20L8.267 4z" />
+      <path d="M4 20l6.768-6.768m2.46-2.46L20 4" />
+    </>
+  ),
+};
+
+function SocialIcon({ label }: { label: string }) {
+  const mark = SOCIAL_MARKS[label];
+  if (!mark) return <Globe className="footer-icon" aria-hidden="true" />;
+  return (
+    <svg
+      className="footer-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {mark}
+    </svg>
+  );
+}
+
+/**
  * The brand name for the footer's big line, split into its words so the first ("Koder") and the rest ("Imran") can
  * take the two colours of the logo. The words are joined by a real space, so the text still reads "Koder Imran".
  */
@@ -227,20 +275,6 @@ export function Footer() {
           <p className="text-sm leading-relaxed text-muted-foreground md:text-base">
             {SITE.name} — {SITE.role}. Helping e-commerce brands and service businesses grow with measurable results.
           </p>
-          <ul className="mt-6 flex flex-wrap justify-center gap-1.5">
-            {SITE.socials.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer me"
-                  className="inline-flex items-center rounded-full border bg-card/70 px-3 py-1.5 text-[0.8125rem] font-semibold text-foreground hover:bg-accent"
-                >
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
 
@@ -249,8 +283,29 @@ export function Footer() {
         <div className="container-page">
           <nav
             aria-label="Footer"
-            className="mx-auto grid max-w-3xl gap-10 pb-12 pt-10 text-sm sm:grid-cols-[1.35fr_1fr]"
+            className="mx-auto grid max-w-4xl gap-10 pb-12 pt-10 text-sm md:grid-cols-[1.05fr_1.35fr_0.7fr] md:gap-6 lg:gap-12"
           >
+            <div>
+              <p className="eyebrow mb-4">Contact</p>
+              <ul className="space-y-3 text-muted-foreground">
+                <li>
+                  <a href={`mailto:${SITE.email}`} className="footer-link footer-row">
+                    <Mail className="footer-icon" aria-hidden="true" />
+                    <span className="min-w-0 break-all">{SITE.email}</span>
+                  </a>
+                </li>
+                <li>
+                  <a href={`tel:${SITE.phone}`} className="footer-link footer-row">
+                    <Phone className="footer-icon" aria-hidden="true" />
+                    <span>{SITE.phone}</span>
+                  </a>
+                </li>
+                <li className="footer-row">
+                  <MapPin className="footer-icon" aria-hidden="true" />
+                  <span>{SITE.location}</span>
+                </li>
+              </ul>
+            </div>
             <div>
               <p className="eyebrow mb-4">Services</p>
               <ul className="space-y-3 text-muted-foreground">
@@ -261,11 +316,16 @@ export function Footer() {
               </ul>
             </div>
             <div>
-              <p className="eyebrow mb-4">Contact</p>
+              <p className="eyebrow mb-4">Social</p>
               <ul className="space-y-3 text-muted-foreground">
-                <li><a href={`mailto:${SITE.email}`} className="footer-link">{SITE.email}</a></li>
-                <li><a href={`tel:${SITE.phone}`} className="footer-link">{SITE.phone}</a></li>
-                <li>{SITE.location}</li>
+                {SITE.socials.map((s) => (
+                  <li key={s.label}>
+                    <a href={s.href} target="_blank" rel="noopener noreferrer me" className="footer-link footer-row">
+                      <SocialIcon label={s.label} />
+                      <span>{s.label}</span>
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
           </nav>

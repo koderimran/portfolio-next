@@ -936,6 +936,21 @@ footer a:hover {
 footer .footer-link:hover {
   padding-left: 4px;
 }
+/* A footer list row with an icon in front (Contact and Social): the icon in the accent colour, the text beside it. */
+.footer-row {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+.footer-icon {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  color: oklch(0.36 0.105 140);
+}
+:root.dark .footer-icon {
+  color: var(--signal);
+}
 
 /* Footer brand name (Footer in SiteChrome.tsx): the first thing in the footer, the brand name set as one full-width
    line. Its box is a size container, so the font size is a share of the box width (cqw) and the name runs edge to

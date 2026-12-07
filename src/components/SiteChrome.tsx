@@ -154,8 +154,9 @@ export function Header() {
 /**
  * The closing call-to-action band. The wording can be changed per page; the defaults are the site-wide text.
  * `lead` is the first line of the heading, `accent` the second (green serif italic), `button` the label.
- * Its look is the `.cta-band` class in styles.css: a light sage card in the light theme (soft lime and teal glow,
- * faint rings, a light bar that sweeps across), the deep green card in the dark theme.
+ * Its look is the `.cta-band` class in globals.css: a light sage card in the light theme, the deep green card in the
+ * dark theme. From 1024px it is split in two by a hairline: the proposal (heading) on the left, the offer (text and
+ * the one button) on the right. The button is the source of the signal rings (`.cta-signal`).
  */
 export function CtaBand({
   lead = "Power Your Business Growth with",
@@ -168,26 +169,46 @@ export function CtaBand({
 } = {}) {
   return (
     <section className="container-page pt-12 pb-20">
-      <Reveal className="cta-band relative isolate overflow-hidden rounded-3xl px-5 py-9 sm:px-8 sm:py-12 md:px-14 md:py-14">
-        <span className="cta-sweep" aria-hidden="true" />
-        <div className="relative z-10 grid min-w-0 items-center gap-6 sm:gap-8 md:grid-cols-[1.5fr_1fr]">
-          <div>
+      <Reveal className="cta-band relative isolate overflow-hidden rounded-3xl">
+        <div className="relative z-10 grid min-w-0 lg:grid-cols-[1.35fr_1fr]">
+          <div className="px-5 py-9 sm:px-8 sm:py-12 md:px-14 md:py-14 lg:flex lg:items-center">
             <h2 className="text-reveal w-full text-3xl font-bold md:text-4xl lg:text-5xl">
               <span className="block">{lead}</span>
               <span className="cta-band-accent font-serif font-medium italic">{accent}</span>
             </h2>
-            <p className="cta-band-text text-reveal mt-4 md:max-w-xl">
+          </div>
+          <div className="cta-band-offer flex min-w-0 flex-col gap-6 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between md:gap-10 md:px-14 md:py-10 lg:flex-col lg:items-start lg:justify-center lg:gap-7 lg:px-12 lg:py-14">
+            <p className="cta-band-text text-reveal md:max-w-md">
               <strong className="cta-band-strong font-bold">Free 30-Minute Audit</strong> of your website, tracking or Google Ads account — with clear recommendations to help you move forward.
             </p>
-          </div>
-          <div className="flex flex-col gap-3 md:items-end">
-            <Link href="/contact" className="btn btn-lg btn-signal text-center">
-              {button} <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
-            </Link>
+            <div className="cta-signal md:shrink-0">
+              <Link href="/contact" className="btn btn-lg btn-signal text-center">
+                {button} <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </Reveal>
     </section>
+  );
+}
+
+/**
+ * The brand name for the footer's big line, split into its words so the first ("Koder") and the rest ("Imran") can
+ * take the two colours of the logo. The words are joined by a real space, so the text still reads "Koder Imran".
+ */
+function BrandWords() {
+  const [first, ...rest] = SITE.brand.split(" ");
+  return (
+    <>
+      <span className="fb-a">{first}</span>
+      {rest.length > 0 && (
+        <>
+          {" "}
+          <span className="fb-b">{rest.join(" ")}</span>
+        </>
+      )}
+    </>
   );
 }
 
@@ -198,7 +219,8 @@ export function Footer() {
 
       <div className="container-page pt-14 md:pt-16">
         <p className="footer-brand">
-          <span>{SITE.brand}</span>
+          <span className="fb-fill"><BrandWords /></span>
+          <span className="fb-axis" aria-hidden="true" />
         </p>
 
         <div className="mx-auto mt-8 max-w-xl text-center md:mt-10">

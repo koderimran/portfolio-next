@@ -1,4 +1,4 @@
-import { SITE } from "@/lib/site";
+import { SITE } from "@/data/site";
 
 /**
  * The owner photo: one transparent cut-out, the same in every theme (the hero blends it per theme in CSS).

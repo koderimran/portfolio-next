@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { PAGE_SEO } from "@/lib/seo";
+import { PAGE_SEO } from "@/data/seo";
 
 const ROOT = process.cwd();
 const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
@@ -68,10 +68,10 @@ describe("App structure", () => {
 
   it("reads shared data from plain modules, never from a file marked \"use client\"", () => {
     // A server component cannot read a value exported from a client file, only render its components.
-    // So the data tables of the service pages live in src/lib, not in ServiceGrid.tsx.
-    expect(read("src/lib/service-content.ts").startsWith('"use client"')).toBe(false);
+    // So the data tables of the service pages live in src/data, not in ServiceGrid.tsx.
+    expect(read("src/data/services.ts").startsWith('"use client"')).toBe(false);
     expect(read("src/components/sections/ServiceGrid.tsx")).not.toContain("export const SERVICE_");
-    expect(read("src/app/services/[slug]/page.tsx")).toContain('@/lib/service-content"');
+    expect(read("src/app/services/[slug]/page.tsx")).toContain('@/data/services"');
   });
 
   it("exports only what Next.js allows from a page file", () => {

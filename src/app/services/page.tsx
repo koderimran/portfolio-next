@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { BUNDLE } from "@/lib/bundle";
+import { BUNDLE } from "@/data/ecommerce-service-package";
 import { breadcrumbId, breadcrumbJsonLd, pageMetadata, servicesJsonLd, webPageJsonLd } from "@/lib/seo";
 import { PageHero } from "@/components/sections/PageHero";
 import { ServiceGrid } from "@/components/sections/ServiceGrid";

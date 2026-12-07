@@ -4,8 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowUpRight, BarChart3, Megaphone, ShoppingBag, LayoutTemplate, Check, ListChecks, X } from "lucide-react";
-import { SERVICES } from "@/lib/site";
-import { SERVICE_PACKAGES } from "@/lib/service-content";
+import { SERVICES, SERVICE_PACKAGES } from "@/data/services";
 import { Reveal } from "@/components/ui/Reveal";
 
 const ICONS = [BarChart3, Megaphone, ShoppingBag, LayoutTemplate];

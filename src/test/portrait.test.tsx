@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor, cleanup } from "@testing-library/re
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { ThemeProvider, useTheme } from "@/components/layout/ThemeProvider";
 import { Portrait } from "@/components/ui/Portrait";
-import { SITE } from "@/lib/site";
+import { SITE } from "@/data/site";
 
 function Toggle() {
   const { theme, toggleTheme } = useTheme();

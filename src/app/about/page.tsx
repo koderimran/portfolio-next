@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE } from "@/lib/site";
+import { SITE } from "@/data/site";
 import { ID, breadcrumbId, breadcrumbJsonLd, faqPageJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { SectionHead } from "@/components/sections/SectionHead";
 import { Faq } from "@/components/sections/Faq";

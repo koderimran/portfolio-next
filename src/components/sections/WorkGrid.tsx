@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import { WORKS } from "@/lib/site";
+import { WORKS } from "@/data/portfolio";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function WorkGrid({ limit, featured = false }: { limit?: number; featured?: boolean }) {

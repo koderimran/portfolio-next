@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { SERVICES } from "@/lib/site";
-import { SERVICE_PROCESSES } from "@/lib/service-content";
+import { SERVICES, SERVICE_PROCESSES } from "@/data/services";
 
 const SERVICE_PROCESS_LABELS: Record<string, string> = {
   "web-analytics-tracking": "Analytics & Tracking",

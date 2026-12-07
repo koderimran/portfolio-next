@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, BadgePercent, BarChart3, LayoutTemplate, Megaphone } from "lucide-react";
-import { BUNDLE } from "@/lib/bundle";
-import { OFFER } from "@/lib/offer";
+import { BUNDLE } from "@/data/ecommerce-service-package";
+import { OFFER } from "@/data/offer";
 import { Reveal } from "@/components/ui/Reveal";
 import { AmbientGlow } from "@/components/ui/Ambient";
 

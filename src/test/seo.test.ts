@@ -1,10 +1,12 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { BUNDLE } from "@/lib/bundle";
-import { ID, PAGE_SEO, abs, breadcrumbJsonLd, bundleJsonLd, faqPageJsonLd, jsonLdScript, pageMetadata, serviceId, serviceJsonLd, servicePath, servicesJsonLd, siteJsonLd, type PagePath } from "@/lib/seo";
-import { SERVICE_PAGES } from "@/lib/service-pages";
-import { FAQS, SERVICES } from "@/lib/site";
+import { BUNDLE } from "@/data/ecommerce-service-package";
+import { ID, abs, breadcrumbJsonLd, bundleJsonLd, faqPageJsonLd, jsonLdScript, pageMetadata, serviceId, serviceJsonLd, servicePath, servicesJsonLd, siteJsonLd, type PagePath } from "@/lib/seo";
+import { PAGE_SEO } from "@/data/seo";
+import { SERVICE_PAGES } from "@/data/service-pages";
+import { FAQS } from "@/data/faq";
+import { SERVICES } from "@/data/services";
 
 const ROOT = process.cwd();
 const paths = Object.keys(PAGE_SEO) as PagePath[];

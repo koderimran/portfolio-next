@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BadgePercent, BarChart3, Check, Clock, Gauge, Globe, LayoutTemplate, MapPin, Megaphone, MousePointerClick, Rocket, Store, Target, Unplug, X } from "lucide-react";
-import { BUNDLE } from "@/lib/bundle";
-import { OFFER } from "@/lib/offer";
-import { SITE } from "@/lib/site";
+import { BUNDLE } from "@/data/ecommerce-service-package";
+import { OFFER } from "@/data/offer";
+import { SITE } from "@/data/site";
 import { ID, bundleJsonLd, breadcrumbId, breadcrumbJsonLd, faqPageJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { Faq } from "@/components/sections/Faq";
 import { SectionHead } from "@/components/sections/SectionHead";

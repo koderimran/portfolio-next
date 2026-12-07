@@ -944,43 +944,85 @@ footer .footer-link:hover {
    The text is pushed left by 0.022em (measured in the browser; the first glyph has a 0.04em left bearing) so the ink
    sits level on both edges. The optical size is pinned (opsz 96) so the ratio does not change with the font size.
    If the brand name changes, measure the new ratio.
-   The colour is one vertical gradient that runs from the bottom of the letters to the top: full colour at the
-   baseline (--fb-bottom), a lighter green or teal in the middle (--fb-mid), and at the top (--fb-top, with a low
-   alpha) the letters dissolve into whatever is behind them, so the name melts into the page background and the
-   ambient glows instead of standing on it as a solid block. Because the top stop is transparent and not a fixed
-   colour, it follows the background in both themes. Light theme uses deep greens so the base stays readable on the
-   near-white page; the dark theme uses lime and teal. The name itself stands still (the glows behind it move). */
+   The name is a lockup that echoes the logo: the first word ("Koder", .fb-a) in ink, the rest ("Imran", .fb-b) in
+   the logo's lime. Each word is coloured by one vertical gradient that runs from the bottom of the letters to the top:
+   full colour at the baseline (-bottom), a lighter tone in the middle (-mid), and at the top (-top, with a low alpha)
+   the letters dissolve into whatever is behind them, so the name melts into the page background and the ambient
+   glows. Because the top stop is transparent and not a fixed colour, it follows the background in both themes.
+   Under the baseline sits a fine ruler (.fb-axis, a chart axis: the site is about measuring). Do not outline the
+   letters with a CSS text stroke (the variable font has overlapping contours and the stroke draws them inside the
+   letters). The name itself stands still (the glows behind it move). */
 .footer-brand {
-  --fb-ratio: 4.975;
-  --fb-bottom: oklch(0.30 0.075 152);
-  --fb-mid: oklch(0.52 0.13 148);
-  --fb-top: oklch(0.70 0.17 130 / 0.1);
+  --fb-ratio: 4.976;
+  --fb-size: calc(100cqw / var(--fb-ratio));
+  --fb-a-bottom: oklch(0.17 0.035 160);
+  --fb-a-mid: oklch(0.36 0.055 158);
+  --fb-a-top: oklch(0.55 0.09 152 / 0.14);
+  --fb-b-bottom: oklch(0.48 0.16 143);
+  --fb-b-mid: oklch(0.76 0.22 130);
+  --fb-b-top: oklch(0.86 0.2 128 / 0.14);
+  --fb-axis: oklch(0.3 0.04 155 / 0.3);
   container-type: inline-size;
+  display: grid;
   overflow: hidden;
   user-select: none;
 }
 :root.dark .footer-brand {
-  --fb-bottom: oklch(0.90 0.17 128);
-  --fb-mid: oklch(0.78 0.13 160);
-  --fb-top: oklch(0.76 0.12 205 / 0.12);
+  --fb-a-bottom: oklch(0.98 0.006 95);
+  --fb-a-mid: oklch(0.8 0.02 150);
+  --fb-a-top: oklch(0.7 0.05 150 / 0.12);
+  --fb-b-bottom: oklch(0.92 0.2 130);
+  --fb-b-mid: oklch(0.78 0.18 140);
+  --fb-b-top: oklch(0.7 0.12 165 / 0.12);
+  --fb-axis: oklch(0.92 0.02 150 / 0.3);
 }
-.footer-brand > span {
+.footer-brand > .fb-fill {
+  grid-area: 1 / 1;
   display: block;
   white-space: nowrap;
-  margin-left: -0.022em;
+  margin-left: -0.0265em;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-optical-sizing: none;
   font-variation-settings: "opsz" 96;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
   line-height: 0.8;
   font-size: 20vw;
-  font-size: calc(100cqw / var(--fb-ratio));
-  color: var(--fb-mid);
-  background-image: linear-gradient(to top, var(--fb-bottom) 0%, var(--fb-mid) 52%, var(--fb-top) 100%);
+  font-size: var(--fb-size);
+}
+/* The words are inline-blocks so each gets its own gradient. A box ends at the advance of its last letter, which is
+   0.045em short of the ink (the tracking is negative), and the fill is transparent outside the box, so the padding
+   (undone by the negative margin) keeps the last letter whole. */
+.footer-brand .fb-a,
+.footer-brand .fb-b {
+  display: inline-block;
+  padding-right: 0.06em;
+  margin-right: -0.06em;
+}
+.footer-brand .fb-fill .fb-a,
+.footer-brand .fb-fill .fb-b {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+.footer-brand .fb-fill .fb-a {
+  color: var(--fb-a-mid);
+  background-image: linear-gradient(to top, var(--fb-a-bottom) 0%, var(--fb-a-mid) 52%, var(--fb-a-top) 100%);
+}
+.footer-brand .fb-fill .fb-b {
+  color: var(--fb-b-mid);
+  background-image: linear-gradient(to top, var(--fb-b-bottom) 0%, var(--fb-b-mid) 52%, var(--fb-b-top) 100%);
+}
+.footer-brand > .fb-axis {
+  grid-area: 2 / 1;
+  display: block;
+  height: 12px;
+  margin-top: calc(var(--fb-size) * 0.03);
+  background:
+    linear-gradient(var(--fb-axis), var(--fb-axis)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(var(--fb-axis), var(--fb-axis)) 100% 0 / 1px 12px no-repeat,
+    repeating-linear-gradient(90deg, var(--fb-axis) 0 1px, transparent 1px 60px) 0 0 / 100% 12px no-repeat,
+    repeating-linear-gradient(90deg, var(--fb-axis) 0 1px, transparent 1px 12px) 0 0 / 100% 6px no-repeat;
 }
 
 /* FAQ smooth open/close */
@@ -2426,15 +2468,14 @@ button {
 
 /* ===== Ambient background motion =====
    Slow, decorative layers behind the content: glows drift (Hero, page heroes, Reviews), a faint
-   grid slides (Process), a light bar sweeps across the CTA band. Only transform and opacity
-   animate. Phones keep just the hero breathe and the CTA sweep; reduced motion stops every loop. */
+   grid slides (Process), and a halo leaves the CTA button now and then. Only transform and opacity
+   animate. Phones keep just the hero breathe and the CTA halo; reduced motion stops every loop. */
 :root {
   --amb-k: 0.75; /* travel distance: light surfaces move less so white never looks dirty */
   --amb-glow-1: oklch(0.88 0.09 140 / 0.5);
   --amb-glow-2: oklch(0.9 0.06 215 / 0.42);
   --amb-glow-lime: oklch(0.9 0.15 128 / 0.26);
   --amb-grid: oklch(0.5 0.03 150 / 0.06);
-  --amb-sweep: oklch(0.9 0.17 128 / 0.26); /* the band is the same deep green in both themes */
 }
 :root.dark {
   --amb-k: 1;
@@ -2541,9 +2582,14 @@ button {
 @keyframes amb-grid { to { transform: translate(48px, 48px); } }
 
 /* Closing call-to-action card (CtaBand in SiteChrome.tsx). Light theme: a light sage card, so it sits with the page
-   instead of being a dark block: a pale card-to-sage gradient, a lime glow top left and a teal one bottom right,
-   faint rings bottom right, a lime hairline along the top edge and a white sheen that sweeps across. Dark theme:
-   the deep green card (it already sits well on the dark page). All colours come from the variables below. */
+   instead of being a dark block: a pale card-to-sage gradient, a lime glow top left and a teal one bottom right and a
+   lime hairline along the top edge. Dark theme: the deep green card (it already sits well on the dark page). All
+   colours come from the variables below.
+   From 1024px the card is split in two: the heading on the left, the offer text and the one button on the right,
+   with a hairline between them (.cta-band-offer::before, faded at both ends; a horizontal hairline above the offer
+   below 1024px, where the two stack). The button is the origin of the "signal": faint concentric rings spread from it
+   (.cta-signal::before) and, once every few seconds, one halo leaves the button (.cta-signal::after; it stops with
+   reduced motion). */
 .cta-band {
   --cta-fg: var(--foreground);
   --cta-strong: var(--foreground);
@@ -2551,7 +2597,8 @@ button {
   --cta-accent: oklch(0.36 0.105 140);
   --cta-ring: oklch(0.45 0.09 145 / 0.16);
   --cta-edge: oklch(0.80 0.17 128 / 0.85);
-  --amb-sweep: oklch(1 0 0 / 0.7);
+  --cta-divider: oklch(0.5 0.07 145 / 0.24);
+  --cta-halo: oklch(0.42 0.12 145 / 0.5);
   color: var(--cta-fg);
   border: 1px solid oklch(0.87 0.03 145);
   background:
@@ -2565,29 +2612,16 @@ button {
   --cta-strong: oklch(0.98 0.006 95);
   --cta-muted: oklch(0.82 0.012 150);
   --cta-accent: oklch(0.90 0.17 128);
-  --cta-ring: oklch(1 0 0 / 0.06);
+  --cta-ring: oklch(1 0 0 / 0.07);
   --cta-edge: oklch(0.90 0.17 128 / 0.5);
-  --amb-sweep: oklch(0.9 0.17 128 / 0.26);
+  --cta-divider: oklch(1 0 0 / 0.12);
+  --cta-halo: oklch(0.9 0.17 128 / 0.55);
   border-color: oklch(0.34 0.025 155 / 0.45);
   background:
     radial-gradient(ellipse 75% 120% at 0% 0%, oklch(0.9 0.17 128 / 0.16), transparent 68%),
     radial-gradient(ellipse 65% 100% at 100% 100%, oklch(0.62 0.09 205 / 0.12), transparent 72%),
     oklch(0.235 0.035 155);
   box-shadow: 0 24px 60px -38px oklch(0.18 0.025 155 / 0.55);
-}
-.cta-band::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  right: -9rem;
-  bottom: -17rem;
-  width: 34rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: repeating-radial-gradient(circle, transparent 0 3.2rem, var(--cta-ring) 3.2rem calc(3.2rem + 1px));
-  -webkit-mask-image: radial-gradient(circle, #000 25%, transparent 70%);
-  mask-image: radial-gradient(circle, #000 25%, transparent 70%);
 }
 .cta-band::after {
   content: "";
@@ -2603,24 +2637,65 @@ button {
 .cta-band-text { color: var(--cta-muted); }
 .cta-band-strong { color: var(--cta-strong); }
 
-/* CTA band: a light bar crosses in about 1.5s, then rests until the next loop (8.2s). The layer is
-   3x the band wide so the percentages in the keyframes scale with the band; the bar starts and ends
-   fully outside it, even skewed. */
-.cta-sweep {
+.cta-band-offer { position: relative; }
+.cta-band-offer::before {
+  content: "";
   position: absolute;
-  top: -20%;
-  bottom: -20%;
-  left: -100%;
-  width: 300%;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent calc(50% - 70px), var(--amb-sweep) 50%, transparent calc(50% + 70px));
-  transform: translateX(-37%) skewX(-24deg);
-  will-change: transform;
-  animation: amb-sweep 8.2s ease-out infinite;
+  top: 0;
+  left: 1.25rem;
+  right: 1.25rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cta-divider) 14%, var(--cta-divider) 86%, transparent);
 }
-@keyframes amb-sweep {
-  0% { transform: translateX(-37%) skewX(-24deg); }
-  18%, 100% { transform: translateX(37%) skewX(-24deg); }
+@media (min-width: 1024px) {
+  .cta-band-offer::before {
+    top: 2.5rem;
+    bottom: 2.5rem;
+    left: 0;
+    right: auto;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(180deg, transparent, var(--cta-divider) 18%, var(--cta-divider) 82%, transparent);
+  }
+}
+
+.cta-signal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 768px) {
+  .cta-signal { display: inline-flex; }
+}
+.cta-signal::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  left: 50%;
+  top: 50%;
+  width: 44rem;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 3.4rem, var(--cta-ring) 3.4rem calc(3.4rem + 1px));
+  -webkit-mask-image: radial-gradient(circle, #000 10%, transparent 60%);
+  mask-image: radial-gradient(circle, #000 10%, transparent 60%);
+}
+.cta-signal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 999px;
+  border: 1px solid var(--cta-halo);
+  opacity: 0;
+  animation: cta-halo 6.5s ease-out 1.5s infinite;
+}
+@keyframes cta-halo {
+  0% { transform: scale(1); opacity: 0.9; }
+  36%, 100% { transform: scale(1.5); opacity: 0; }
 }
 
 /* The Reviews and package variants set their own animation with a more specific selector, so the phone and
@@ -2642,7 +2717,7 @@ button {
   .ambient-grid,
   .ambient-glows--proof .ambient-glow,
   .ambient-glows--package .ambient-glow { animation: none; will-change: auto; }
-  .cta-sweep { display: none; }
+  .cta-signal::after { animation: none; }
 }
 
 /* The hero glows sit behind the portrait; on white they pooled green and blue around it. Keep them lighter in the light theme. */

@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { PAGE_SEO } from "@/data/seo";
@@ -80,6 +80,27 @@ describe("App structure", () => {
     for (const page of pages) {
       const names = [...read(join("src/app", page)).matchAll(/^export (default|const|async function|function) ?(\w+)?/gm)].map((m) => (m[1] === "default" ? "default" : m[2]));
       for (const name of names) expect(allowed.has(name), `${page}: export ${name}`).toBe(true);
+    }
+  });
+
+  it("keeps components in exactly three folders: ui, layout and sections", () => {
+    const entries = readdirSync(join(ROOT, "src/components"), { withFileTypes: true });
+    expect(entries.filter((e) => e.isFile()).map((e) => e.name)).toEqual([]);
+    expect(entries.filter((e) => e.isDirectory()).map((e) => e.name).sort()).toEqual(["layout", "sections", "ui"]);
+  });
+
+  it("keeps the content of every page in its own file in src/data, as plain modules", () => {
+    const files = ["site", "home", "about", "portfolio", "services", "service-pages", "ecommerce-service-package", "contact", "offer", "faq", "testimonials", "seo", "not-found", "error"];
+    for (const file of files) {
+      expect(existsSync(join(ROOT, `src/data/${file}.ts`)), file).toBe(true);
+      const source = read(`src/data/${file}.ts`);
+      // Content is data: no "use client", no React and no JSX, so a server component can read it.
+      expect(source.startsWith('"use client"'), file).toBe(false);
+      expect(source, file).not.toMatch(/from "react"|from "next\//);
+    }
+    // The old home of the content tables is gone.
+    for (const file of ["site", "bundle", "offer", "service-pages", "service-content"]) {
+      expect(existsSync(join(ROOT, `src/lib/${file}.ts`)), `src/lib/${file}.ts`).toBe(false);
     }
   });
 });

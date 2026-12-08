@@ -21,7 +21,7 @@ const PART_ICONS = { redesign: LayoutTemplate, tracking: BarChart3, ads: Megapho
  * bottom edges; it stands still on phones and when reduced motion is on. Text, panel and borders use the theme tokens;
  * only the lime pill is a fixed colour. The only offer wording here is that pill; the full offer line lives on the
  * package page.
- * All wording comes from OFFER (src/lib/offer.ts) and BUNDLE (src/lib/bundle.ts).
+ * All wording comes from OFFER (src/data/offer.ts) and BUNDLE (src/data/ecommerce-service-package.ts).
  */
 export function HomePackage() {
   const { home } = OFFER;
@@ -86,7 +86,7 @@ export function HomePackage() {
                       <Icon className="size-5" strokeWidth={1.8} />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-ring">Part 0{index + 1}</p>
+                      <p className="text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-ring">{home.partLabel} 0{index + 1}</p>
                       <p className="mt-0.5 font-display text-lg font-bold leading-tight">{part.title}</p>
                       <p className="mt-0.5 text-sm text-muted-foreground">{part.tagline}</p>
                     </div>

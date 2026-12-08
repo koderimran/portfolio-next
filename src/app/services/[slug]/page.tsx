@@ -5,9 +5,9 @@ import type { LucideIcon } from "lucide-react";
 import { ArrowRight, ArrowUpRight, BarChart3, Check, ChevronRight, Clock, Globe, LayoutTemplate, MapPin, Megaphone, MousePointerClick, ShoppingBag, Target, Unplug, Wallet } from "lucide-react";
 import type { ComponentType } from "react";
 import { BUNDLE } from "@/data/ecommerce-service-package";
-import { servicePage, type ServicePage } from "@/data/service-pages";
-import { SERVICES, type Service, SERVICE_PACKAGES, SERVICE_PROCESSES } from "@/data/services";
-import { SITE } from "@/data/site";
+import { servicePage, SERVICE_PAGE_COPY, type ServicePage } from "@/data/service-pages";
+import { SERVICES, type Service, SERVICE_PACKAGES, SERVICE_PROCESSES, PROCESS_COPY, SERVICES_PAGE } from "@/data/services";
+import { SITE, WORK_WITH } from "@/data/site";
 import { breadcrumbId, breadcrumbJsonLd, faqPageJsonLd, pageMetadata, serviceId, serviceJsonLd, servicePath, webPageJsonLd } from "@/lib/seo";
 import { Faq } from "@/components/sections/Faq";
 import { SectionHead } from "@/components/sections/SectionHead";
@@ -17,11 +17,13 @@ import { AmbientGlow, AmbientGrid } from "@/components/ui/Ambient";
 import { Reveal } from "@/components/ui/Reveal";
 import { AdsVisual, RedesignVisual, TrackingVisual, WebsiteVisual } from "@/components/ui/BundleVisuals";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { Accent } from "@/components/ui/Accent";
+import { fill } from "@/lib/utils";
 
 type Params = { slug: string };
 
 /**
- * One page per service: /services/<slug>, for slugs in SERVICES (site.ts). Every slug is built at build time
+ * One page per service: /services/<slug>, for slugs in SERVICES (src/data/services.ts). Every slug is built at build time
  * (generateStaticParams) and a slug that is not a service is a real 404 (dynamicParams = false, and notFound() as a
  * second guard), so crawlers get the status code and not a soft 404.
  */
@@ -52,13 +54,14 @@ const SERVICE_VISUALS: Record<string, ComponentType> = {
 };
 const PROBLEM_ICONS = [Unplug, Target, MousePointerClick] as const;
 
-const Accent = ({ children }: { children: string }) => <em className="accent-text inline-block font-serif font-medium italic">{children}</em>;
+const copy = SERVICE_PAGE_COPY;
 
 /**
  * Order: hero with an "at a glance" card, the short answer (what it is, what you get), the problems it solves,
  * what is included, the process, the three packages, who it is for, why work with Imran, the other services,
  * FAQ, closing call to action. What a service includes comes from SERVICES, the packages and the steps from
- * Sections.tsx, everything else from SERVICE_PAGES (src/lib/service-pages.ts).
+ * src/data/services.ts, the page-specific text from SERVICE_PAGES and the shared headings and labels from
+ * SERVICE_PAGE_COPY (src/data/service-pages.ts).
  */
 function ServicePageView({ service, page }: { service: Service; page: ServicePage }) {
   const Icon = SERVICE_ICONS[service.slug] ?? BarChart3;
@@ -67,10 +70,10 @@ function ServicePageView({ service, page }: { service: Service; page: ServicePag
   const steps = SERVICE_PROCESSES[service.slug] ?? [];
   const others = SERVICES.filter((s) => s.slug !== service.slug);
   const facts = [
-    { label: "Best for", value: page.bestFor },
-    { label: "Pricing", value: "Scope-based quote, confirmed after a free call" },
-    { label: "First step", value: "Free 30-minute audit" },
-    { label: "Delivered by", value: "Imran · Dhaka, Bangladesh · clients worldwide" },
+    { label: copy.glance.bestFor, value: page.bestFor },
+    { label: copy.glance.pricing, value: copy.glance.pricingValue },
+    { label: copy.glance.firstStep, value: copy.glance.firstStepValue },
+    { label: copy.glance.deliveredBy, value: copy.glance.deliveredByValue },
   ];
 
   return (
@@ -80,25 +83,25 @@ function ServicePageView({ service, page }: { service: Service; page: ServicePag
         <AmbientGlow />
         <div className="container-page grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:py-20">
           <div>
-            <nav aria-label="Breadcrumb" className="animate-rise mb-6">
+            <nav aria-label={copy.breadcrumb.label} className="animate-rise mb-6">
               <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-muted-foreground">
-                <li><Link href="/" className="hover:text-foreground">Home</Link></li>
+                <li><Link href="/" className="hover:text-foreground">{copy.breadcrumb.home}</Link></li>
                 <li aria-hidden="true"><ChevronRight className="size-3.5" /></li>
-                <li><Link href="/services" className="hover:text-foreground">Services</Link></li>
+                <li><Link href="/services" className="hover:text-foreground">{copy.breadcrumb.services}</Link></li>
                 <li aria-hidden="true"><ChevronRight className="size-3.5" /></li>
                 <li aria-current="page" className="font-semibold text-foreground">{service.title}</li>
               </ol>
             </nav>
             <p className="eyebrow animate-rise">{page.label}</p>
             <h1 className="page-hero-title title-settle mt-3 font-bold">
-              {page.heading} <Accent>{page.headingAccent}</Accent>
+              {page.heading} <Accent inlineBlock>{page.headingAccent}</Accent>
             </h1>
             <p className="animate-rise mt-4 text-lg text-muted-foreground md:max-w-xl" style={{ animationDelay: "180ms" }}>{service.short}</p>
             <div className="page-hero-actions animate-rise mt-6 flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center" style={{ animationDelay: "270ms" }}>
               <Link href="/contact" className="btn btn-lg btn-signal w-full md:w-auto">
-                Get a free audit <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
+                {copy.hero.primary} <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
               </Link>
-              <a href="#included" className="btn btn-lg btn-outline w-full md:w-auto">See what’s included</a>
+              <a href="#included" className="btn btn-lg btn-outline w-full md:w-auto">{copy.hero.secondary}</a>
             </div>
             <ul className="animate-rise mt-7 grid max-w-md grid-cols-2 gap-x-6 gap-y-2.5 text-sm font-medium" style={{ animationDelay: "360ms" }}>
               {page.highlights.map((item) => (
@@ -116,7 +119,7 @@ function ServicePageView({ service, page }: { service: Service; page: ServicePag
                 <Icon className="size-6" strokeWidth={1.7} />
               </span>
               <div className="min-w-0">
-                <p className="eyebrow">At a glance</p>
+                <p className="eyebrow">{copy.glance.eyebrow}</p>
                 <p className="mt-1 font-display text-lg font-bold leading-tight">{service.title}</p>
               </div>
             </div>
@@ -128,7 +131,7 @@ function ServicePageView({ service, page }: { service: Service; page: ServicePag
                 </div>
               ))}
               <div className="grid gap-2 py-3.5 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-4">
-                <dt className="font-semibold text-muted-foreground">Tools</dt>
+                <dt className="font-semibold text-muted-foreground">{copy.glance.tools}</dt>
                 <dd>
                   <ul className="flex flex-wrap gap-2">
                     {service.tools.map((tool) => <li key={tool} className="pill rounded-full px-3 py-1.5 text-xs font-semibold">{tool}</li>)}
@@ -142,14 +145,14 @@ function ServicePageView({ service, page }: { service: Service; page: ServicePag
 
       {/* The short answer */}
       <section className="container-page py-16 md:py-20">
-        <SectionIntro eyebrow="The short answer" title={page.overviewTitle} text={service.answer} />
+        <SectionIntro eyebrow={copy.answer.eyebrow} title={page.overviewTitle} text={service.answer} />
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {service.outcomes.map((outcome, index) => (
             <Reveal key={outcome} as="article" delay={index * 85} className="hover-lift rounded-3xl border bg-card p-6 sm:p-8">
               <span className="grid size-9 place-items-center rounded-full bg-signal text-signal-foreground" aria-hidden="true">
                 <Check className="size-4" strokeWidth={3} />
               </span>
-              <p className="eyebrow mt-5">What you get · {String(index + 1).padStart(2, "0")}</p>
+              <p className="eyebrow mt-5">{copy.answer.outcome} {String(index + 1).padStart(2, "0")}</p>
               <h3 className="mt-2 font-display text-xl font-bold leading-tight tracking-tight">{outcome}</h3>
             </Reveal>
           ))}
@@ -160,9 +163,9 @@ function ServicePageView({ service, page }: { service: Service; page: ServicePag
       <section className="rule-t rule-b bg-secondary/40">
         <div className="container-page py-16 md:py-24">
           <SectionIntro
-            eyebrow="The problem"
-            title={<>Common problems <Accent>this solves.</Accent></>}
-            text="If one of these sounds familiar, this service is built for it."
+            eyebrow={copy.problems.eyebrow}
+            title={<>{copy.problems.title.lead}<Accent inlineBlock>{copy.problems.title.accent}</Accent></>}
+            text={copy.problems.text}
           />
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {page.problems.map((problem, index) => {
@@ -184,9 +187,9 @@ function ServicePageView({ service, page }: { service: Service; page: ServicePag
       {/* What is included */}
       <section id="included" className="container-page scroll-mt-24 py-16 md:py-24">
         <SectionIntro
-          eyebrow="What’s included"
-          title={<>Everything the service <Accent>covers.</Accent></>}
-          text="Each item below is part of the service. The exact scope is confirmed in your quote."
+          eyebrow={copy.included.eyebrow}
+          title={<>{copy.included.title.lead}<Accent inlineBlock>{copy.included.title.accent}</Accent></>}
+          text={copy.included.text}
         />
         <Reveal className="mt-10 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
@@ -194,7 +197,7 @@ function ServicePageView({ service, page }: { service: Service; page: ServicePag
               <span className="service-icon-tile grid size-12 place-items-center rounded-2xl border" aria-hidden="true">
                 <Icon className="size-6" strokeWidth={1.7} />
               </span>
-              <span className="service-chip inline-flex rounded-full border px-3 py-1.5 text-xs font-semibold">{service.deliverables.length} deliverables</span>
+              <span className="service-chip inline-flex rounded-full border px-3 py-1.5 text-xs font-semibold">{service.deliverables.length} {copy.included.deliverables}</span>
             </div>
             <h3 className="mt-5 font-display text-3xl font-bold leading-tight tracking-tight md:text-4xl">{service.title}</h3>
             <ul className="mt-6 space-y-3">
@@ -215,7 +218,7 @@ function ServicePageView({ service, page }: { service: Service; page: ServicePag
       {/* Process */}
       <section className="ambient-grid-host container-page pb-16 md:pb-24">
         <AmbientGrid />
-        <SectionHead eyebrow="Process" title="From first call to launch, in four steps" />
+        <SectionHead eyebrow={copy.process.eyebrow} title={copy.process.title} />
         <ol className="process-journey mt-10">
           {steps.map((step, index) => (
             <li key={step.title} className="process-journey-step">
@@ -224,7 +227,7 @@ function ServicePageView({ service, page }: { service: Service; page: ServicePag
                 <h3 className="process-step-title">{step.title}</h3>
                 <p>{step.text}</p>
               </div>
-              <span className="process-journey-phase">PHASE {String(index + 1).padStart(2, "0")}</span>
+              <span className="process-journey-phase">{PROCESS_COPY.phase} {String(index + 1).padStart(2, "0")}</span>
             </li>
           ))}
         </ol>
@@ -234,16 +237,16 @@ function ServicePageView({ service, page }: { service: Service; page: ServicePag
       <section className="rule-t rule-b bg-secondary/40">
         <div className="container-page py-16 md:py-24">
           <SectionIntro
-            eyebrow="Flexible packages"
-            title={<>Three ways to <Accent>get started.</Accent></>}
-            text="Pick the package that fits your stage. Every project is a scope-based quote, and the final deliverables are confirmed before work begins."
+            eyebrow={copy.packages.eyebrow}
+            title={<>{copy.packages.title.lead}<Accent inlineBlock>{copy.packages.title.accent}</Accent></>}
+            text={copy.packages.text}
           />
           <div className="mt-8 grid gap-5 lg:grid-cols-3">
             {packages.map((item, index) => (
               <Reveal key={item.name} as="article" delay={index * 85} className="flex flex-col rounded-3xl border bg-card p-6 sm:p-8">
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="font-display text-2xl font-bold tracking-tight">{item.name}</h3>
-                  <span className="service-chip inline-flex rounded-full border px-3 py-1.5 text-xs font-semibold">Package {index + 1}</span>
+                  <span className="service-chip inline-flex rounded-full border px-3 py-1.5 text-xs font-semibold">{copy.packages.package} {index + 1}</span>
                 </div>
                 <p className="mt-3 leading-relaxed text-muted-foreground">{item.summary}</p>
                 <ul className="mt-5 space-y-3">
@@ -256,14 +259,14 @@ function ServicePageView({ service, page }: { service: Service; page: ServicePag
                 </ul>
                 <p className="mt-auto flex items-center gap-2.5 pt-6 text-sm font-medium">
                   <Wallet className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                  Scope-based quote
+                  {copy.packages.quote}
                 </p>
               </Reveal>
             ))}
           </div>
           <Reveal className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href="/contact" className="btn btn-lg btn-ink w-full sm:w-auto">
-              Request a quote <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
+              {copy.packages.request} <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
             </Link>
           </Reveal>
         </div>
@@ -272,8 +275,8 @@ function ServicePageView({ service, page }: { service: Service; page: ServicePag
       {/* Who it is for */}
       <section className="container-page py-16 md:py-24">
         <SectionIntro
-          eyebrow="Who it’s for"
-          title={<>Made for businesses <Accent>like yours.</Accent></>}
+          eyebrow={copy.audience.eyebrow}
+          title={<>{copy.audience.title.lead}<Accent inlineBlock>{copy.audience.title.accent}</Accent></>}
           text={page.bestFor}
         />
         <div className="mt-8 grid gap-5 md:grid-cols-3">
@@ -292,21 +295,21 @@ function ServicePageView({ service, page }: { service: Service; page: ServicePag
         <div className="container-page py-16 md:py-24">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
             <Reveal>
-              <p className="eyebrow">Who you’ll work with</p>
+              <p className="eyebrow">{WORK_WITH.eyebrow}</p>
               <h2 className="text-reveal mt-3 text-3xl font-bold md:text-5xl">
-                One specialist, <Accent>start to finish.</Accent>
+                {copy.why.title.lead}<Accent inlineBlock>{copy.why.title.accent}</Accent>
               </h2>
               <p className="mt-5 text-lg text-muted-foreground">
-                I’m Imran, a web developer and digital marketer from {SITE.location}. I help e-commerce brands and service businesses build websites that convert, set up analytics they can trust, and run Google Ads that are profitable.
+                {WORK_WITH.bio}
               </p>
               <ul className="mt-6 space-y-3 text-sm font-medium">
                 <li className="flex items-center gap-3"><MapPin className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />{SITE.location}</li>
-                <li className="flex items-center gap-3"><Globe className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />Working with clients worldwide</li>
-                <li className="flex items-center gap-3"><Clock className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />Replies within 24 hours</li>
+                <li className="flex items-center gap-3"><Globe className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />{WORK_WITH.worldwide}</li>
+                <li className="flex items-center gap-3"><Clock className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />{WORK_WITH.replies}</li>
               </ul>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link href="/about" className="btn btn-lg btn-outline w-full sm:w-auto">
-                  More about Imran <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
+                  {WORK_WITH.more} <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
                 </Link>
               </div>
             </Reveal>
@@ -328,9 +331,9 @@ function ServicePageView({ service, page }: { service: Service; page: ServicePag
       {/* Other services: links between the pages */}
       <section className="container-page py-16 md:py-24">
         <SectionIntro
-          eyebrow="More services"
-          title={<>Explore the rest of <Accent>the work.</Accent></>}
-          text="Each service works on its own. Together they cover your website, your data and your ads."
+          eyebrow={copy.others.eyebrow}
+          title={<>{copy.others.title.lead}<Accent inlineBlock>{copy.others.title.accent}</Accent></>}
+          text={copy.others.text}
         />
         <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {others.map((other, index) => {
@@ -343,7 +346,7 @@ function ServicePageView({ service, page }: { service: Service; page: ServicePag
                 <h3 className="mt-4 font-display text-lg font-bold leading-tight tracking-tight">{other.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{other.short}</p>
                 <Link href={`/services/${other.slug}`} className="link-arrow mt-auto pt-5 font-semibold text-foreground">
-                  View service <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
+                  {copy.others.view} <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
                 </Link>
               </Reveal>
             );
@@ -353,9 +356,9 @@ function ServicePageView({ service, page }: { service: Service; page: ServicePag
               <ShoppingBag className="size-5" strokeWidth={1.7} />
             </span>
             <h3 className="mt-4 font-display text-lg font-bold leading-tight tracking-tight">{BUNDLE.name}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Website redesign, tracking and ads for an online store, delivered together as one package.</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{copy.others.packageText}</p>
             <Link href={BUNDLE.path} className="link-arrow mt-auto pt-5 font-semibold text-foreground">
-              View package <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
+              {copy.others.viewPackage} <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
             </Link>
           </Reveal>
         </div>
@@ -363,11 +366,11 @@ function ServicePageView({ service, page }: { service: Service; page: ServicePag
 
       {/* FAQ */}
       <section className="container-page pb-6 md:pb-10">
-        <SectionHead eyebrow="FAQ" title={`Questions about ${page.label}`} />
+        <SectionHead eyebrow={copy.faq.eyebrow} title={fill(copy.faq.title, { label: page.label })} />
         <Faq items={page.faqs} />
       </section>
 
-      <CtaBand lead="Let’s Work on Your" accent={page.label} button="Get a free audit" />
+      <CtaBand lead={copy.cta.lead} accent={page.label} button={copy.cta.button} />
     </>
   );
 }
@@ -381,7 +384,7 @@ export default async function ServicePageRoute({ params }: { params: Promise<Par
   const path = servicePath(service.slug);
   const jsonLd = [
     webPageJsonLd(path, "WebPage", { mainEntity: { "@id": serviceId(service.slug) }, breadcrumb: { "@id": breadcrumbId(path) } }),
-    breadcrumbJsonLd(path, service.title, { name: "Services", path: "/services" }),
+    breadcrumbJsonLd(path, service.title, { name: SERVICES_PAGE.breadcrumb, path: "/services" }),
     serviceJsonLd(service),
     faqPageJsonLd(page.faqs),
   ];

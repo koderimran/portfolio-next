@@ -1,4 +1,4 @@
-import { SITE } from "./site";
+import { SITE } from "@/data/site";
 
 /** Copy of the About page (src/app/about/page.tsx). The FAQ answers are in faq.ts. */
 export const ABOUT = {

@@ -75,3 +75,12 @@ export const FOOTER = {
   rights: "All rights reserved.",
   backToTop: "Back to top",
 } as const;
+
+/** The "who you'll work with" block of the service pages and the package page: the bio and three small facts. */
+export const WORK_WITH = {
+  eyebrow: "Who you’ll work with",
+  bio: `I’m Imran, a web developer and digital marketer from ${SITE.location}. I help e-commerce brands and service businesses build websites that convert, set up analytics they can trust, and run Google Ads that are profitable.`,
+  worldwide: "Working with clients worldwide",
+  replies: "Replies within 24 hours",
+  more: "More about Imran",
+} as const;

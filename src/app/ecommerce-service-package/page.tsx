@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BadgePercent, BarChart3, Check, Clock, Gauge, Globe, LayoutTemplate, MapPin, Megaphone, MousePointerClick, Rocket, Store, Target, Unplug, X } from "lucide-react";
-import { BUNDLE } from "@/data/ecommerce-service-package";
+import { BUNDLE, PACKAGE_PAGE } from "@/data/ecommerce-service-package";
 import { OFFER } from "@/data/offer";
-import { SITE } from "@/data/site";
+import { SITE, WORK_WITH } from "@/data/site";
+import { PROCESS_COPY, SERVICES_PAGE } from "@/data/services";
 import { ID, bundleJsonLd, breadcrumbId, breadcrumbJsonLd, faqPageJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { Faq } from "@/components/sections/Faq";
 import { SectionHead } from "@/components/sections/SectionHead";
@@ -14,6 +15,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Portrait } from "@/components/ui/Portrait";
 import { AdsVisual, AuditVisual, BundleHeroVisual, RedesignVisual, TrackingVisual } from "@/components/ui/BundleVisuals";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { Accent } from "@/components/ui/Accent";
 
 export const metadata: Metadata = pageMetadata("/ecommerce-service-package");
 
@@ -22,7 +24,7 @@ const JSON_LD = [
           mainEntity: { "@id": ID.bundle },
           breadcrumb: { "@id": breadcrumbId("/ecommerce-service-package") },
         }),
-        breadcrumbJsonLd("/ecommerce-service-package", BUNDLE.name, { name: "Services", path: "/services" }),
+        breadcrumbJsonLd("/ecommerce-service-package", BUNDLE.name, { name: SERVICES_PAGE.breadcrumb, path: "/services" }),
         bundleJsonLd(),
         faqPageJsonLd(BUNDLE.faqs),
       ];
@@ -32,12 +34,12 @@ const PART_VISUALS = { redesign: RedesignVisual, tracking: TrackingVisual, ads: 
 const PROBLEM_ICONS = { store: MousePointerClick, tracking: Unplug, ads: Target } as const;
 const AUDIENCE_ICONS = { launch: Rocket, traffic: Store, spend: Gauge } as const;
 
-const Accent = ({ children }: { children: string }) => <em className="accent-text font-serif font-medium italic">{children}</em>;
+const copy = PACKAGE_PAGE;
 
 /**
  * Landing page of the E-commerce Service Package (website redesign + tracking implementation + ads management).
  * Order: hero, tools, the problem, the three parts, why one package, process, the free-audit offer, who it is
- * for, who Imran is, FAQ, closing call to action. All text comes from BUNDLE (src/lib/bundle.ts).
+ * for, who Imran is, FAQ, closing call to action. All text comes from BUNDLE and PACKAGE_PAGE (src/data/ecommerce-service-package.ts).
  */
 export default function EcommercePackagePage() {
   const { offer } = BUNDLE;
@@ -52,14 +54,14 @@ export default function EcommercePackagePage() {
           <div>
             <p className="eyebrow animate-rise">{BUNDLE.name}</p>
             <h1 className="page-hero-title title-settle mt-3 font-bold">
-              Redesign, Tracking &amp; Ads for Your Online Store, <Accent>in One Package.</Accent>
+              {copy.hero.title.lead}<Accent>{copy.hero.title.accent}</Accent>
             </h1>
             <p className="animate-rise mt-4 text-lg text-muted-foreground md:max-w-xl" style={{ animationDelay: "180ms" }}>{BUNDLE.summary}</p>
             <div className="page-hero-actions animate-rise mt-6 flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center" style={{ animationDelay: "270ms" }}>
               <Link href="/contact" className="btn btn-lg btn-signal w-full md:w-auto">
                 {offer.cta} <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
               </Link>
-              <a href="#included" className="btn btn-lg btn-outline w-full md:w-auto">See what’s included</a>
+              <a href="#included" className="btn btn-lg btn-outline w-full md:w-auto">{copy.hero.secondary}</a>
             </div>
             <ul className="animate-rise mt-7 grid max-w-md grid-cols-2 gap-x-6 gap-y-2.5 text-sm font-medium" style={{ animationDelay: "360ms" }}>
               {BUNDLE.highlights.map((item) => (
@@ -74,7 +76,7 @@ export default function EcommercePackagePage() {
         </div>
       </section>
 
-      {/* The client offer (OFFER, src/lib/offer.ts): the package is where it applies, as the home section says */}
+      {/* The client offer (OFFER, src/data/offer.ts): the package is where it applies, as the home section says */}
       <section className="rule-b bg-[oklch(0.90_0.17_128)] text-[oklch(0.20_0.035_255)]">
         <div className="container-page flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:gap-4">
           <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-[oklch(0.235_0.035_155)] px-3 py-1 text-xs font-extrabold text-[oklch(0.90_0.17_128)]">
@@ -90,7 +92,7 @@ export default function EcommercePackagePage() {
       {/* Tools */}
       <section className="rule-b bg-secondary/40">
         <div className="container-page flex flex-col gap-4 py-7 md:flex-row md:items-center md:gap-8">
-          <p className="eyebrow shrink-0">Tools I work with</p>
+          <p className="eyebrow shrink-0">{copy.tools}</p>
           <ul className="flex flex-wrap gap-2">
             {BUNDLE.tools.map((tool) => (
               <li key={tool} className="pill rounded-full px-3 py-1.5 text-xs font-semibold">{tool}</li>
@@ -102,9 +104,9 @@ export default function EcommercePackagePage() {
       {/* The problem */}
       <section className="container-page py-16 md:py-20">
         <SectionIntro
-          eyebrow="The problem"
-          title={<>Where online stores <Accent>lose sales.</Accent></>}
-          text="A redesign, tracking and ads are usually bought one at a time, from different people. The gaps between them are where the money leaks."
+          eyebrow={copy.problem.eyebrow}
+          title={<>{copy.problem.title.lead}<Accent>{copy.problem.title.accent}</Accent></>}
+          text={copy.problem.text}
         />
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {BUNDLE.problems.map((problem, index) => {
@@ -124,7 +126,7 @@ export default function EcommercePackagePage() {
           <span className="grid size-9 shrink-0 place-items-center rounded-full bg-signal text-signal-foreground" aria-hidden="true">
             <ArrowRight className="size-4" />
           </span>
-          One package closes all three gaps, in the right order.
+          {copy.problem.closing}
         </Reveal>
       </section>
 
@@ -132,9 +134,9 @@ export default function EcommercePackagePage() {
       <section id="included" className="rule-t rule-b scroll-mt-24 bg-secondary/40">
         <div className="container-page py-16 md:py-24">
           <SectionIntro
-            eyebrow="What’s included"
-            title={<>Three parts, <Accent>one package.</Accent></>}
-            text="Each part is a full service on its own. In the package they are planned together and delivered in the right order."
+            eyebrow={copy.parts.eyebrow}
+            title={<>{copy.parts.title.lead}<Accent>{copy.parts.title.accent}</Accent></>}
+            text={copy.parts.text}
           />
           <div className="mt-12 space-y-16 md:mt-16 md:space-y-24">
             {BUNDLE.parts.map((part, index) => {
@@ -149,7 +151,7 @@ export default function EcommercePackagePage() {
                         <Icon className="size-6" strokeWidth={1.7} />
                       </span>
                       <span className="service-chip inline-flex rounded-full border px-3 py-1.5 text-xs font-semibold">
-                        Part {index + 1} of {BUNDLE.parts.length}
+                        {copy.parts.part} {index + 1} {copy.parts.of} {BUNDLE.parts.length}
                       </span>
                     </div>
                     <h3 className="mt-5 font-display text-3xl font-bold leading-tight tracking-tight md:text-4xl">{part.title}</h3>
@@ -184,9 +186,9 @@ export default function EcommercePackagePage() {
       {/* Why one package */}
       <section className="container-page py-16 md:py-24">
         <SectionIntro
-          eyebrow="Why one package"
-          title={<>One specialist, one plan, <Accent>one result.</Accent></>}
-          text="Hiring three people for three jobs means three briefs, three hand-offs and nobody looking at the whole picture."
+          eyebrow={copy.why.eyebrow}
+          title={<>{copy.why.title.lead}<Accent>{copy.why.title.accent}</Accent></>}
+          text={copy.why.text}
         />
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {BUNDLE.reasons.map((reason, index) => (
@@ -201,7 +203,7 @@ export default function EcommercePackagePage() {
         <Reveal className="mt-10 overflow-hidden rounded-[1.75rem] border bg-card shadow-soft">
           <div className="hidden grid-cols-[9rem_minmax(0,1fr)_minmax(0,1fr)] border-b text-sm font-bold md:grid">
             <span className="p-5" aria-hidden="true" />
-            <span className="p-5 text-muted-foreground">Three separate jobs</span>
+            <span className="p-5 text-muted-foreground">{copy.why.separateJobs}</span>
             <span className="bg-secondary/70 p-5">{BUNDLE.name}</span>
           </div>
           <ul>
@@ -210,26 +212,26 @@ export default function EcommercePackagePage() {
                 <p className="px-5 pt-5 font-display font-bold md:p-5">{row.label}</p>
                 <p className="flex items-start gap-2.5 px-5 pt-2 text-sm leading-relaxed text-muted-foreground md:p-5">
                   <X className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                  <span><span className="font-semibold md:hidden">Separate: </span>{row.separate}</span>
+                  <span><span className="font-semibold md:hidden">{copy.why.separateLabel}</span>{row.separate}</span>
                 </p>
                 <p className="flex items-start gap-2.5 px-5 pb-5 pt-2 text-sm font-medium leading-relaxed md:bg-secondary/40 md:p-5">
                   <Check className="mt-0.5 size-4 shrink-0 text-ring" strokeWidth={2.5} aria-hidden="true" />
-                  <span><span className="font-semibold md:hidden">Package: </span>{row.bundle}</span>
+                  <span><span className="font-semibold md:hidden">{copy.why.packageLabel}</span>{row.bundle}</span>
                 </p>
               </li>
             ))}
           </ul>
         </Reveal>
         <p className="mt-5 text-muted-foreground">
-          Need only one part? Each one is also available on its own.{" "}
-          <Link href="/services" className="link-arrow font-semibold text-foreground underline underline-offset-4">See the single services</Link>
+          {copy.why.singleText}{" "}
+          <Link href="/services" className="link-arrow font-semibold text-foreground underline underline-offset-4">{copy.why.singleLink}</Link>
         </p>
       </section>
 
       {/* Process */}
       <section className="ambient-grid-host container-page pb-16 md:pb-24">
         <AmbientGrid />
-        <SectionHead eyebrow="Process" title="From first call to growth, in four steps" />
+        <SectionHead eyebrow={copy.process.eyebrow} title={copy.process.title} />
         <ol className="process-journey mt-10">
           {BUNDLE.process.map((step, index) => (
             <li key={step.title} className="process-journey-step">
@@ -238,7 +240,7 @@ export default function EcommercePackagePage() {
                 <h3 className="process-step-title">{step.title}</h3>
                 <p>{step.text}</p>
               </div>
-              <span className="process-journey-phase">PHASE {String(index + 1).padStart(2, "0")}</span>
+              <span className="process-journey-phase">{PROCESS_COPY.phase} {String(index + 1).padStart(2, "0")}</span>
             </li>
           ))}
         </ol>
@@ -251,7 +253,7 @@ export default function EcommercePackagePage() {
           <div className="relative z-10 grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full bg-[oklch(0.90_0.17_128)] px-3 py-1.5 text-xs font-bold text-[oklch(0.20_0.035_255)]">
-                {offer.eyebrow} · Free
+                {offer.eyebrow} {copy.audit.free}
               </span>
               <h2 className="text-reveal mt-4 text-3xl font-bold md:text-5xl">
                 {offer.title} <span className="inline-block text-[oklch(90%_0.17_128)]">{offer.titleAccent}</span>
@@ -273,7 +275,7 @@ export default function EcommercePackagePage() {
                 </Link>
                 <p className="flex items-center gap-2 text-sm text-[oklch(0.82_0.012_150)]">
                   <Clock className="size-4 shrink-0" aria-hidden="true" />
-                  Replies within 24 hours
+                  {copy.audit.replies}
                 </p>
               </div>
             </div>
@@ -286,9 +288,9 @@ export default function EcommercePackagePage() {
       <section className="rule-t bg-secondary/40">
         <div className="container-page py-16 md:py-24">
           <SectionIntro
-            eyebrow="Who it’s for"
-            title={<>Built for stores at <Accent>every stage.</Accent></>}
-            text="If one of these sounds like your store, the package fits."
+            eyebrow={copy.audience.eyebrow}
+            title={<>{copy.audience.title.lead}<Accent>{copy.audience.title.accent}</Accent></>}
+            text={copy.audience.text}
           />
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {BUNDLE.audiences.map((audience, index) => {
@@ -312,30 +314,30 @@ export default function EcommercePackagePage() {
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
           <Reveal>
             <Portrait
-              alt="Portrait of Imran, the specialist behind the E-commerce Service Package"
+              alt={copy.imran.portraitAlt}
               className="mx-auto aspect-[4/5] w-full max-w-[16rem] rounded-[2rem] bg-muted shadow-soft sm:max-w-sm lg:mx-0"
               priority={false}
             />
           </Reveal>
           <Reveal>
-            <p className="eyebrow">Who you’ll work with</p>
+            <p className="eyebrow">{WORK_WITH.eyebrow}</p>
             <h2 className="text-reveal mt-3 text-3xl font-bold md:text-5xl">
-              One specialist behind your store, your data and <Accent>your ads.</Accent>
+              {copy.imran.title.lead}<Accent>{copy.imran.title.accent}</Accent>
             </h2>
             <p className="mt-5 text-lg text-muted-foreground">
-              I’m Imran, a web developer and digital marketer from {SITE.location}. I help e-commerce brands and service businesses build websites that convert, set up analytics they can trust, and run Google Ads that are profitable.
+              {WORK_WITH.bio}
             </p>
             <p className="mt-4 text-lg text-muted-foreground">
-              Most businesses lose money in the gaps: a slow store, broken tracking, or ads optimised on bad data. I close those gaps by handling the website, the tracking and the ads together.
+              {copy.imran.paragraph}
             </p>
             <ul className="mt-6 space-y-3 text-sm font-medium">
               <li className="flex items-center gap-3"><MapPin className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />{SITE.location}</li>
-              <li className="flex items-center gap-3"><Globe className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />Working with clients worldwide</li>
-              <li className="flex items-center gap-3"><Clock className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />Replies within 24 hours</li>
+              <li className="flex items-center gap-3"><Globe className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />{WORK_WITH.worldwide}</li>
+              <li className="flex items-center gap-3"><Clock className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />{WORK_WITH.replies}</li>
             </ul>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/about" className="btn btn-lg btn-outline w-full sm:w-auto">
-                More about Imran <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
+                {WORK_WITH.more} <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
               </Link>
             </div>
           </Reveal>
@@ -344,11 +346,11 @@ export default function EcommercePackagePage() {
 
       {/* FAQ */}
       <section className="container-page pb-6 md:pb-10">
-        <SectionHead eyebrow="FAQ" title="Questions about the package" />
+        <SectionHead eyebrow={copy.faq.eyebrow} title={copy.faq.title} />
         <Faq items={BUNDLE.faqs} />
       </section>
 
-      <CtaBand lead="Grow Your Store with" accent="Redesign, Tracking & Ads" button={offer.cta} />
+      <CtaBand lead={copy.cta.lead} accent={copy.cta.accent} button={offer.cta} />
     </>
   );
 }

@@ -39,9 +39,15 @@ npm test           # vitest
 
 ```
 src/
-  app/            pages, layout, 404, error, globals.css (all styles, Tailwind v4)
-  components/     SiteChrome (header, footer, CTA band), Sections, HomeServices, HomePackage, ...
-  lib/            site.ts (content), seo.ts (titles, metadata, JSON-LD), bundle.ts, offer.ts, service-pages.ts, service-content.ts
+  app/            pages (routes), layout, 404, error, globals.css (all styles, Tailwind v4)
+  components/
+    ui/           building blocks: button, Reveal, Ambient, Portrait, JsonLd, Accent, BundleVisuals
+    layout/       Header, Footer, ThemeProvider
+    sections/     page sections: CtaBand, SectionIntro, PageHero, HomeServices, HomePackage, ServiceGrid, WorkGrid, Reviews, Process, Faq, ContactSection
+  data/           all the content, one file per page: home.ts, about.ts, portfolio.ts, services.ts, service-pages.ts,
+                  ecommerce-service-package.ts, contact.ts, not-found.ts, error.ts, and shared site.ts, faq.ts,
+                  testimonials.ts, offer.ts, seo.ts
+  lib/            code only: seo.ts (builds metadata and JSON-LD), utils.ts
   test/           vitest tests
 public/           favicon, og-image, robots.txt, sitemap.xml, llms.txt, portrait, logos (images/)
 ```
@@ -50,7 +56,7 @@ Read `AGENTS.md` before changing the design: it lists the rules the owner has de
 
 ## SEO
 
-Every page exports `metadata = pageMetadata("/path")` (title, description, canonical, Open Graph, Twitter card, robots) and renders `<JsonLd data={[...]} />`. Titles and descriptions are in `PAGE_SEO` in `src/lib/seo.ts`; `src/test/seo.test.ts` locks their length and checks `public/sitemap.xml`.
+Every page exports `metadata = pageMetadata("/path")` (title, description, canonical, Open Graph, Twitter card, robots) and renders `<JsonLd data={[...]} />`. Titles and descriptions are in `PAGE_SEO` in `src/data/seo.ts` (the code that builds the tags is `src/lib/seo.ts`); `src/test/seo.test.ts` locks their length and checks `public/sitemap.xml`.
 
 ## Deploy
 

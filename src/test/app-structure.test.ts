@@ -1,7 +1,7 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { PAGE_SEO } from "@/lib/seo";
+import { PAGE_SEO } from "@/data/seo";
 
 const ROOT = process.cwd();
 const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
@@ -35,21 +35,43 @@ describe("App structure", () => {
   });
 
   it("marks only the files that need the browser as client components", () => {
-    for (const file of ["SiteChrome", "ThemeProvider", "Reveal", "ContactSection", "Sections"]) {
+    for (const file of [
+      "layout/Header",
+      "layout/Footer",
+      "layout/ThemeProvider",
+      "ui/Reveal",
+      "sections/ContactSection",
+      "sections/ServiceGrid",
+      "sections/WorkGrid",
+      "sections/Process",
+    ]) {
       expect(read(`src/components/${file}.tsx`).startsWith('"use client"'), file).toBe(true);
     }
-    // These stay server components: plain markup, no state or effects.
-    for (const file of ["Portrait", "Ambient", "BundleVisuals", "HomeServices", "HomePackage", "JsonLd"]) {
+    // These stay server components: plain markup, no state, effects or event handlers.
+    for (const file of [
+      "ui/Portrait",
+      "ui/Ambient",
+      "ui/BundleVisuals",
+      "ui/JsonLd",
+      "sections/CtaBand",
+      "sections/Faq",
+      "sections/HomePackage",
+      "sections/HomeServices",
+      "sections/PageHero",
+      "sections/Reviews",
+      "sections/SectionHead",
+      "sections/SectionIntro",
+    ]) {
       expect(read(`src/components/${file}.tsx`).startsWith('"use client"'), file).toBe(false);
     }
   });
 
   it("reads shared data from plain modules, never from a file marked \"use client\"", () => {
     // A server component cannot read a value exported from a client file, only render its components.
-    // So the data tables of the service pages live in src/lib, not in Sections.tsx.
-    expect(read("src/lib/service-content.ts").startsWith('"use client"')).toBe(false);
-    expect(read("src/components/Sections.tsx")).not.toContain("export const SERVICE_");
-    expect(read("src/app/services/[slug]/page.tsx")).toContain('@/lib/service-content"');
+    // So the data tables of the service pages live in src/data, not in ServiceGrid.tsx.
+    expect(read("src/data/services.ts").startsWith('"use client"')).toBe(false);
+    expect(read("src/components/sections/ServiceGrid.tsx")).not.toContain("export const SERVICE_");
+    expect(read("src/app/services/[slug]/page.tsx")).toContain('@/data/services"');
   });
 
   it("exports only what Next.js allows from a page file", () => {
@@ -58,6 +80,27 @@ describe("App structure", () => {
     for (const page of pages) {
       const names = [...read(join("src/app", page)).matchAll(/^export (default|const|async function|function) ?(\w+)?/gm)].map((m) => (m[1] === "default" ? "default" : m[2]));
       for (const name of names) expect(allowed.has(name), `${page}: export ${name}`).toBe(true);
+    }
+  });
+
+  it("keeps components in exactly three folders: ui, layout and sections", () => {
+    const entries = readdirSync(join(ROOT, "src/components"), { withFileTypes: true });
+    expect(entries.filter((e) => e.isFile()).map((e) => e.name)).toEqual([]);
+    expect(entries.filter((e) => e.isDirectory()).map((e) => e.name).sort()).toEqual(["layout", "sections", "ui"]);
+  });
+
+  it("keeps the content of every page in its own file in src/data, as plain modules", () => {
+    const files = ["site", "home", "about", "portfolio", "services", "service-pages", "ecommerce-service-package", "contact", "offer", "faq", "testimonials", "seo", "not-found", "error"];
+    for (const file of files) {
+      expect(existsSync(join(ROOT, `src/data/${file}.ts`)), file).toBe(true);
+      const source = read(`src/data/${file}.ts`);
+      // Content is data: no "use client", no React and no JSX, so a server component can read it.
+      expect(source.startsWith('"use client"'), file).toBe(false);
+      expect(source, file).not.toMatch(/from "react"|from "next\//);
+    }
+    // The old home of the content tables is gone.
+    for (const file of ["site", "bundle", "offer", "service-pages", "service-content"]) {
+      expect(existsSync(join(ROOT, `src/lib/${file}.ts`)), `src/lib/${file}.ts`).toBe(false);
     }
   });
 });

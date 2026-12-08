@@ -1,6 +1,6 @@
 /**
  * The E-commerce Service Package: website redesign, tracking implementation and ads management sold as one
- * package. It is built only from what the individual services already promise (see SERVICES in site.ts), and
+ * package. It is built only from what the individual services already promise (see SERVICES in services.ts), and
  * it has no fixed price: like every service here it is a scope-based quote. The landing page, the Services
  * hero link, the sitemap and the structured data all read this one object.
  *
@@ -9,7 +9,7 @@
  */
 export const BUNDLE = {
   name: "E-commerce Service Package",
-  /** Public URL path; also the file name of its route (src/routes/ecommerce-service-package.tsx). */
+  /** Public URL path; also the file name of its route (src/app/ecommerce-service-package/page.tsx). */
   path: "/ecommerce-service-package",
   /** One sentence: the hero text, the schema description. */
   summary:
@@ -137,4 +137,57 @@ export const BUNDLE = {
       a: "Book the free 30-minute audit through the Contact page. You tell me about your store, your goals and your current tracking and ad accounts, and I come back with recommendations and a scope-based quote.",
     },
   ],
+} as const;
+
+/**
+ * Wording of the package page (src/app/ecommerce-service-package/page.tsx) that is not part of the package itself:
+ * section headings, labels and buttons. A heading with a coloured ending is `{ lead, accent }`. The offer strip and
+ * the free-audit block read OFFER (offer.ts) and `BUNDLE.offer`.
+ */
+export const PACKAGE_PAGE = {
+  hero: {
+    title: { lead: "Redesign, Tracking & Ads for Your Online Store, ", accent: "in One Package." },
+    secondary: "See what’s included",
+  },
+  tools: "Tools I work with",
+  problem: {
+    eyebrow: "The problem",
+    title: { lead: "Where online stores ", accent: "lose sales." },
+    text: "A redesign, tracking and ads are usually bought one at a time, from different people. The gaps between them are where the money leaks.",
+    closing: "One package closes all three gaps, in the right order.",
+  },
+  parts: {
+    eyebrow: "What’s included",
+    title: { lead: "Three parts, ", accent: "one package." },
+    text: "Each part is a full service on its own. In the package they are planned together and delivered in the right order.",
+    /** "Part 1 of 3". */
+    part: "Part",
+    of: "of",
+  },
+  why: {
+    eyebrow: "Why one package",
+    title: { lead: "One specialist, one plan, ", accent: "one result." },
+    text: "Hiring three people for three jobs means three briefs, three hand-offs and nobody looking at the whole picture.",
+    separateJobs: "Three separate jobs",
+    /** Small labels shown on phones in front of each cell of the comparison. */
+    separateLabel: "Separate: ",
+    packageLabel: "Package: ",
+    singleText: "Need only one part? Each one is also available on its own.",
+    singleLink: "See the single services",
+  },
+  process: { eyebrow: "Process", title: "From first call to growth, in four steps" },
+  audit: { free: "· Free", replies: "Replies within 24 hours" },
+  audience: {
+    eyebrow: "Who it’s for",
+    title: { lead: "Built for stores at ", accent: "every stage." },
+    text: "If one of these sounds like your store, the package fits.",
+  },
+  imran: {
+    portraitAlt: "Portrait of Imran, the specialist behind the E-commerce Service Package",
+    title: { lead: "One specialist behind your store, your data and ", accent: "your ads." },
+    paragraph:
+      "Most businesses lose money in the gaps: a slow store, broken tracking, or ads optimised on bad data. I close those gaps by handling the website, the tracking and the ads together.",
+  },
+  faq: { eyebrow: "FAQ", title: "Questions about the package" },
+  cta: { lead: "Grow Your Store with", accent: "Redesign, Tracking & Ads" },
 } as const;

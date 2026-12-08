@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SERVICES } from "@/lib/site";
+import { SERVICES } from "@/data/services";
 
 describe("Services", () => {
   it("uses the agreed names and URL slugs", () => {

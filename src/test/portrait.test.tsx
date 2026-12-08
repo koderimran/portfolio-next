@@ -1,8 +1,8 @@
 import { fireEvent, render, screen, waitFor, cleanup } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { ThemeProvider, useTheme } from "@/components/ThemeProvider";
-import { Portrait } from "@/components/Portrait";
-import { SITE } from "@/lib/site";
+import { ThemeProvider, useTheme } from "@/components/layout/ThemeProvider";
+import { Portrait } from "@/components/ui/Portrait";
+import { SITE } from "@/data/site";
 
 function Toggle() {
   const { theme, toggleTheme } = useTheme();

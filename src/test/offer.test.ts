@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { BUNDLE } from "@/lib/bundle";
-import { OFFER } from "@/lib/offer";
+import { BUNDLE } from "@/data/ecommerce-service-package";
+import { OFFER } from "@/data/offer";
 
 const ROOT = process.cwd();
 const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
@@ -25,7 +25,7 @@ describe("Package offer", () => {
     const home = read("src/app/page.tsx");
     const services = home.indexOf("<HomeServices />");
     const section = home.indexOf("<HomePackage />");
-    const work = home.indexOf('eyebrow="Selected work"');
+    const work = home.indexOf("eyebrow={HOME.work.eyebrow}");
 
     expect(services).toBeGreaterThan(-1);
     expect(section).toBeGreaterThan(services);
@@ -33,7 +33,7 @@ describe("Package offer", () => {
     // The component is the section itself (full width), not a card inside a boxed section.
     expect(home).not.toMatch(/<section[^>]*container-page[^>]*>\s*<HomePackage \/>/);
 
-    const component = read("src/components/HomePackage.tsx");
+    const component = read("src/components/sections/HomePackage.tsx");
     expect(component).toContain("href={BUNDLE.path}");
     // One primary button in the section.
     expect(component.match(/btn-signal/g)?.length).toBe(1);
@@ -63,7 +63,7 @@ describe("Package offer", () => {
   });
 
   it("does not repeat the offer box or the two notes in the home band", () => {
-    const component = read("src/components/HomePackage.tsx");
+    const component = read("src/components/sections/HomePackage.tsx");
 
     expect(component).not.toContain("OFFER.headline");
     expect(component).not.toContain("OFFER.fineprint");
@@ -73,7 +73,7 @@ describe("Package offer", () => {
   });
 
   it("replaced the old ticket banner: no HomeOffer component and no ticket styles are left", () => {
-    expect(existsSync(join(ROOT, "src/components/HomeOffer.tsx"))).toBe(false);
+    expect(existsSync(join(ROOT, "src/components/sections/HomeOffer.tsx"))).toBe(false);
     expect(read("src/app/page.tsx")).not.toContain("HomeOffer");
     expect(read("src/app/globals.css")).not.toContain("offer-ticket");
   });
@@ -86,6 +86,6 @@ describe("Package offer", () => {
   });
 
   it("is not part of the package's structured data", () => {
-    expect(read("src/lib/seo.ts")).not.toContain("@/lib/offer");
+    expect(read("src/lib/seo.ts")).not.toContain("@/data/offer");
   });
 });

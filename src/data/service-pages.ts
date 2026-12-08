@@ -1,8 +1,8 @@
 /**
- * The page copy of the four service pages (/services/<slug>), one entry per service in SERVICES (site.ts).
+ * The page copy of the four service pages (/services/<slug>), one entry per service in SERVICES (services.ts).
  *
  * What a service includes (deliverables, outcomes, tools) is NOT repeated here: the pages read it from SERVICES,
- * the packages and the process steps from Sections.tsx, so a service has one source for each fact. This file only
+ * the packages and the process steps from services.ts, so a service has one source for each fact. This file only
  * holds what is specific to the page: the heading, the problems it solves, who it is for, why work with Imran and
  * the questions (the FAQ becomes the page's FAQPage markup, so every answer is also what answer engines quote).
  *
@@ -10,6 +10,8 @@
  * client names or numbers, no delivery times and no promises of rankings or sales. Every service is a
  * scope-based quote that starts with the free 30-minute audit.
  */
+
+import { SITE } from "@/data/site";
 
 export type PageItem = { title: string; text: string };
 export type PageFaq = { q: string; a: string };
@@ -222,3 +224,56 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
 
 /** The copy of one service page, or undefined for a slug that is not a service. */
 export const servicePage = (slug: string): ServicePage | undefined => SERVICE_PAGES[slug];
+
+/**
+ * Wording shared by all four service pages (src/app/services/[slug]/page.tsx): section headings, labels and buttons.
+ * A heading with a coloured ending is `{ lead, accent }`. `{label}` is the short name of the service.
+ */
+export const SERVICE_PAGE_COPY = {
+  breadcrumb: { label: "Breadcrumb", home: "Home", services: "Services" },
+  hero: { primary: "Get a free audit", secondary: "See what’s included" },
+  glance: {
+    eyebrow: "At a glance",
+    bestFor: "Best for",
+    pricing: "Pricing",
+    pricingValue: "Scope-based quote, confirmed after a free call",
+    firstStep: "First step",
+    firstStepValue: "Free 30-minute audit",
+    deliveredBy: "Delivered by",
+    deliveredByValue: "Imran · Dhaka, Bangladesh · clients worldwide",
+    tools: "Tools",
+  },
+  answer: { eyebrow: "The short answer", outcome: "What you get ·" },
+  problems: {
+    eyebrow: "The problem",
+    title: { lead: "Common problems ", accent: "this solves." },
+    text: "If one of these sounds familiar, this service is built for it.",
+  },
+  included: {
+    eyebrow: "What’s included",
+    title: { lead: "Everything the service ", accent: "covers." },
+    text: "Each item below is part of the service. The exact scope is confirmed in your quote.",
+    deliverables: "deliverables",
+  },
+  process: { eyebrow: "Process", title: "From first call to launch, in four steps" },
+  packages: {
+    eyebrow: "Flexible packages",
+    title: { lead: "Three ways to ", accent: "get started." },
+    text: "Pick the package that fits your stage. Every project is a scope-based quote, and the final deliverables are confirmed before work begins.",
+    package: "Package",
+    quote: "Scope-based quote",
+    request: "Request a quote",
+  },
+  audience: { eyebrow: "Who it’s for", title: { lead: "Made for businesses ", accent: "like yours." } },
+  why: { title: { lead: "One specialist, ", accent: "start to finish." } },
+  others: {
+    eyebrow: "More services",
+    title: { lead: "Explore the rest of ", accent: "the work." },
+    text: "Each service works on its own. Together they cover your website, your data and your ads.",
+    view: "View service",
+    packageText: "Website redesign, tracking and ads for an online store, delivered together as one package.",
+    viewPackage: "View package",
+  },
+  faq: { eyebrow: "FAQ", title: "Questions about {label}" },
+  cta: { lead: "Let’s Work on Your", button: "Get a free audit" },
+} as const;

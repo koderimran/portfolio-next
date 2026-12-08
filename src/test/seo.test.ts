@@ -1,10 +1,12 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { BUNDLE } from "@/lib/bundle";
-import { ID, PAGE_SEO, abs, breadcrumbJsonLd, bundleJsonLd, faqPageJsonLd, jsonLdScript, pageMetadata, serviceId, serviceJsonLd, servicePath, servicesJsonLd, siteJsonLd, type PagePath } from "@/lib/seo";
-import { SERVICE_PAGES } from "@/lib/service-pages";
-import { FAQS, SERVICES } from "@/lib/site";
+import { BUNDLE } from "@/data/ecommerce-service-package";
+import { ID, abs, breadcrumbJsonLd, bundleJsonLd, faqPageJsonLd, jsonLdScript, pageMetadata, serviceId, serviceJsonLd, servicePath, servicesJsonLd, siteJsonLd, type PagePath } from "@/lib/seo";
+import { PAGE_SEO } from "@/data/seo";
+import { SERVICE_PAGES } from "@/data/service-pages";
+import { FAQS } from "@/data/faq";
+import { SERVICES } from "@/data/services";
 
 const ROOT = process.cwd();
 const paths = Object.keys(PAGE_SEO) as PagePath[];
@@ -127,7 +129,7 @@ describe("E-commerce Service Package", () => {
 
     expect(services).toContain("href={BUNDLE.path}");
     expect(services).not.toMatch(/Dialog|Modal/);
-    expect(existsSync(join(ROOT, "src/components/BundleModal.tsx"))).toBe(false);
+    expect(existsSync(join(ROOT, "src/components/sections/BundleModal.tsx"))).toBe(false);
   });
 
   it("has exactly one h1", () => {
@@ -198,11 +200,11 @@ describe("Service pages", () => {
   it("is linked from the home cards, the footer and the Services page, and the menu keeps /services", () => {
     const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
 
-    expect(read("src/components/HomeServices.tsx")).toContain("href={`/services/${");
-    expect(read("src/components/SiteChrome.tsx")).toContain("href={`/services/${");
-    expect(read("src/components/Sections.tsx")).toContain("href={`/services/${");
-    expect(read("src/components/SiteChrome.tsx")).toContain('{ to: "/services", label: "Services" }');
-    expect(read("src/components/HomeServices.tsx")).not.toContain("/services#service-");
+    expect(read("src/components/sections/HomeServices.tsx")).toContain("href={`/services/${");
+    expect(read("src/components/layout/Footer.tsx")).toContain("href={`/services/${");
+    expect(read("src/components/sections/ServiceGrid.tsx")).toContain("href={`/services/${");
+    expect(read("src/data/site.ts")).toContain('{ to: "/services", label: "Services" }');
+    expect(read("src/components/sections/HomeServices.tsx")).not.toContain("/services#service-");
   });
 });
 

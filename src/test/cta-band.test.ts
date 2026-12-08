@@ -6,14 +6,16 @@ const ROOT = process.cwd();
 const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
 
 describe("Closing call-to-action band", () => {
-  const chrome = read("src/components/SiteChrome.tsx");
-  const start = chrome.indexOf("export function CtaBand");
-  const band = chrome.slice(start, chrome.indexOf("export function Footer"));
+  const band = read("src/components/sections/CtaBand.tsx");
   const css = read("src/app/globals.css");
 
   it("keeps its wording and one primary button", () => {
-    expect(band).toContain("Free 30-Minute Audit");
-    expect(band).toContain('href="/contact"');
+    // The wording lives in CTA_BAND (src/data/site.ts), the markup in the component.
+    const data = read("src/data/site.ts");
+    expect(data).toContain("Free 30-Minute Audit");
+    expect(data).toContain('href: "/contact"');
+    expect(band).toContain("CTA_BAND.strong");
+    expect(band).toContain("href={CTA_BAND.href}");
     expect(band.match(/btn-signal/g)?.length).toBe(1);
   });
 
@@ -36,7 +38,7 @@ describe("Closing call-to-action band", () => {
     expect(band).toContain("cta-band-offer");
     expect(band).toMatch(/lg:grid-cols-\[/);
     // The button sits inside .cta-signal, which draws the rings (::before) and the halo (::after).
-    expect(band).toMatch(/<div className="cta-signal[^"]*">\s*<Link href="\/contact" className="btn btn-lg btn-signal/);
+    expect(band).toMatch(/<div className="cta-signal[^"]*">\s*<Link href=\{CTA_BAND\.href\} className="btn btn-lg btn-signal/);
     expect(css).toContain(".cta-signal::before {");
     expect(css).toContain("repeating-radial-gradient(circle");
     expect(css).toContain("animation: cta-halo");

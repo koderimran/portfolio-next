@@ -1,0 +1,9 @@
+export const FAQS = [
+  { q: "Who is Koder Imran?", a: "Koder Imran is the brand of Imran, a web developer and digital marketer based in Dhaka, Bangladesh. He helps e-commerce brands and service businesses worldwide with Google Ads, GA4 and Google Tag Manager tracking, and Shopify and WordPress / WooCommerce websites." },
+  { q: "What services does Imran offer?", a: "Imran (Koder Imran) offers Google Ads management, GA4 and Google Tag Manager tracking, Shopify store development, and WordPress / WooCommerce website development for small businesses and e-commerce brands worldwide." },
+  { q: "Can you set up GA4 e-commerce and conversion tracking?", a: "Yes. I set up GA4 with Google Tag Manager, full e-commerce events from view_item to purchase, Google Ads conversion tracking, enhanced conversions, Meta Pixel with Conversions API and Consent Mode v2." },
+  { q: "Should I choose Shopify or WooCommerce?", a: "Shopify suits brands that want a hosted, low-maintenance store that is quick to launch. WooCommerce suits businesses that want full control, lower monthly fees and deep customisation on WordPress. I build on both and recommend based on your budget and goals." },
+  { q: "Do you manage Google Shopping and Performance Max campaigns?", a: "Yes. I set up Google Merchant Center, fix feed and disapproval issues, and run Shopping and Performance Max campaigns optimised for return on ad spend." },
+  { q: "How long does a website take?", a: "A landing page usually takes 3–5 days, a business website 1–2 weeks, and a full e-commerce store 2–4 weeks depending on products and features." },
+  { q: "Do you work with international clients?", a: "Yes. I am based in Bangladesh and work remotely with clients in the United States, United Kingdom, Germany and other countries, with flexible hours for communication." },
+];

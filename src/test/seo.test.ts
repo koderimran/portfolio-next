@@ -203,7 +203,7 @@ describe("Service pages", () => {
     expect(read("src/components/sections/HomeServices.tsx")).toContain("href={`/services/${");
     expect(read("src/components/layout/Footer.tsx")).toContain("href={`/services/${");
     expect(read("src/components/sections/ServiceGrid.tsx")).toContain("href={`/services/${");
-    expect(read("src/components/layout/Header.tsx")).toContain('{ to: "/services", label: "Services" }');
+    expect(read("src/data/site.ts")).toContain('{ to: "/services", label: "Services" }');
     expect(read("src/components/sections/HomeServices.tsx")).not.toContain("/services#service-");
   });
 });

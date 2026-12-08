@@ -1,14 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { SERVICES, SERVICE_PROCESSES } from "@/data/services";
-
-const SERVICE_PROCESS_LABELS: Record<string, string> = {
-  "web-analytics-tracking": "Analytics & Tracking",
-  "ads-management-optimization": "Paid Ads",
-  "shopify-design-tracking-ads": "Shopify",
-  "wordpress-design-tracking-ads": "WordPress",
-};
+import { SERVICES, SERVICE_PROCESSES, SERVICE_PROCESS_LABELS, PROCESS_COPY } from "@/data/services";
 
 export function Process() {
   const [activeService, setActiveService] = useState(SERVICES[0].slug);
@@ -16,7 +9,7 @@ export function Process() {
 
   return (
     <div className="process-showcase mt-10">
-      <div className="process-service-tabs" role="group" aria-label="Choose a service to view its process">
+      <div className="process-service-tabs" role="group" aria-label={PROCESS_COPY.groupLabel}>
         {SERVICES.map((service) => (
           <button
             key={service.slug}
@@ -37,7 +30,7 @@ export function Process() {
               <h3 className="process-step-title">{step.title}</h3>
               <p>{step.text}</p>
             </div>
-            <span className="process-journey-phase">PHASE {String(index + 1).padStart(2, "0")}</span>
+            <span className="process-journey-phase">{PROCESS_COPY.phase} {String(index + 1).padStart(2, "0")}</span>
           </li>
         ))}
       </ol>

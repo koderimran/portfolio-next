@@ -4,10 +4,12 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowUpRight, BarChart3, Megaphone, ShoppingBag, LayoutTemplate, Check, ListChecks, X } from "lucide-react";
-import { SERVICES, SERVICE_PACKAGES } from "@/data/services";
+import { SERVICES, SERVICE_PACKAGES, SERVICE_PANEL } from "@/data/services";
 import { Reveal } from "@/components/ui/Reveal";
+import { fill } from "@/lib/utils";
 
 const ICONS = [BarChart3, Megaphone, ShoppingBag, LayoutTemplate];
+const { packages: pkgCopy, compare: cmpCopy } = SERVICE_PANEL;
 
 function ServicePackagePanel({ service, index }: { service: (typeof SERVICES)[number]; index: number }) {
   const [selected, setSelected] = useState(1);
@@ -70,23 +72,23 @@ function ServicePackagePanel({ service, index }: { service: (typeof SERVICES)[nu
             <ServiceIcon className="size-7 sm:size-8" strokeWidth={1.7} />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="mb-1.5 text-xs font-medium text-muted-foreground">Personalised service · Worldwide</p>
+            <p className="mb-1.5 text-xs font-medium text-muted-foreground">{SERVICE_PANEL.tagline}</p>
             <h2 className="home-service-title text-reveal relative z-10 max-w-4xl font-display text-3xl font-bold leading-tight tracking-tight sm:pr-28 sm:text-4xl">{service.title}</h2>
           </div>
         </div>
       </div>
       <div className="grid gap-8 px-6 pt-3 pb-6 md:grid-cols-[minmax(0,1.12fr)_minmax(19rem,0.88fr)] md:gap-10 md:px-9 md:pt-4 md:pb-9 lg:gap-14">
         <div className="min-w-0">
-          <p className="eyebrow mb-2">About the service</p>
+          <p className="eyebrow mb-2">{SERVICE_PANEL.aboutLabel}</p>
           <h3 className="text-reveal text-2xl font-bold leading-tight md:max-w-2xl">{service.short}</h3>
           <p className="mt-4 leading-relaxed text-muted-foreground md:max-w-2xl">{service.answer}</p>
           <Link href={`/services/${service.slug}`} className="link-arrow mt-5 inline-flex font-semibold text-foreground underline underline-offset-4">
-            Read the full service page <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
+            {SERVICE_PANEL.fullPage} <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
           </Link>
 
           <div className="mt-7 space-y-6">
             <div>
-              <h4 className="text-sm font-bold">What’s included</h4>
+              <h4 className="text-sm font-bold">{SERVICE_PANEL.included}</h4>
               <ul className="mt-4 space-y-3">
                 {service.deliverables.map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground">
@@ -98,7 +100,7 @@ function ServicePackagePanel({ service, index }: { service: (typeof SERVICES)[nu
             </div>
 
             <div>
-              <h4 className="text-sm font-bold">Expected outcomes</h4>
+              <h4 className="text-sm font-bold">{SERVICE_PANEL.outcomes}</h4>
               <ul className="mt-4 space-y-3">
                 {service.outcomes.map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed">
@@ -110,7 +112,7 @@ function ServicePackagePanel({ service, index }: { service: (typeof SERVICES)[nu
             </div>
 
             <div>
-              <h4 className="text-sm font-bold">Tools & technologies</h4>
+              <h4 className="text-sm font-bold">{SERVICE_PANEL.tools}</h4>
               <div className="mt-4 flex flex-wrap gap-2">
                 {service.tools.map((tool) => <span key={tool} className="pill rounded-full px-3 py-1.5 text-xs font-semibold">{tool}</span>)}
               </div>
@@ -121,12 +123,12 @@ function ServicePackagePanel({ service, index }: { service: (typeof SERVICES)[nu
         <aside className="min-w-0 self-start rounded-2xl border bg-background p-4 md:p-5">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="eyebrow">Flexible options</p>
-              <h3 className="mt-1 text-xl font-bold">Choose your package</h3>
+              <p className="eyebrow">{pkgCopy.eyebrow}</p>
+              <h3 className="mt-1 text-xl font-bold">{pkgCopy.title}</h3>
             </div>
-            <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">3 options</span>
+            <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">{pkgCopy.count}</span>
           </div>
-          <div className="mt-5 grid grid-cols-3 rounded-xl bg-muted p-1" role="group" aria-label={service.title + " packages"}>
+          <div className="mt-5 grid grid-cols-3 rounded-xl bg-muted p-1" role="group" aria-label={fill(pkgCopy.groupLabel, { service: service.title })}>
             {packages.map((item, i) => (
               <button key={item.name} type="button" aria-pressed={selected === i} onClick={() => setSelected(i)} className={`rounded-lg px-2 py-2.5 text-xs font-bold transition sm:text-sm ${selected === i ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}>
                 {item.name}
@@ -134,9 +136,9 @@ function ServicePackagePanel({ service, index }: { service: (typeof SERVICES)[nu
             ))}
           </div>
           <div className="min-h-[16rem] pt-5" aria-live="polite">
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{packages[selected].name} package</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{fill(pkgCopy.packageLabel, { name: packages[selected].name })}</p>
             <h4 className="mt-2 text-xl font-bold">{packages[selected].summary}</h4>
-            <p className="mt-2 text-sm text-muted-foreground">Scope-based quote</p>
+            <p className="mt-2 text-sm text-muted-foreground">{pkgCopy.quote}</p>
             <ul className="mt-5 space-y-3">
               {packages[selected].features.map((feature) => (
                 <li key={feature} className="flex items-start gap-2 text-sm leading-relaxed">
@@ -147,9 +149,9 @@ function ServicePackagePanel({ service, index }: { service: (typeof SERVICES)[nu
             </ul>
           </div>
           <div className="mt-5 grid gap-2 pt-4">
-            <button ref={compareButtonRef} type="button" onClick={() => setCompareOpen(true)} aria-haspopup="dialog" aria-expanded={compareOpen} className="btn btn-lg btn-outline w-full">Compare packages <ListChecks className="size-4" aria-hidden="true" /></button>
+            <button ref={compareButtonRef} type="button" onClick={() => setCompareOpen(true)} aria-haspopup="dialog" aria-expanded={compareOpen} className="btn btn-lg btn-outline w-full">{pkgCopy.compare} <ListChecks className="size-4" aria-hidden="true" /></button>
             <Link href="/contact" className="btn btn-lg btn-ink w-full">
-              Request a quote <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
+              {pkgCopy.request} <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
             </Link>
           </div>
         </aside>
@@ -161,18 +163,18 @@ function ServicePackagePanel({ service, index }: { service: (typeof SERVICES)[nu
           <section ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={`compare-title-${service.slug}`} aria-describedby={`compare-description-${service.slug}`} tabIndex={-1} className="flex max-h-[calc(100dvh-1.5rem)] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border bg-card shadow-2xl sm:max-h-[calc(100dvh-2.5rem)] sm:rounded-3xl">
             <div className="flex shrink-0 items-start justify-between gap-4 border-b px-5 py-4 sm:px-7 sm:py-5">
               <div className="min-w-0">
-                <p className="eyebrow">Package comparison</p>
-                <h3 id={`compare-title-${service.slug}`} className="mt-1.5 text-lg font-bold tracking-tight sm:text-xl">Compare what’s included</h3>
+                <p className="eyebrow">{cmpCopy.eyebrow}</p>
+                <h3 id={`compare-title-${service.slug}`} className="mt-1.5 text-lg font-bold tracking-tight sm:text-xl">{cmpCopy.title}</h3>
                 <p className="mt-1 text-xs text-muted-foreground">{service.title}</p>
               </div>
-              <button type="button" onClick={() => setCompareOpen(false)} aria-label="Close package comparison" className="grid size-9 shrink-0 place-items-center rounded-full border text-xl text-muted-foreground transition hover:bg-muted hover:text-foreground">×</button>
+              <button type="button" onClick={() => setCompareOpen(false)} aria-label={cmpCopy.close} className="grid size-9 shrink-0 place-items-center rounded-full border text-xl text-muted-foreground transition hover:bg-muted hover:text-foreground">×</button>
             </div>
             <div className="min-h-0 flex-1 overflow-auto px-4 py-4 sm:px-7 sm:py-5">
               <div className="overflow-x-auto rounded-xl border">
               <table className="w-full min-w-[620px] border-collapse text-left text-sm">
                 <thead className="bg-muted/70">
                   <tr>
-                    <th scope="col" className="w-[46%] px-4 py-4 text-xs font-bold uppercase tracking-wide text-muted-foreground">Tasks & features</th>
+                    <th scope="col" className="w-[46%] px-4 py-4 text-xs font-bold uppercase tracking-wide text-muted-foreground">{cmpCopy.tasks}</th>
                     {packages.map((item, i) => (
                       <th key={item.name} scope="col" className={`px-3 py-4 text-center text-sm font-bold ${i === selected ? "bg-accent/50 text-foreground" : ""}`}>{item.name}</th>
                     ))}
@@ -186,7 +188,7 @@ function ServicePackagePanel({ service, index }: { service: (typeof SERVICES)[nu
                         const included = item.features.includes(task);
                         return (
                           <td key={item.name} className={`border-t px-3 py-3 text-center ${i === selected ? "bg-accent/20" : ""}`}>
-                            <span className={`inline-flex size-7 items-center justify-center rounded-full text-base font-bold ${included ? "text-ring" : "text-muted-foreground/50"}`} aria-label={included ? "Included" : "Not included"}>{included ? "✓" : "×"}</span>
+                            <span className={`inline-flex size-7 items-center justify-center rounded-full text-base font-bold ${included ? "text-ring" : "text-muted-foreground/50"}`} aria-label={included ? cmpCopy.included : cmpCopy.notIncluded}>{included ? "✓" : "×"}</span>
                           </td>
                         );
                       })}
@@ -195,11 +197,11 @@ function ServicePackagePanel({ service, index }: { service: (typeof SERVICES)[nu
                 </tbody>
               </table>
               </div>
-              <p id={`compare-description-${service.slug}`} className="mt-3 text-xs leading-relaxed text-muted-foreground">Every project is scoped around your goals and requirements. Final deliverables and pricing are confirmed in your quote.</p>
+              <p id={`compare-description-${service.slug}`} className="mt-3 text-xs leading-relaxed text-muted-foreground">{cmpCopy.note}</p>
             </div>
             <div className="flex shrink-0 flex-col-reverse gap-2 border-t bg-card px-5 py-4 sm:flex-row sm:justify-end sm:px-7">
-              <button type="button" onClick={() => setCompareOpen(false)} className="btn btn-sm btn-outline">Close <X className="size-4" aria-hidden="true" /></button>
-              <Link href="/contact" className="btn btn-sm btn-ink">Request a quote <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" /></Link>
+              <button type="button" onClick={() => setCompareOpen(false)} className="btn btn-sm btn-outline">{cmpCopy.closeButton} <X className="size-4" aria-hidden="true" /></button>
+              <Link href="/contact" className="btn btn-sm btn-ink">{cmpCopy.request} <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" /></Link>
             </div>
           </section>
         </div>,
@@ -229,7 +231,7 @@ export function ServiceGrid({ detailed = false }: { detailed?: boolean }) {
             <ul className="mt-5 flex flex-wrap gap-2">
               {s.outcomes.map((outcome) => <li key={outcome} className="pill rounded-full px-3 py-1 text-xs font-semibold">{outcome}</li>)}
             </ul>
-            <Link href={`/services/${s.slug}`} className="link-arrow mt-6">Explore service <ArrowUpRight className="btn-arrow-up size-4" /></Link>
+            <Link href={`/services/${s.slug}`} className="link-arrow mt-6">{SERVICE_PANEL.card.explore} <ArrowUpRight className="btn-arrow-up size-4" /></Link>
           </Reveal>
         );
       })}

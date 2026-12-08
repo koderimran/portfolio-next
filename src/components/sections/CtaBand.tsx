@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
+import { CTA_BAND } from "@/data/site";
 
 /**
  * The closing call-to-action band. The wording can be changed per page; the defaults are the site-wide text.
@@ -10,9 +11,9 @@ import { Reveal } from "@/components/ui/Reveal";
  * the one button) on the right. The button is the source of the signal rings (`.cta-signal`).
  */
 export function CtaBand({
-  lead = "Power Your Business Growth with",
-  accent = "Websites, Ads & Analytics",
-  button = "Get a free audit",
+  lead = CTA_BAND.lead,
+  accent = CTA_BAND.accent,
+  button = CTA_BAND.button,
 }: {
   lead?: string;
   accent?: string;
@@ -30,10 +31,10 @@ export function CtaBand({
           </div>
           <div className="cta-band-offer flex min-w-0 flex-col gap-6 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between md:gap-10 md:px-14 md:py-10 lg:flex-col lg:items-start lg:justify-center lg:gap-7 lg:px-12 lg:py-14">
             <p className="cta-band-text text-reveal md:max-w-md">
-              <strong className="cta-band-strong font-bold">Free 30-Minute Audit</strong> of your website, tracking or Google Ads account — with clear recommendations to help you move forward.
+              <strong className="cta-band-strong font-bold">{CTA_BAND.strong}</strong>{CTA_BAND.text}
             </p>
             <div className="cta-signal md:shrink-0">
-              <Link href="/contact" className="btn btn-lg btn-signal text-center">
+              <Link href={CTA_BAND.href} className="btn btn-lg btn-signal text-center">
                 {button} <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
               </Link>
             </div>

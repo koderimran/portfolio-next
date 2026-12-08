@@ -6,19 +6,14 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Menu, X, Sun, Moon, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/layout/ThemeProvider";
-
-/** The two logo files in public/images: the brush logo for the light theme, the neon brush logo for the dark one. */
-const LOGO = {
-  light: "/images/koder-imran-brush.png",
-  dark: "/images/koder-imran-neon-brush.png",
-} as const;
+import { LOGO, NAV, BOOK_CALL, HEADER } from "@/data/site";
 
 function BrandLogo() {
   const { theme } = useTheme();
   return (
     <img
       src={theme === "dark" ? LOGO.dark : LOGO.light}
-      alt="Koder Imran logo"
+      alt={HEADER.logoAlt}
       className="brand-logo"
     />
   );
@@ -26,7 +21,7 @@ function BrandLogo() {
 
 function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
-  const label = theme === "light" ? "Switch to dark theme" : "Switch to light theme";
+  const label = theme === "light" ? HEADER.switchToDark : HEADER.switchToLight;
   return (
     <Button
       variant="ghost"
@@ -45,13 +40,6 @@ function ThemeToggle() {
     </Button>
   );
 }
-
-const NAV = [
-  { to: "/services", label: "Services" },
-  { to: "/portfolio", label: "Work" },
-  { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
-] as const;
 
 /**
  * A nav link that marks itself as the current page: `aria-current="page"` (the `.nav-link` underline reads it) and
@@ -102,7 +90,7 @@ export function Header() {
     <header data-compact={compact} className="site-header rule-b sticky top-0 z-40 backdrop-blur">
       <div className="site-header-row container-page relative flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr]">
         <div className="flex items-center">
-          <Link href="/" className="font-display inline-flex items-center text-lg font-bold" aria-label="Koder Imran — home">
+          <Link href="/" className="font-display inline-flex items-center text-lg font-bold" aria-label={HEADER.homeLabel}>
             <span className="site-header-logo inline-flex items-center">
               <BrandLogo />
             </span>
@@ -118,14 +106,14 @@ export function Header() {
         </nav>
         <div className="hidden items-center gap-2 lg:flex lg:justify-self-end">
           <ThemeToggle />
-          <Link href="/contact" className="btn btn-ink header-book-call inline-flex items-center rounded-full !p-1 !pl-5 text-sm font-bold">
-            <span className="header-book-call-label">Book a free call</span> <span className="hero-audit-icon" aria-hidden="true"><ArrowUpRight className="size-4" /></span>
+          <Link href={BOOK_CALL.href} className="btn btn-ink header-book-call inline-flex items-center rounded-full !p-1 !pl-5 text-sm font-bold">
+            <span className="header-book-call-label">{BOOK_CALL.label}</span> <span className="hero-audit-icon" aria-hidden="true"><ArrowUpRight className="size-4" /></span>
           </Link>
         </div>
 
         <div className="flex items-center gap-1 lg:hidden">
           <ThemeToggle />
-          <Button variant="ghost" size="icon" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+          <Button variant="ghost" size="icon" aria-label={HEADER.menuLabel} aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? <X /> : <Menu />}
           </Button>
         </div>
@@ -138,7 +126,7 @@ export function Header() {
                 {n.label}
               </NavLink>
             ))}
-            <Link href="/contact" onClick={() => setOpen(false)} className="btn btn-ink header-book-call header-book-call--block mt-4 flex w-full items-center justify-center gap-3 rounded-full !p-1 text-sm font-bold"><span className="header-book-call-label">Book a free call</span> <span className="hero-audit-icon" aria-hidden="true"><ArrowUpRight className="size-4" /></span></Link>
+            <Link href={BOOK_CALL.href} onClick={() => setOpen(false)} className="btn btn-ink header-book-call header-book-call--block mt-4 flex w-full items-center justify-center gap-3 rounded-full !p-1 text-sm font-bold"><span className="header-book-call-label">{BOOK_CALL.label}</span> <span className="hero-audit-icon" aria-hidden="true"><ArrowUpRight className="size-4" /></span></Link>
           </nav>
         </div>
       )}

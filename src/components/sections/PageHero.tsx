@@ -2,8 +2,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { AmbientGlow } from "@/components/ui/Ambient";
+import { BOOK_CALL } from "@/data/site";
 
-export function PageHero({ eyebrow, title, text, cta = "Book a free call", compact = false, extraAction }: { eyebrow: string; title: string; text: string; cta?: string; compact?: boolean; extraAction?: ReactNode }) {
+export function PageHero({ eyebrow, title, text, cta = BOOK_CALL.label, compact = false, extraAction }: { eyebrow: string; title: string; text: string; cta?: string; compact?: boolean; extraAction?: ReactNode }) {
   return (
     <section className="bg-grid rule-b ambient-host">
       <AmbientGlow />
@@ -16,12 +17,12 @@ export function PageHero({ eyebrow, title, text, cta = "Book a free call", compa
           // Stacked and full width on phones (767px and below), one row from 768px up.
           <div className="page-hero-actions animate-rise mt-6 flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center" style={{ animationDelay: "270ms" }}>
             {extraAction}
-            <Link href="/contact" className="page-hero-cta btn btn-lg btn-outline w-full md:w-auto">
+            <Link href={BOOK_CALL.href} className="page-hero-cta btn btn-lg btn-outline w-full md:w-auto">
               {cta} <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
             </Link>
           </div>
         ) : (
-          <Link href="/contact" className="page-hero-cta btn btn-lg btn-ink animate-rise mt-6" style={{ animationDelay: "270ms" }}>
+          <Link href={BOOK_CALL.href} className="page-hero-cta btn btn-lg btn-ink animate-rise mt-6" style={{ animationDelay: "270ms" }}>
             {cta} <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
           </Link>
         )}

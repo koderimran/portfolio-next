@@ -137,3 +137,67 @@ export const SERVICE_PROCESSES: Record<string, { title: string; text: string }[]
     { title: "Quality check & launch", text: "I test forms, navigation, store functions and responsive layouts before launch and handover." },
   ],
 };
+
+/** Short names of the services on the process tabs (Services page and home page). Keyed by slug. */
+export const SERVICE_PROCESS_LABELS: Record<string, string> = {
+  "web-analytics-tracking": "Analytics & Tracking",
+  "ads-management-optimization": "Paid Ads",
+  "shopify-design-tracking-ads": "Shopify",
+  "wordpress-design-tracking-ads": "WordPress",
+};
+
+/** Copy of the Services page (src/app/services/page.tsx). */
+export const SERVICES_PAGE = {
+  hero: {
+    eyebrow: "Services",
+    title: "Websites, Ads & Analytics — All Under One Roof.",
+    text: "Get professional website design, expert Google Ads management, and accurate analytics and conversion tracking, all delivered by one dedicated specialist to help your business grow.",
+    /** The secondary (outline) button; the primary one is the link to the package page. */
+    cta: "Let’s Get Started",
+    bundleCta: "View Bundle Package",
+  },
+  process: { eyebrow: "Process", title: "From first call to growth" },
+  /** Name of the page in the breadcrumb trail of its structured data. */
+  breadcrumb: "Services",
+} as const;
+
+/** Labels of one service panel on the Services page and of its package comparison window (components/sections/ServiceGrid.tsx). */
+export const SERVICE_PANEL = {
+  tagline: "Personalised service · Worldwide",
+  aboutLabel: "About the service",
+  fullPage: "Read the full service page",
+  included: "What’s included",
+  outcomes: "Expected outcomes",
+  tools: "Tools & technologies",
+  packages: {
+    eyebrow: "Flexible options",
+    title: "Choose your package",
+    count: "3 options",
+    /** `{service}` is the service title. */
+    groupLabel: "{service} packages",
+    /** `{name}` is Basic, Standard or Premium. */
+    packageLabel: "{name} package",
+    quote: "Scope-based quote",
+    compare: "Compare packages",
+    request: "Request a quote",
+  },
+  compare: {
+    eyebrow: "Package comparison",
+    title: "Compare what’s included",
+    close: "Close package comparison",
+    tasks: "Tasks & features",
+    included: "Included",
+    notIncluded: "Not included",
+    note: "Every project is scoped around your goals and requirements. Final deliverables and pricing are confirmed in your quote.",
+    closeButton: "Close",
+    request: "Request a quote",
+  },
+  /** The plain card (not detailed) used when the grid is shown without panels. */
+  card: { explore: "Explore service" },
+} as const;
+
+/** Labels of the process tabs and steps (components/sections/Process.tsx). */
+export const PROCESS_COPY = {
+  groupLabel: "Choose a service to view its process",
+  phase: "PHASE",
+} as const;

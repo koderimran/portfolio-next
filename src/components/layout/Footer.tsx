@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowUp, Mail, Phone, MapPin, Globe } from "lucide-react";
-import { SITE } from "@/data/site";
+import { SITE, FOOTER } from "@/data/site";
 import { SERVICES } from "@/data/services";
 import { BUNDLE } from "@/data/ecommerce-service-package";
 import { AmbientGlow } from "@/components/ui/Ambient";
@@ -88,7 +88,7 @@ export function Footer() {
 
         <div className="mx-auto mt-8 max-w-xl text-center md:mt-10">
           <p className="text-sm leading-relaxed text-muted-foreground md:text-base">
-            {SITE.name} — {SITE.role}. Helping e-commerce brands and service businesses grow with measurable results.
+            {SITE.name} — {SITE.role}. {FOOTER.intro}
           </p>
         </div>
       </div>
@@ -97,11 +97,11 @@ export function Footer() {
       <div className="mt-12 border-t md:mt-14">
         <div className="container-page">
           <nav
-            aria-label="Footer"
+            aria-label={FOOTER.navLabel}
             className="mx-auto grid max-w-4xl gap-10 pb-12 pt-10 text-sm md:grid-cols-[1.05fr_1.35fr_0.7fr] md:gap-6 lg:gap-12"
           >
             <div>
-              <p className="eyebrow mb-4">Contact</p>
+              <p className="eyebrow mb-4">{FOOTER.contact}</p>
               <ul className="space-y-3 text-muted-foreground">
                 <li>
                   <a href={`mailto:${SITE.email}`} className="footer-link footer-row">
@@ -122,7 +122,7 @@ export function Footer() {
               </ul>
             </div>
             <div>
-              <p className="eyebrow mb-4">Services</p>
+              <p className="eyebrow mb-4">{FOOTER.services}</p>
               <ul className="space-y-3 text-muted-foreground">
                 {SERVICES.map((service) => (
                   <li key={service.slug}><Link href={`/services/${service.slug}`} className="footer-link">{service.title}</Link></li>
@@ -131,7 +131,7 @@ export function Footer() {
               </ul>
             </div>
             <div>
-              <p className="eyebrow mb-4">Social</p>
+              <p className="eyebrow mb-4">{FOOTER.social}</p>
               <ul className="space-y-3 text-muted-foreground">
                 {SITE.socials.map((s) => (
                   <li key={s.label}>
@@ -150,13 +150,13 @@ export function Footer() {
       <div className="border-t">
         <div className="container-page">
           <div className="flex flex-wrap items-center justify-between gap-3 py-5 text-xs text-muted-foreground">
-            <p>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} {SITE.name}. {FOOTER.rights}</p>
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
               className="inline-flex items-center gap-1.5 font-semibold text-foreground"
             >
-              Back to top <ArrowUp className="size-3.5" aria-hidden="true" />
+              {FOOTER.backToTop} <ArrowUp className="size-3.5" aria-hidden="true" />
             </button>
           </div>
         </div>

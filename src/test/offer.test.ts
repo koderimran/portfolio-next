@@ -25,7 +25,7 @@ describe("Package offer", () => {
     const home = read("src/app/page.tsx");
     const services = home.indexOf("<HomeServices />");
     const section = home.indexOf("<HomePackage />");
-    const work = home.indexOf('eyebrow="Selected work"');
+    const work = home.indexOf("eyebrow={HOME.work.eyebrow}");
 
     expect(services).toBeGreaterThan(-1);
     expect(section).toBeGreaterThan(services);

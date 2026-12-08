@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { ERROR_PAGE } from "@/data/error";
 
 export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
@@ -10,16 +11,16 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">This page didn&apos;t load</h1>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">{ERROR_PAGE.title}</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          {ERROR_PAGE.text}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => reset()}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
+            {ERROR_PAGE.retry}
           </button>
           {/* A plain link on purpose: it reloads the page, which also recovers from a broken client state. */}
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
@@ -27,7 +28,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Go home
+            {ERROR_PAGE.home}
           </a>
         </div>
       </div>

@@ -24,7 +24,7 @@ describe("Footer", () => {
     // The name comes first, before the text, the links and the bottom bar.
     expect(footer.indexOf("footer-brand")).toBeLessThan(footer.indexOf("SITE.role"));
     expect(footer.indexOf("SITE.role")).toBeLessThan(footer.indexOf("SERVICES.map"));
-    expect(footer.indexOf("SERVICES.map")).toBeLessThan(footer.indexOf("All rights reserved"));
+    expect(footer.indexOf("SERVICES.map")).toBeLessThan(footer.indexOf("FOOTER.rights"));
   });
 
   it("splits the name into its words with a real space between them, so it still reads as one name", () => {
@@ -35,9 +35,9 @@ describe("Footer", () => {
   });
 
   it("has three link columns in the order Contact, Services, Social, and no Pages column", () => {
-    const contact = footer.indexOf(">Contact</p>");
-    const services = footer.indexOf(">Services</p>");
-    const social = footer.indexOf(">Social</p>");
+    const contact = footer.indexOf(">{FOOTER.contact}</p>");
+    const services = footer.indexOf(">{FOOTER.services}</p>");
+    const social = footer.indexOf(">{FOOTER.social}</p>");
     expect(contact).toBeGreaterThan(-1);
     expect(contact).toBeLessThan(services);
     expect(services).toBeLessThan(social);
@@ -47,7 +47,7 @@ describe("Footer", () => {
 
   it("puts the social links in the bottom columns only (no pills in the intro), each with an icon", () => {
     expect(footer.match(/SITE\.socials\.map/g)?.length).toBe(1);
-    expect(footer.indexOf("SITE.socials.map")).toBeGreaterThan(footer.indexOf(">Social</p>"));
+    expect(footer.indexOf("SITE.socials.map")).toBeGreaterThan(footer.indexOf(">{FOOTER.social}</p>"));
     expect(footer).toContain("<SocialIcon label={s.label} />");
     expect(footer).not.toContain("rounded-full");
     // Every network in SITE.socials has its own mark, so none falls back to the globe.

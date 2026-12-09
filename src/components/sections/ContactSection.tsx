@@ -2,8 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
-import { SITE } from "@/data/site";
-import { CONTACT } from "@/data/contact";
+import { SITE } from "@/data/shared/site";
+import { CONTACT } from "@/data/pages/contact";
 import { fill } from "@/lib/utils";
 import { AmbientGlow } from "@/components/ui/Ambient";
 

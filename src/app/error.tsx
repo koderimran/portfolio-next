@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { ERROR_PAGE } from "@/data/error";
+import { ERROR_PAGE } from "@/data/pages/error";
 
 export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {

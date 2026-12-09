@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { NOT_FOUND } from "@/data/not-found";
+import { NOT_FOUND } from "@/data/pages/not-found";
 
 export default function NotFound() {
   return (

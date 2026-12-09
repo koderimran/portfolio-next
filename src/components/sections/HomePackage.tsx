@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, BadgePercent, BarChart3, LayoutTemplate, Megaphone } from "lucide-react";
-import { BUNDLE } from "@/data/ecommerce-service-package";
-import { OFFER } from "@/data/offer";
+import { BUNDLE } from "@/data/shared/package";
+import { OFFER } from "@/data/shared/offer";
 import { Reveal } from "@/components/ui/Reveal";
 import { AmbientGlow } from "@/components/ui/Ambient";
 
@@ -21,7 +21,7 @@ const PART_ICONS = { redesign: LayoutTemplate, tracking: BarChart3, ads: Megapho
  * bottom edges; it stands still on phones and when reduced motion is on. Text, panel and borders use the theme tokens;
  * only the lime pill is a fixed colour. The only offer wording here is that pill; the full offer line lives on the
  * package page.
- * All wording comes from OFFER (src/data/offer.ts) and BUNDLE (src/data/ecommerce-service-package.ts).
+ * All wording comes from OFFER (src/data/shared/offer.ts) and BUNDLE (src/data/shared/package.ts).
  */
 export function HomePackage() {
   const { home } = OFFER;

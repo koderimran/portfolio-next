@@ -43,10 +43,11 @@ src/
   components/
     ui/           building blocks: button, Reveal, Ambient, Portrait, JsonLd, Accent, BundleVisuals
     layout/       Header, Footer, ThemeProvider
-    sections/     page sections: CtaBand, SectionIntro, PageHero, HomeServices, HomePackage, ServiceGrid, WorkGrid, Reviews, Process, Faq, ContactSection
-  data/           all the content, one file per page: home.ts, about.ts, portfolio.ts, services.ts, service-pages.ts,
-                  ecommerce-service-package.ts, contact.ts, not-found.ts, error.ts, and shared site.ts, faq.ts,
-                  testimonials.ts, offer.ts, seo.ts
+    sections/     page sections: CtaBand, SectionIntro, SectionHead, PageHero, HomeServices, HomePackage, ServiceGrid, WorkGrid, Reviews, Process, ProcessSteps, Faq, ContactSection
+  data/           all the content (plain TypeScript, no JSX)
+    pages/        the wording of one page each: home, about, portfolio, services, service-pages,
+                  ecommerce-service-package, contact, not-found, error
+    shared/       what several pages read: site, seo, services, process, package, works, faq, testimonials, offer
   lib/            code only: seo.ts (builds metadata and JSON-LD), utils.ts
   test/           vitest tests
 public/           favicon, og-image, robots.txt, sitemap.xml, llms.txt, portrait, logos (images/)
@@ -56,7 +57,7 @@ Read `AGENTS.md` before changing the design: it lists the rules the owner has de
 
 ## SEO
 
-Every page exports `metadata = pageMetadata("/path")` (title, description, canonical, Open Graph, Twitter card, robots) and renders `<JsonLd data={[...]} />`. Titles and descriptions are in `PAGE_SEO` in `src/data/seo.ts` (the code that builds the tags is `src/lib/seo.ts`); `src/test/seo.test.ts` locks their length and checks `public/sitemap.xml`.
+Every page exports `metadata = pageMetadata("/path")` (title, description, canonical, Open Graph, Twitter card, robots) and renders `<JsonLd data={[...]} />`. Titles and descriptions are in `PAGE_SEO` in `src/data/shared/seo.ts` (the code that builds the tags is `src/lib/seo.ts`); `src/test/seo.test.ts` locks their length and checks `public/sitemap.xml`.
 
 ## Deploy
 

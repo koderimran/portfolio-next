@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { BUNDLE } from "@/data/ecommerce-service-package";
-import { OFFER } from "@/data/offer";
+import { BUNDLE } from "@/data/shared/package";
+import { OFFER } from "@/data/shared/offer";
 
 const ROOT = process.cwd();
 const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
@@ -86,6 +86,6 @@ describe("Package offer", () => {
   });
 
   it("is not part of the package's structured data", () => {
-    expect(read("src/lib/seo.ts")).not.toContain("@/data/offer");
+    expect(read("src/lib/seo.ts")).not.toContain("@/data/shared/offer");
   });
 });

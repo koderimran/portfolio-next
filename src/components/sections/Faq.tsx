@@ -1,4 +1,4 @@
-import { FAQS } from "@/data/faq";
+import { FAQS } from "@/data/shared/faq";
 import { Reveal } from "@/components/ui/Reveal";
 
 /** The visible FAQ. Home and About use the shared FAQS; a page with its own questions passes `items`. */

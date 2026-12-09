@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BadgePercent, BarChart3, Check, Clock, Gauge, Globe, LayoutTemplate, MapPin, Megaphone, MousePointerClick, Rocket, Store, Target, Unplug, X } from "lucide-react";
-import { BUNDLE, PACKAGE_PAGE } from "@/data/ecommerce-service-package";
-import { OFFER } from "@/data/offer";
-import { SITE, WORK_WITH } from "@/data/site";
-import { PROCESS_COPY, SERVICES_PAGE } from "@/data/services";
+import { BUNDLE } from "@/data/shared/package";
+import { PACKAGE_PAGE } from "@/data/pages/ecommerce-service-package";
+import { OFFER } from "@/data/shared/offer";
+import { SITE, WORK_WITH } from "@/data/shared/site";
+import { PACKAGE_PROCESS } from "@/data/shared/process";
+import { SERVICES_PAGE } from "@/data/pages/services";
 import { ID, bundleJsonLd, breadcrumbId, breadcrumbJsonLd, faqPageJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { Faq } from "@/components/sections/Faq";
+import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { SectionHead } from "@/components/sections/SectionHead";
 import { SectionIntro } from "@/components/sections/SectionIntro";
 import { CtaBand } from "@/components/sections/CtaBand";
@@ -39,7 +42,7 @@ const copy = PACKAGE_PAGE;
 /**
  * Landing page of the E-commerce Service Package (website redesign + tracking implementation + ads management).
  * Order: hero, tools, the problem, the three parts, why one package, process, the free-audit offer, who it is
- * for, who Imran is, FAQ, closing call to action. All text comes from BUNDLE and PACKAGE_PAGE (src/data/ecommerce-service-package.ts).
+ * for, who Imran is, FAQ, closing call to action. All text comes from BUNDLE (src/data/shared/package.ts) and PACKAGE_PAGE (src/data/pages/ecommerce-service-package.ts).
  */
 export default function EcommercePackagePage() {
   const { offer } = BUNDLE;
@@ -76,7 +79,7 @@ export default function EcommercePackagePage() {
         </div>
       </section>
 
-      {/* The client offer (OFFER, src/data/offer.ts): the package is where it applies, as the home section says */}
+      {/* The client offer (OFFER, src/data/shared/offer.ts): the package is where it applies, as the home section says */}
       <section className="rule-b bg-[oklch(0.90_0.17_128)] text-[oklch(0.20_0.035_255)]">
         <div className="container-page flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:gap-4">
           <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-[oklch(0.235_0.035_155)] px-3 py-1 text-xs font-extrabold text-[oklch(0.90_0.17_128)]">
@@ -232,18 +235,7 @@ export default function EcommercePackagePage() {
       <section className="ambient-grid-host container-page pb-16 md:pb-24">
         <AmbientGrid />
         <SectionHead eyebrow={copy.process.eyebrow} title={copy.process.title} />
-        <ol className="process-journey mt-10">
-          {BUNDLE.process.map((step, index) => (
-            <li key={step.title} className="process-journey-step">
-              <span className="process-journey-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-              <div className="process-journey-copy">
-                <h3 className="process-step-title">{step.title}</h3>
-                <p>{step.text}</p>
-              </div>
-              <span className="process-journey-phase">{PROCESS_COPY.phase} {String(index + 1).padStart(2, "0")}</span>
-            </li>
-          ))}
-        </ol>
+        <ProcessSteps steps={PACKAGE_PROCESS} className="mt-10" />
       </section>
 
       {/* The offer: the free audit */}

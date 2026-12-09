@@ -2,8 +2,8 @@
  * Copy of the home page (src/app/page.tsx) and of the service cards on it (components/sections/HomeServices.tsx).
  * A heading with a coloured ending is `{ lead, accent }`: `lead` is the plain start (keep its trailing space),
  * `accent` is the part set in green serif italic. In `hero.intro` an `{ strong }` part is set in bold.
- * The "Complete solution" band after the Services section reads offer.ts, the FAQ reads faq.ts, the reviews
- * read testimonials.ts and the projects read portfolio.ts.
+ * The "Complete solution" band after the Services section reads shared/offer.ts, the FAQ reads shared/faq.ts, the reviews
+ * read shared/testimonials.ts, the projects read shared/works.ts and the process reads shared/process.ts.
  */
 export const HOME = {
   hero: {

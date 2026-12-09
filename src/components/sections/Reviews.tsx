@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { REVIEWS, REVIEWS_SECTION } from "@/data/testimonials";
+import { REVIEWS, REVIEWS_SECTION } from "@/data/shared/testimonials";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function Reviews() {

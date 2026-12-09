@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import { WORKS, WORK_GRID } from "@/data/portfolio";
+import { WORKS, WORK_GRID } from "@/data/shared/works";
 import { fill } from "@/lib/utils";
 import { Reveal } from "@/components/ui/Reveal";
 

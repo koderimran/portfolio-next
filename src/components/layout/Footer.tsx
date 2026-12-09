@@ -3,9 +3,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowUp, Mail, Phone, MapPin, Globe } from "lucide-react";
-import { SITE, FOOTER } from "@/data/site";
-import { SERVICES } from "@/data/services";
-import { BUNDLE } from "@/data/ecommerce-service-package";
+import { SITE, FOOTER } from "@/data/shared/site";
+import { SERVICES } from "@/data/shared/services";
+import { BUNDLE } from "@/data/shared/package";
 import { AmbientGlow } from "@/components/ui/Ambient";
 
 /**

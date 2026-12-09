@@ -1,6 +1,6 @@
 /**
  * The client offer: a percentage off the quote when a client chooses the E-commerce Service Package (BUNDLE in
- * ecommerce-service-package.ts). It is shown in two places that both read this file: the full-width "Complete solution" band after
+ * shared/package.ts). It is shown in two places that both read this file: the full-width "Complete solution" band after
  * the Services section on the home page (HomePackage.tsx, which only carries the short pill) and the slim offer
  * strip under the hero of the package page (src/app/ecommerce-service-package/page.tsx), which says it in full.
  *

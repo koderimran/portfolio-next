@@ -1,8 +1,11 @@
 /**
- * The four services (what each one includes) and the tables the Services page and the service pages share:
- * the Basic / Standard / Premium packages and the four process steps of each service. Plain data on purpose
- * (no "use client", no JSX): server components read it too, and a server component cannot read a value that is
- * exported from a "use client" file. The copy of each /services/<slug> page is in service-pages.ts.
+ * The four services (what each one includes) and their Basic / Standard / Premium packages. Every page that
+ * lists or links a service reads this file: the home cards, the Services page, the service pages, the footer
+ * and the structured data. Plain data on purpose (no "use client", no JSX): server components read it too, and
+ * a server component cannot read a value that is exported from a "use client" file.
+ *
+ * The process steps of each service are in shared/process.ts, the copy of the Services page is in pages/services.ts and
+ * the copy of each /services/<slug> page is in pages/service-pages.ts.
  */
 
 export type Service = {
@@ -109,95 +112,3 @@ export const SERVICE_PACKAGES: Record<string, { name: string; summary: string; f
     { name: "Premium", summary: "A complete website or WooCommerce build with growth foundations.", features: ["Everything in Standard", "WooCommerce setup when required", "Product and checkout improvements", "Performance and technical SEO review", "Marketing integrations and handover"] },
   ],
 };
-
-/** The four steps of each service: the Services page and the service pages read this one table. */
-export const SERVICE_PROCESSES: Record<string, { title: string; text: string }[]> = {
-  "web-analytics-tracking": [
-    { title: "Measurement discovery", text: "We map your business goals, customer journey and the actions that matter across your website or store." },
-    { title: "Tracking plan", text: "I define the GA4 events, conversion actions, parameters and platforms needed for reliable measurement." },
-    { title: "Implementation", text: "I configure GA4, Google Tag Manager and the required advertising pixels or integrations." },
-    { title: "Testing & handover", text: "I validate events and conversion data, resolve issues and document the setup so you can use it confidently." },
-  ],
-  "ads-management-optimization": [
-    { title: "Account & goal audit", text: "We review your offer, audience, account history and business goals to understand what needs attention." },
-    { title: "Campaign strategy", text: "I plan the campaign structure, keywords, audiences, budget and messaging around your objectives." },
-    { title: "Build & launch", text: "I set up campaigns, ads, assets and conversion measurement, then check everything before launch." },
-    { title: "Optimise & report", text: "I review search terms and performance data, make informed improvements and share clear reporting." },
-  ],
-  "shopify-design-tracking-ads": [
-    { title: "Store discovery", text: "We define your products, audience, store requirements and the shopping experience your customers need." },
-    { title: "Design & development", text: "I shape the storefront, customise the theme and build clear product, collection and content pages." },
-    { title: "Integrations & tracking", text: "I configure essential apps, payment and marketing integrations, plus GA4 and e-commerce tracking where required." },
-    { title: "Testing & launch", text: "I test the shopping journey across devices, check key store functions and prepare the storefront for launch." },
-  ],
-  "wordpress-design-tracking-ads": [
-    { title: "Discovery & planning", text: "We clarify your website goals, audience, content needs and the structure that will support your business." },
-    { title: "Design & development", text: "I create responsive page layouts and build your WordPress website or WooCommerce store around the agreed scope." },
-    { title: "Integrations & tracking", text: "I configure essential plugins and integrations, then implement analytics and conversion tracking as needed." },
-    { title: "Quality check & launch", text: "I test forms, navigation, store functions and responsive layouts before launch and handover." },
-  ],
-};
-
-/** Short names of the services on the process tabs (Services page and home page). Keyed by slug. */
-export const SERVICE_PROCESS_LABELS: Record<string, string> = {
-  "web-analytics-tracking": "Analytics & Tracking",
-  "ads-management-optimization": "Paid Ads",
-  "shopify-design-tracking-ads": "Shopify",
-  "wordpress-design-tracking-ads": "WordPress",
-};
-
-/** Copy of the Services page (src/app/services/page.tsx). */
-export const SERVICES_PAGE = {
-  hero: {
-    eyebrow: "Services",
-    title: "Websites, Ads & Analytics — All Under One Roof.",
-    text: "Get professional website design, expert Google Ads management, and accurate analytics and conversion tracking, all delivered by one dedicated specialist to help your business grow.",
-    /** The secondary (outline) button; the primary one is the link to the package page. */
-    cta: "Let’s Get Started",
-    bundleCta: "View Bundle Package",
-  },
-  process: { eyebrow: "Process", title: "From first call to growth" },
-  /** Name of the page in the breadcrumb trail of its structured data. */
-  breadcrumb: "Services",
-} as const;
-
-/** Labels of one service panel on the Services page and of its package comparison window (components/sections/ServiceGrid.tsx). */
-export const SERVICE_PANEL = {
-  tagline: "Personalised service · Worldwide",
-  aboutLabel: "About the service",
-  fullPage: "Read the full service page",
-  included: "What’s included",
-  outcomes: "Expected outcomes",
-  tools: "Tools & technologies",
-  packages: {
-    eyebrow: "Flexible options",
-    title: "Choose your package",
-    count: "3 options",
-    /** `{service}` is the service title. */
-    groupLabel: "{service} packages",
-    /** `{name}` is Basic, Standard or Premium. */
-    packageLabel: "{name} package",
-    quote: "Scope-based quote",
-    compare: "Compare packages",
-    request: "Request a quote",
-  },
-  compare: {
-    eyebrow: "Package comparison",
-    title: "Compare what’s included",
-    close: "Close package comparison",
-    tasks: "Tasks & features",
-    included: "Included",
-    notIncluded: "Not included",
-    note: "Every project is scoped around your goals and requirements. Final deliverables and pricing are confirmed in your quote.",
-    closeButton: "Close",
-    request: "Request a quote",
-  },
-  /** The plain card (not detailed) used when the grid is shown without panels. */
-  card: { explore: "Explore service" },
-} as const;
-
-/** Labels of the process tabs and steps (components/sections/Process.tsx). */
-export const PROCESS_COPY = {
-  groupLabel: "Choose a service to view its process",
-  phase: "PHASE",
-} as const;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SERVICES } from "@/data/services";
+import { SERVICES } from "@/data/shared/services";
 
 describe("Services", () => {
   it("uses the agreed names and URL slugs", () => {

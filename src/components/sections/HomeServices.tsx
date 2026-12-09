@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Sparkles, Wallet, ShieldCheck } from "lucide-react";
-import { SERVICES } from "@/data/services";
-import { HOME } from "@/data/home";
-import { servicePage } from "@/data/service-pages";
+import { SERVICES } from "@/data/shared/services";
+import { HOME } from "@/data/pages/home";
+import { servicePage } from "@/data/pages/service-pages";
 import { Reveal } from "@/components/ui/Reveal";
 
 const { serviceCard } = HOME;

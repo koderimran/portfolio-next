@@ -4,12 +4,15 @@ import { notFound } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
 import { ArrowRight, ArrowUpRight, BarChart3, Check, ChevronRight, Clock, Globe, LayoutTemplate, MapPin, Megaphone, MousePointerClick, ShoppingBag, Target, Unplug, Wallet } from "lucide-react";
 import type { ComponentType } from "react";
-import { BUNDLE } from "@/data/ecommerce-service-package";
-import { servicePage, SERVICE_PAGE_COPY, type ServicePage } from "@/data/service-pages";
-import { SERVICES, type Service, SERVICE_PACKAGES, SERVICE_PROCESSES, PROCESS_COPY, SERVICES_PAGE } from "@/data/services";
-import { SITE, WORK_WITH } from "@/data/site";
+import { BUNDLE } from "@/data/shared/package";
+import { servicePage, SERVICE_PAGE_COPY, type ServicePage } from "@/data/pages/service-pages";
+import { SERVICES, type Service, SERVICE_PACKAGES } from "@/data/shared/services";
+import { SERVICE_PROCESSES } from "@/data/shared/process";
+import { SERVICES_PAGE } from "@/data/pages/services";
+import { SITE, WORK_WITH } from "@/data/shared/site";
 import { breadcrumbId, breadcrumbJsonLd, faqPageJsonLd, pageMetadata, serviceId, serviceJsonLd, servicePath, webPageJsonLd } from "@/lib/seo";
 import { Faq } from "@/components/sections/Faq";
+import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { SectionHead } from "@/components/sections/SectionHead";
 import { SectionIntro } from "@/components/sections/SectionIntro";
 import { CtaBand } from "@/components/sections/CtaBand";
@@ -23,7 +26,7 @@ import { fill } from "@/lib/utils";
 type Params = { slug: string };
 
 /**
- * One page per service: /services/<slug>, for slugs in SERVICES (src/data/services.ts). Every slug is built at build time
+ * One page per service: /services/<slug>, for slugs in SERVICES (src/data/shared/services.ts). Every slug is built at build time
  * (generateStaticParams) and a slug that is not a service is a real 404 (dynamicParams = false, and notFound() as a
  * second guard), so crawlers get the status code and not a soft 404.
  */
@@ -59,9 +62,9 @@ const copy = SERVICE_PAGE_COPY;
 /**
  * Order: hero with an "at a glance" card, the short answer (what it is, what you get), the problems it solves,
  * what is included, the process, the three packages, who it is for, why work with Imran, the other services,
- * FAQ, closing call to action. What a service includes comes from SERVICES, the packages and the steps from
- * src/data/services.ts, the page-specific text from SERVICE_PAGES and the shared headings and labels from
- * SERVICE_PAGE_COPY (src/data/service-pages.ts).
+ * FAQ, closing call to action. What a service includes comes from SERVICES, the packages from
+ * src/data/shared/services.ts and the steps from src/data/shared/process.ts, the page-specific text from SERVICE_PAGES
+ * and the shared headings and labels from SERVICE_PAGE_COPY (src/data/pages/service-pages.ts).
  */
 function ServicePageView({ service, page }: { service: Service; page: ServicePage }) {
   const Icon = SERVICE_ICONS[service.slug] ?? BarChart3;
@@ -219,18 +222,7 @@ function ServicePageView({ service, page }: { service: Service; page: ServicePag
       <section className="ambient-grid-host container-page pb-16 md:pb-24">
         <AmbientGrid />
         <SectionHead eyebrow={copy.process.eyebrow} title={copy.process.title} />
-        <ol className="process-journey mt-10">
-          {steps.map((step, index) => (
-            <li key={step.title} className="process-journey-step">
-              <span className="process-journey-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-              <div className="process-journey-copy">
-                <h3 className="process-step-title">{step.title}</h3>
-                <p>{step.text}</p>
-              </div>
-              <span className="process-journey-phase">{PROCESS_COPY.phase} {String(index + 1).padStart(2, "0")}</span>
-            </li>
-          ))}
-        </ol>
+        <ProcessSteps steps={steps} className="mt-10" />
       </section>
 
       {/* Packages */}

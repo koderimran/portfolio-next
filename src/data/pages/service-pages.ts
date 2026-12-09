@@ -1,8 +1,8 @@
 /**
- * The page copy of the four service pages (/services/<slug>), one entry per service in SERVICES (services.ts).
+ * The page copy of the four service pages (/services/<slug>), one entry per service in SERVICES (shared/services.ts).
  *
  * What a service includes (deliverables, outcomes, tools) is NOT repeated here: the pages read it from SERVICES,
- * the packages and the process steps from services.ts, so a service has one source for each fact. This file only
+ * the packages from shared/services.ts and the process steps from shared/process.ts, so a service has one source for each fact. This file only
  * holds what is specific to the page: the heading, the problems it solves, who it is for, why work with Imran and
  * the questions (the FAQ becomes the page's FAQPage markup, so every answer is also what answer engines quote).
  *
@@ -11,7 +11,7 @@
  * scope-based quote that starts with the free 30-minute audit.
  */
 
-import { SITE } from "@/data/site";
+import { SITE } from "@/data/shared/site";
 
 export type PageItem = { title: string; text: string };
 export type PageFaq = { q: string; a: string };

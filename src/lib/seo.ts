@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { SITE } from "@/data/site";
-import { SERVICES, type Service } from "@/data/services";
-import { FAQS } from "@/data/faq";
-import { BUNDLE } from "@/data/ecommerce-service-package";
-import { PAGE_SEO, OG_ALT, ADDRESS, KNOWS_ABOUT } from "@/data/seo";
+import { SITE } from "@/data/shared/site";
+import { SERVICES, type Service } from "@/data/shared/services";
+import { FAQS } from "@/data/shared/faq";
+import { BUNDLE } from "@/data/shared/package";
+import { PAGE_SEO, OG_ALT, ADDRESS, KNOWS_ABOUT } from "@/data/shared/seo";
 
 /**
  * Everything search engines and answer engines (Google, Bing, ChatGPT, Perplexity, Gemini, Claude) read

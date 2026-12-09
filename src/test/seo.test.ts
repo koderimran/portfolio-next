@@ -1,12 +1,13 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { BUNDLE } from "@/data/ecommerce-service-package";
+import { BUNDLE } from "@/data/shared/package";
+import { PACKAGE_PROCESS } from "@/data/shared/process";
 import { ID, abs, breadcrumbJsonLd, bundleJsonLd, faqPageJsonLd, jsonLdScript, pageMetadata, serviceId, serviceJsonLd, servicePath, servicesJsonLd, siteJsonLd, type PagePath } from "@/lib/seo";
-import { PAGE_SEO } from "@/data/seo";
-import { SERVICE_PAGES } from "@/data/service-pages";
-import { FAQS } from "@/data/faq";
-import { SERVICES } from "@/data/services";
+import { PAGE_SEO } from "@/data/shared/seo";
+import { SERVICE_PAGES } from "@/data/pages/service-pages";
+import { FAQS } from "@/data/shared/faq";
+import { SERVICES } from "@/data/shared/services";
 
 const ROOT = process.cwd();
 const paths = Object.keys(PAGE_SEO) as PagePath[];
@@ -112,7 +113,7 @@ describe("E-commerce Service Package", () => {
     expect(BUNDLE.problems.length).toBe(3);
     expect(BUNDLE.reasons.length).toBe(3);
     expect(BUNDLE.audiences.length).toBe(3);
-    expect(BUNDLE.process.length).toBe(4);
+    expect(PACKAGE_PROCESS.length).toBe(4);
     expect(BUNDLE.offer.points.length).toBeGreaterThanOrEqual(3);
     expect(BUNDLE.comparison.rows.length).toBeGreaterThanOrEqual(4);
     expect(BUNDLE.faqs.length).toBeGreaterThanOrEqual(5);
@@ -203,7 +204,7 @@ describe("Service pages", () => {
     expect(read("src/components/sections/HomeServices.tsx")).toContain("href={`/services/${");
     expect(read("src/components/layout/Footer.tsx")).toContain("href={`/services/${");
     expect(read("src/components/sections/ServiceGrid.tsx")).toContain("href={`/services/${");
-    expect(read("src/data/site.ts")).toContain('{ to: "/services", label: "Services" }');
+    expect(read("src/data/shared/site.ts")).toContain('{ to: "/services", label: "Services" }');
     expect(read("src/components/sections/HomeServices.tsx")).not.toContain("/services#service-");
   });
 });

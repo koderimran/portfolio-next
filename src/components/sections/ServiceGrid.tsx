@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowUpRight, BarChart3, Megaphone, ShoppingBag, LayoutTemplate, Check, ListChecks, X } from "lucide-react";
-import { SERVICES, SERVICE_PACKAGES, SERVICE_PANEL } from "@/data/services";
+import { SERVICES, SERVICE_PACKAGES } from "@/data/shared/services";
+import { SERVICE_PANEL } from "@/data/pages/services";
 import { Reveal } from "@/components/ui/Reveal";
 import { fill } from "@/lib/utils";
 

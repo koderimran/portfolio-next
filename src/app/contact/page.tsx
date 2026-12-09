@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ID, breadcrumbId, breadcrumbJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
-import { CONTACT } from "@/data/contact";
+import { CONTACT } from "@/data/pages/contact";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { JsonLd } from "@/components/ui/JsonLd";
 

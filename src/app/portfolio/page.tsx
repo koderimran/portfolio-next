@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { WORKS, DEMO_STATS, SHOW_DEMO_BADGE, PORTFOLIO } from "@/data/portfolio";
+import { WORKS } from "@/data/shared/works";
+import { DEMO_STATS, SHOW_DEMO_BADGE, PORTFOLIO } from "@/data/pages/portfolio";
 import { fill } from "@/lib/utils";
 import { breadcrumbId, breadcrumbJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { Reveal } from "@/components/ui/Reveal";

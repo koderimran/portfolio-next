@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
-import { CTA_BAND } from "@/data/site";
+import { CTA_BAND } from "@/data/shared/site";
 
 /**
  * The closing call-to-action band. The wording can be changed per page; the defaults are the site-wide text.

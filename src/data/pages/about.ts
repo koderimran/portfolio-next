@@ -1,6 +1,6 @@
-import { SITE } from "@/data/site";
+import { SITE } from "@/data/shared/site";
 
-/** Copy of the About page (src/app/about/page.tsx). The FAQ answers are in faq.ts. */
+/** Copy of the About page (src/app/about/page.tsx). The FAQ answers are in shared/faq.ts. */
 export const ABOUT = {
   hero: {
     eyebrow: "About me",

@@ -10,8 +10,8 @@ describe("Closing call-to-action band", () => {
   const css = read("src/app/globals.css");
 
   it("keeps its wording and one primary button", () => {
-    // The wording lives in CTA_BAND (src/data/site.ts), the markup in the component.
-    const data = read("src/data/site.ts");
+    // The wording lives in CTA_BAND (src/data/shared/site.ts), the markup in the component.
+    const data = read("src/data/shared/site.ts");
     expect(data).toContain("Free 30-Minute Audit");
     expect(data).toContain('href: "/contact"');
     expect(band).toContain("CTA_BAND.strong");

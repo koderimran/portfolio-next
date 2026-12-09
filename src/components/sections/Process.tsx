@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { SERVICES, SERVICE_PROCESSES, SERVICE_PROCESS_LABELS, PROCESS_COPY } from "@/data/services";
+import { SERVICES } from "@/data/shared/services";
+import { SERVICE_PROCESSES, SERVICE_PROCESS_LABELS, PROCESS_COPY } from "@/data/shared/process";
+import { ProcessSteps } from "@/components/sections/ProcessSteps";
 
 export function Process() {
   const [activeService, setActiveService] = useState(SERVICES[0].slug);
@@ -22,18 +24,7 @@ export function Process() {
           </button>
         ))}
       </div>
-      <ol className="process-journey" aria-live="polite">
-        {steps.map((step, index) => (
-          <li key={`${activeService}-${step.title}`} className="process-journey-step">
-            <span className="process-journey-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-            <div className="process-journey-copy">
-              <h3 className="process-step-title">{step.title}</h3>
-              <p>{step.text}</p>
-            </div>
-            <span className="process-journey-phase">{PROCESS_COPY.phase} {String(index + 1).padStart(2, "0")}</span>
-          </li>
-        ))}
-      </ol>
+      <ProcessSteps steps={steps} keyPrefix={activeService} live />
     </div>
   );
 }

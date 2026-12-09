@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { PAGE_SEO } from "@/data/seo";
+import { PAGE_SEO } from "@/data/shared/seo";
 
 const ROOT = process.cwd();
 const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
@@ -58,6 +58,7 @@ describe("App structure", () => {
       "sections/HomePackage",
       "sections/HomeServices",
       "sections/PageHero",
+      "sections/ProcessSteps",
       "sections/Reviews",
       "sections/SectionHead",
       "sections/SectionIntro",
@@ -69,9 +70,9 @@ describe("App structure", () => {
   it("reads shared data from plain modules, never from a file marked \"use client\"", () => {
     // A server component cannot read a value exported from a client file, only render its components.
     // So the data tables of the service pages live in src/data, not in ServiceGrid.tsx.
-    expect(read("src/data/services.ts").startsWith('"use client"')).toBe(false);
+    expect(read("src/data/shared/services.ts").startsWith('"use client"')).toBe(false);
     expect(read("src/components/sections/ServiceGrid.tsx")).not.toContain("export const SERVICE_");
-    expect(read("src/app/services/[slug]/page.tsx")).toContain('@/data/services"');
+    expect(read("src/app/services/[slug]/page.tsx")).toContain('@/data/shared/services"');
   });
 
   it("exports only what Next.js allows from a page file", () => {
@@ -89,18 +90,38 @@ describe("App structure", () => {
     expect(entries.filter((e) => e.isDirectory()).map((e) => e.name).sort()).toEqual(["layout", "sections", "ui"]);
   });
 
-  it("keeps the content of every page in its own file in src/data, as plain modules", () => {
-    const files = ["site", "home", "about", "portfolio", "services", "service-pages", "ecommerce-service-package", "contact", "offer", "faq", "testimonials", "seo", "not-found", "error"];
-    for (const file of files) {
-      expect(existsSync(join(ROOT, `src/data/${file}.ts`)), file).toBe(true);
-      const source = read(`src/data/${file}.ts`);
-      // Content is data: no "use client", no React and no JSX, so a server component can read it.
-      expect(source.startsWith('"use client"'), file).toBe(false);
-      expect(source, file).not.toMatch(/from "react"|from "next\//);
+  it("keeps all content in src/data, split into pages/ (one file per page) and shared/ (used by several pages)", () => {
+    const pages = ["home", "about", "portfolio", "services", "service-pages", "ecommerce-service-package", "contact", "not-found", "error"];
+    const shared = ["site", "seo", "services", "process", "package", "works", "faq", "testimonials", "offer"];
+    const entries = readdirSync(join(ROOT, "src/data"), { withFileTypes: true });
+    // No loose files at the top: every file is either one page's own copy or shared.
+    expect(entries.filter((e) => e.isFile()).map((e) => e.name)).toEqual([]);
+    expect(entries.filter((e) => e.isDirectory()).map((e) => e.name).sort()).toEqual(["pages", "shared"]);
+    for (const [folder, files] of [["pages", pages], ["shared", shared]] as const) {
+      expect(readdirSync(join(ROOT, "src/data", folder)).sort(), folder).toEqual(files.map((f) => `${f}.ts`).sort());
+      for (const file of files) {
+        const source = read(`src/data/${folder}/${file}.ts`);
+        // Content is data: no "use client", no React and no JSX, so a server component can read it.
+        expect(source.startsWith('"use client"'), `${folder}/${file}`).toBe(false);
+        expect(source, `${folder}/${file}`).not.toMatch(/from "react"|from "next\//);
+      }
     }
     // The old home of the content tables is gone.
     for (const file of ["site", "bundle", "offer", "service-pages", "service-content"]) {
       expect(existsSync(join(ROOT, `src/lib/${file}.ts`)), `src/lib/${file}.ts`).toBe(false);
     }
+  });
+
+  it("shows every process through ProcessSteps, so the markup of a step exists once", () => {
+    // The home and Services pages show the tabs (Process), the service pages and the package page only their steps.
+    expect(read("src/components/sections/Process.tsx")).toContain("<ProcessSteps");
+    expect(read("src/app/services/[slug]/page.tsx")).toContain("<ProcessSteps");
+    expect(read("src/app/ecommerce-service-package/page.tsx")).toContain("<ProcessSteps");
+    for (const file of ["src/components/sections/Process.tsx", "src/app/services/[slug]/page.tsx", "src/app/ecommerce-service-package/page.tsx"]) {
+      // The step list (`process-journey-step`) lives in ProcessSteps only; the number badge class is also used by other blocks.
+      expect(read(file), file).not.toContain("process-journey-step");
+      expect(read(file), file).not.toContain('<ol className="process-journey');
+    }
+    expect(read("src/components/sections/ProcessSteps.tsx")).toContain("process-journey-step");
   });
 });

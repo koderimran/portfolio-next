@@ -6,7 +6,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Menu, X, Sun, Moon, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/layout/ThemeProvider";
-import { LOGO, NAV, BOOK_CALL, HEADER } from "@/data/site";
+import { LOGO, NAV, BOOK_CALL, HEADER } from "@/data/shared/site";
 
 function BrandLogo() {
   const { theme } = useTheme();

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { HOME } from "@/data/home";
+import { HOME } from "@/data/pages/home";
 import { ID, faqPageJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { SectionHead } from "@/components/sections/SectionHead";
 import { SectionIntro } from "@/components/sections/SectionIntro";

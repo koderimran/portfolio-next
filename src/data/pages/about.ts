@@ -1,4 +1,4 @@
-import { SITE } from "@/data/shared/site";
+import { SITE } from "@/config/site";
 
 /** Copy of the About page (src/app/about/page.tsx). The FAQ answers are in shared/faq.ts. */
 export const ABOUT = {

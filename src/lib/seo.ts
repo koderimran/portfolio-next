@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { SITE } from "@/data/shared/site";
+import { SITE } from "@/config/site";
+import { SOCIALS } from "@/config/social";
+import { FAVICON, LANG, LOCALE, OG_IMAGE, ROBOTS, SCHEMA_URL, TWITTER_HANDLE } from "@/config/metadata";
 import { SERVICES, type Service } from "@/data/shared/services";
 import { FAQS } from "@/data/shared/faq";
 import { BUNDLE } from "@/data/shared/package";
@@ -32,9 +34,8 @@ export const servicePath = (slug: string) => `/services/${slug}` as ServicePath;
 /** Stable @id of a service: its own page, so the offer catalog, the Services page and the page itself agree. */
 export const serviceId = (slug: string) => `${abs(servicePath(slug))}#service`;
 
-const SCHEMA = "https://schema.org";
-const SOCIALS = SITE.socials.map((s) => s.href);
-const IMAGE = { "@type": "ImageObject", url: SITE.ogImage, width: 1200, height: 630 };
+const SAME_AS = SOCIALS.map((s) => s.href);
+const IMAGE = { "@type": "ImageObject", url: OG_IMAGE.url, width: OG_IMAGE.width, height: OG_IMAGE.height };
 
 /** A JSON-LD <script> (rendered by components/JsonLd.tsx). "<" is escaped so no text in the data can ever close the tag early. */
 export function jsonLdScript(data: object) {
@@ -48,7 +49,7 @@ export function jsonLdScript(data: object) {
  */
 export function siteJsonLd() {
   return {
-    "@context": SCHEMA,
+    "@context": SCHEMA_URL,
     "@graph": [
       {
         "@type": "WebSite",
@@ -57,7 +58,7 @@ export function siteJsonLd() {
         name: SITE.brand,
         alternateName: [SITE.name, "koderimran.com"],
         description: PAGE_SEO["/"].description,
-        inLanguage: "en",
+        inLanguage: LANG,
         publisher: { "@id": ID.person },
       },
       {
@@ -73,7 +74,7 @@ export function siteJsonLd() {
         address: ADDRESS,
         nationality: { "@type": "Country", name: "Bangladesh" },
         knowsAbout: KNOWS_ABOUT,
-        sameAs: SOCIALS,
+        sameAs: SAME_AS,
         worksFor: { "@id": ID.business },
       },
       {
@@ -81,7 +82,7 @@ export function siteJsonLd() {
         "@id": ID.business,
         name: SITE.brand,
         url: abs("/"),
-        image: SITE.ogImage,
+        image: OG_IMAGE.url,
         description: PAGE_SEO["/"].description,
         email: SITE.email,
         telephone: SITE.phone,
@@ -97,7 +98,7 @@ export function siteJsonLd() {
         },
         founder: { "@id": ID.person },
         knowsAbout: KNOWS_ABOUT,
-        sameAs: SOCIALS,
+        sameAs: SAME_AS,
         serviceType: SERVICES.map((s) => s.title),
         hasOfferCatalog: {
           "@type": "OfferCatalog",
@@ -127,7 +128,7 @@ export const breadcrumbId = (path: PagePath) => `${abs(path)}#breadcrumb`;
 export function breadcrumbJsonLd(page: Exclude<PagePath, "/">, name: string, parent?: Crumb) {
   const crumbs: Crumb[] = [{ name: "Home", path: "/" }, ...(parent ? [parent] : []), { name, path: page }];
   return {
-    "@context": SCHEMA,
+    "@context": SCHEMA_URL,
     "@type": "BreadcrumbList",
     "@id": breadcrumbId(page),
     itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: abs(c.path) })),
@@ -137,13 +138,13 @@ export function breadcrumbJsonLd(page: Exclude<PagePath, "/">, name: string, par
 /** The page itself (WebPage, AboutPage, ContactPage, CollectionPage), tied to the site and its owner. */
 export function webPageJsonLd(path: PagePath, type: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage", extra: object = {}) {
   return {
-    "@context": SCHEMA,
+    "@context": SCHEMA_URL,
     "@type": type,
     "@id": `${abs(path)}#webpage`,
     url: abs(path),
     name: PAGE_SEO[path].title,
     description: PAGE_SEO[path].description,
-    inLanguage: "en",
+    inLanguage: LANG,
     isPartOf: { "@id": ID.website },
     primaryImageOfPage: IMAGE,
     ...extra,
@@ -153,7 +154,7 @@ export function webPageJsonLd(path: PagePath, type: "WebPage" | "AboutPage" | "C
 /** Question and answer pairs, straight from the visible FAQ so the markup always matches the page. */
 export function faqPageJsonLd(items: readonly { q: string; a: string }[] = FAQS) {
   return {
-    "@context": SCHEMA,
+    "@context": SCHEMA_URL,
     "@type": "FAQPage",
     mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
@@ -162,7 +163,7 @@ export function faqPageJsonLd(items: readonly { q: string; a: string }[] = FAQS)
 /** One Service per entry of SERVICES (the Services page), with the same @id as the offer catalog and the service pages. */
 export function servicesJsonLd() {
   return {
-    "@context": SCHEMA,
+    "@context": SCHEMA_URL,
     "@graph": SERVICES.map((s) => ({
       "@type": "Service",
       "@id": serviceId(s.slug),
@@ -183,7 +184,7 @@ export function servicesJsonLd() {
 export function serviceJsonLd(service: Service) {
   const path = servicePath(service.slug);
   return {
-    "@context": SCHEMA,
+    "@context": SCHEMA_URL,
     "@type": "Service",
     "@id": serviceId(service.slug),
     url: abs(path),
@@ -204,7 +205,7 @@ export function serviceJsonLd(service: Service) {
 /** The E-commerce Service Package as one Service made of its three parts (no price: it is a scope-based quote). */
 export function bundleJsonLd() {
   return {
-    "@context": SCHEMA,
+    "@context": SCHEMA_URL,
     "@type": "Service",
     "@id": ID.bundle,
     url: abs(BUNDLE.path),
@@ -221,8 +222,6 @@ export function bundleJsonLd() {
   };
 }
 
-const ROBOTS = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
-
 /** Title, description, share card and robots rules: the part of the head every page has in the same shape. */
 function baseMetadata(title: string, description: string, url: string | undefined, ogType: "website" | "profile"): Metadata {
   return {
@@ -235,16 +234,16 @@ function baseMetadata(title: string, description: string, url: string | undefine
       ...(url ? { url } : {}),
       type: ogType,
       siteName: SITE.brand,
-      locale: "en_US",
-      images: [{ url: SITE.ogImage, type: "image/jpeg", width: 1200, height: 630, alt: OG_ALT }],
+      locale: LOCALE,
+      images: [{ url: OG_IMAGE.url, type: OG_IMAGE.type, width: OG_IMAGE.width, height: OG_IMAGE.height, alt: OG_ALT }],
     } as NonNullable<Metadata["openGraph"]>,
     twitter: {
       card: "summary_large_image",
-      site: "@koderimran",
-      creator: "@koderimran",
+      site: TWITTER_HANDLE,
+      creator: TWITTER_HANDLE,
       title,
       description,
-      images: [{ url: SITE.ogImage, alt: OG_ALT }],
+      images: [{ url: OG_IMAGE.url, alt: OG_ALT }],
     },
     // Let Google show full-size image previews and long snippets (also what answer engines quote from).
     other: { robots: ROBOTS },
@@ -268,6 +267,6 @@ export function rootMetadata(): Metadata {
   return {
     ...baseMetadata(title, description, undefined, "website"),
     metadataBase: new URL(SITE.url),
-    icons: { icon: [{ url: "/favicon.png", type: "image/png" }] },
+    icons: { icon: [{ url: FAVICON.url, type: FAVICON.type }] },
   };
 }

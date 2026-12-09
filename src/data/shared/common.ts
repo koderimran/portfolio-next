@@ -1,44 +1,10 @@
-/** The owner photo lives in public/ (a plain URL), the same file in both themes. */
-const portrait = "/koder-imran-portrait.png";
+import { SITE } from "@/config/site";
 
-const SITE_URL = "https://koderimran.com";
-/** Social cards need an absolute URL; the bundled image path is relative. */
-const absolute = (path: string) => (/^https?:/.test(path) ? path : `${SITE_URL}${path}`);
-
-export const SITE = {
-  name: "Imran",
-  brand: "Koder Imran",
-  url: SITE_URL,
-  role: "Google Ads, Web Analytics & E-commerce Web Specialist",
-  email: "koderimran@gmail.com",
-  phone: "+8801737919566",
-  location: "Khilkhet, Dhaka, Bangladesh",
-  /** One transparent cut-out for both themes; the hero blends it with a mask per theme. */
-  portrait,
-  portraitUrl: absolute(portrait),
-  /** 1200x630 share card (public/og-image.jpg): the preview image for Google, social apps and AI answers. */
-  ogImage: `${SITE_URL}/og-image.jpg`,
-  socials: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/koderimran/" },
-    { label: "Facebook", href: "https://www.facebook.com/koderimran" },
-    { label: "Instagram", href: "https://www.instagram.com/koderimran" },
-    { label: "X", href: "https://x.com/koderimran" },
-  ],
-};
-
-/** The two logo files in public/images: the brush logo for the light theme, the neon brush logo for the dark one. */
-export const LOGO = {
-  light: "/images/koder-imran-brush.png",
-  dark: "/images/koder-imran-neon-brush.png",
-} as const;
-
-/** The menu of the header (components/layout/Header.tsx). A link is also marked as current on the pages below it. */
-export const NAV = [
-  { to: "/services", label: "Services" },
-  { to: "/portfolio", label: "Work" },
-  { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
-] as const;
+/**
+ * Wording that appears on several pages: the header, the closing call-to-action band, the footer and the "who you'll
+ * work with" block. The facts (name, email, links, menu, logos) are in src/config; the wording of one page is in
+ * src/data/pages.
+ */
 
 /** The call-to-action button of the header and the default second button of a page hero. */
 export const BOOK_CALL = { label: "Book a free call", href: "/contact" } as const;

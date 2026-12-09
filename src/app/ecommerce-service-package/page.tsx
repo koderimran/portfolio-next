@@ -4,7 +4,8 @@ import { ArrowRight, BadgePercent, BarChart3, Check, Clock, Gauge, Globe, Layout
 import { BUNDLE } from "@/data/shared/package";
 import { PACKAGE_PAGE } from "@/data/pages/ecommerce-service-package";
 import { OFFER } from "@/data/shared/offer";
-import { SITE, WORK_WITH } from "@/data/shared/site";
+import { SITE } from "@/config/site";
+import { WORK_WITH } from "@/data/shared/common";
 import { PACKAGE_PROCESS } from "@/data/shared/process";
 import { SERVICES_PAGE } from "@/data/pages/services";
 import { ID, bundleJsonLd, breadcrumbId, breadcrumbJsonLd, faqPageJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";

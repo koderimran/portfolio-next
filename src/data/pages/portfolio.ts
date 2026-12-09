@@ -1,9 +1,3 @@
-/**
- * DEMO DATA: নিচের problem, result আর DEMO_STATS-এর সংখ্যাগুলো শুধু layout দেখানোর জন্য বানানো।
- * আসল তথ্য বসিয়ে SHOW_DEMO_BADGE = false করুন। আসল না হলে এগুলো live site-এ রাখবেন না।
- */
-export const SHOW_DEMO_BADGE = true;
-
 /** DEMO: আপনার আসল সংখ্যা দিন। সংখ্যা না থাকলে array খালি রাখুন, section লুকিয়ে যাবে। */
 export const DEMO_STATS: { value: string; label: string }[] = [
   { value: "50+", label: "Websites & stores delivered" },

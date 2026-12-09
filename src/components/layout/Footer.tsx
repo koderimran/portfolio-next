@@ -3,7 +3,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowUp, Mail, Phone, MapPin, Globe } from "lucide-react";
-import { SITE, FOOTER } from "@/data/shared/site";
+import { SITE } from "@/config/site";
+import { SOCIALS } from "@/config/social";
+import { FOOTER } from "@/data/shared/common";
 import { SERVICES } from "@/data/shared/services";
 import { BUNDLE } from "@/data/shared/package";
 import { AmbientGlow } from "@/components/ui/Ambient";
@@ -11,7 +13,7 @@ import { AmbientGlow } from "@/components/ui/Ambient";
 /**
  * The marks of the social networks, drawn here on the same 24px grid with the same 2px round strokes as the lucide
  * icons (lucide-react no longer ships brand icons from version 1, so they are not imported). Keyed by the `label` in
- * `SITE.socials`; a network without a mark here gets a globe.
+ * `SOCIALS` (src/config/social.ts); a network without a mark here gets a globe.
  */
 const SOCIAL_MARKS: Record<string, ReactNode> = {
   LinkedIn: (
@@ -133,7 +135,7 @@ export function Footer() {
             <div>
               <p className="eyebrow mb-4">{FOOTER.social}</p>
               <ul className="space-y-3 text-muted-foreground">
-                {SITE.socials.map((s) => (
+                {SOCIALS.map((s) => (
                   <li key={s.label}>
                     <a href={s.href} target="_blank" rel="noopener noreferrer me" className="footer-link footer-row">
                       <SocialIcon label={s.label} />

@@ -2,7 +2,7 @@
  * The projects shown on the home page (Selected work, components/sections/WorkGrid.tsx) and on the Portfolio page,
  * and the labels of the home project cards. The copy of the Portfolio page itself is in pages/portfolio.ts.
  * DEMO DATA: the problem and result of every project are demo text, shown with a badge while
- * SHOW_DEMO_BADGE (pages/portfolio.ts) is true.
+ * SHOW_DEMO_BADGE (config/site.ts) is true.
  */
 
 export type WorkService = "Store Design" | "Tracking" | "Google Ads";
@@ -69,8 +69,6 @@ export const WORKS: Work[] = [
 export const WORK_GRID = {
   featuredAlt: "{name} website project by Imran",
   gridAlt: "{name} website designed by Imran",
-  /** Shown when a project's own image fails to load. */
-  fallbackImage: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=85",
   featuredBadge: "Featured project",
   featuredKicker: "Selected case study · 01",
   outcome: "Project outcome",

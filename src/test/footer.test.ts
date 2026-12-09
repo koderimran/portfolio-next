@@ -14,7 +14,7 @@ describe("Footer", () => {
     expect(footer).toContain('href={`/services/${service.slug}`}');
     expect(footer).toContain("BUNDLE.path");
     expect(footer).toContain("SERVICES.map");
-    expect(footer).toContain("SITE.socials");
+    expect(footer).toContain("SOCIALS.map");
   });
 
   it("opens with the brand name from SITE.brand, set as one full-width line", () => {
@@ -46,11 +46,11 @@ describe("Footer", () => {
   });
 
   it("puts the social links in the bottom columns only (no pills in the intro), each with an icon", () => {
-    expect(footer.match(/SITE\.socials\.map/g)?.length).toBe(1);
-    expect(footer.indexOf("SITE.socials.map")).toBeGreaterThan(footer.indexOf(">{FOOTER.social}</p>"));
+    expect(footer.match(/SOCIALS\.map/g)?.length).toBe(1);
+    expect(footer.indexOf("SOCIALS.map")).toBeGreaterThan(footer.indexOf(">{FOOTER.social}</p>"));
     expect(footer).toContain("<SocialIcon label={s.label} />");
     expect(footer).not.toContain("rounded-full");
-    // Every network in SITE.socials has its own mark, so none falls back to the globe.
+    // Every network in SOCIALS (src/config/social.ts) has its own mark, so none falls back to the globe.
     const marks = chrome.slice(chrome.indexOf("const SOCIAL_MARKS"), chrome.indexOf("function SocialIcon"));
     for (const label of ["LinkedIn", "Facebook", "Instagram", "X"]) expect(marks).toContain(`${label}:`);
   });

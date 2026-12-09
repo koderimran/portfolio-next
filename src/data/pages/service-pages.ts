@@ -11,7 +11,7 @@
  * scope-based quote that starts with the free 30-minute audit.
  */
 
-import { SITE } from "@/data/shared/site";
+import { SITE } from "@/config/site";
 
 export type PageItem = { title: string; text: string };
 export type PageFaq = { q: string; a: string };

@@ -92,7 +92,7 @@ describe("App structure", () => {
 
   it("keeps all content in src/data, split into pages/ (one file per page) and shared/ (used by several pages)", () => {
     const pages = ["home", "about", "portfolio", "services", "service-pages", "ecommerce-service-package", "contact", "not-found", "error"];
-    const shared = ["site", "seo", "services", "process", "package", "works", "faq", "testimonials", "offer"];
+    const shared = ["common", "seo", "services", "process", "package", "works", "faq", "testimonials", "offer"];
     const entries = readdirSync(join(ROOT, "src/data"), { withFileTypes: true });
     // No loose files at the top: every file is either one page's own copy or shared.
     expect(entries.filter((e) => e.isFile()).map((e) => e.name)).toEqual([]);
@@ -109,6 +109,20 @@ describe("App structure", () => {
     // The old home of the content tables is gone.
     for (const file of ["site", "bundle", "offer", "service-pages", "service-content"]) {
       expect(existsSync(join(ROOT, `src/lib/${file}.ts`)), `src/lib/${file}.ts`).toBe(false);
+    }
+  });
+
+  it("keeps the site's settings in src/config, which reads nothing from src/data or src/lib", () => {
+    const files = ["site", "metadata", "social", "navigation"];
+    const entries = readdirSync(join(ROOT, "src/config"), { withFileTypes: true });
+    expect(entries.filter((e) => e.isDirectory())).toEqual([]);
+    expect(entries.map((e) => e.name).sort()).toEqual(files.map((f) => `${f}.ts`).sort());
+    for (const file of files) {
+      const source = read(`src/config/${file}.ts`);
+      // Plain values: no "use client", no React, no Next.js, and nothing imported from data or lib (data and lib read config, never the other way round).
+      expect(source.startsWith('"use client"'), file).toBe(false);
+      expect(source, file).not.toMatch(/from "react"|from "next\//);
+      expect(source, file).not.toMatch(/from "@\/(data|lib|components|app)\//);
     }
   });
 

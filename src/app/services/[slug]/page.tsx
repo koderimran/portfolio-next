@@ -9,7 +9,8 @@ import { servicePage, SERVICE_PAGE_COPY, type ServicePage } from "@/data/pages/s
 import { SERVICES, type Service, SERVICE_PACKAGES } from "@/data/shared/services";
 import { SERVICE_PROCESSES } from "@/data/shared/process";
 import { SERVICES_PAGE } from "@/data/pages/services";
-import { SITE, WORK_WITH } from "@/data/shared/site";
+import { SITE } from "@/config/site";
+import { WORK_WITH } from "@/data/shared/common";
 import { breadcrumbId, breadcrumbJsonLd, faqPageJsonLd, pageMetadata, serviceId, serviceJsonLd, servicePath, webPageJsonLd } from "@/lib/seo";
 import { Faq } from "@/components/sections/Faq";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";

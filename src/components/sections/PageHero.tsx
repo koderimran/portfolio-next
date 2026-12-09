@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { AmbientGlow } from "@/components/ui/Ambient";
-import { BOOK_CALL } from "@/data/shared/site";
+import { BOOK_CALL } from "@/data/shared/common";
 
 export function PageHero({ eyebrow, title, text, cta = BOOK_CALL.label, compact = false, extraAction }: { eyebrow: string; title: string; text: string; cta?: string; compact?: boolean; extraAction?: ReactNode }) {
   return (

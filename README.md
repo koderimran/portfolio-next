@@ -44,10 +44,11 @@ src/
     ui/           building blocks: button, Reveal, Ambient, Portrait, JsonLd, Accent, BundleVisuals
     layout/       Header, Footer, ThemeProvider
     sections/     page sections: CtaBand, SectionIntro, SectionHead, PageHero, HomeServices, HomePackage, ServiceGrid, WorkGrid, Reviews, Process, ProcessSteps, Faq, ContactSection
+  config/         how the site runs: site (name, contact, logos, fonts), metadata (share image, robots, language), social, navigation
   data/           all the content (plain TypeScript, no JSX)
     pages/        the wording of one page each: home, about, portfolio, services, service-pages,
                   ecommerce-service-package, contact, not-found, error
-    shared/       what several pages read: site, seo, services, process, package, works, faq, testimonials, offer
+    shared/       what several pages read: common (header, footer, CTA band), seo, services, process, package, works, faq, testimonials, offer
   lib/            code only: seo.ts (builds metadata and JSON-LD), utils.ts
   test/           vitest tests
 public/           favicon, og-image, robots.txt, sitemap.xml, llms.txt, portrait, logos (images/)

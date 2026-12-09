@@ -1,4 +1,4 @@
-/** Copy of the Contact page and its form (components/sections/ContactSection.tsx). The email, phone and location are in shared/site.ts. */
+/** Copy of the Contact page and its form (components/sections/ContactSection.tsx). The email, phone and location are in config/site.ts. */
 export const CONTACT = {
   eyebrow: "Contact",
   title: "Let's grow your business.",

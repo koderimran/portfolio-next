@@ -1,5 +1,5 @@
 /**
- * Wording of the package page (src/app/ecommerce-service-package/page.tsx) that is not part of the package itself:
+ * Wording of the package page (src/app/ecommerce-service-package/page.tsx, markup in components/sections/PackageLanding.tsx) that is not part of the package itself:
  * section headings, labels and buttons. A heading with a coloured ending is `{ lead, accent }`. The offer strip and
  * the free-audit block read OFFER (shared/offer.ts) and `BUNDLE.offer` (shared/package.ts); the four process steps
  * are PACKAGE_PROCESS in shared/process.ts.

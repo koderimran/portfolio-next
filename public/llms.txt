@@ -9,6 +9,7 @@ Imran works remotely with clients in the United States, United Kingdom, Germany 
 - [Home](https://koderimran.com/): who Imran is, the four services, selected work and answers to common questions.
 - [Services](https://koderimran.com/services): the four services side by side, with packages and how each project runs. Each service also has its own page (see below).
 - [E-commerce Service Package](https://koderimran.com/ecommerce-service-package): website redesign, tracking implementation and Google Ads management for online stores, delivered together as one package.
+- [WooCommerce Store Package](https://koderimran.com/offer/woocommerce-store): the same package for WooCommerce stores on WordPress: store redesign, tracking implementation and Google Ads management from one specialist.
 - [Portfolio](https://koderimran.com/portfolio): selected websites and e-commerce projects.
 - [About](https://koderimran.com/about): Imran's background, skills and working style.
 - [Contact](https://koderimran.com/contact): book a free call or audit.

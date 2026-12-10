@@ -1,0 +1,336 @@
+import Link from "next/link";
+import { ArrowRight, BadgePercent, BarChart3, Check, Clock, Gauge, Globe, LayoutTemplate, MapPin, Megaphone, MousePointerClick, Rocket, Store, Target, Unplug, X } from "lucide-react";
+import type { PackageContent, PackageCopy } from "@/data/shared/package";
+import type { ProcessStep } from "@/data/shared/process";
+import { OFFER } from "@/data/shared/offer";
+import { SITE } from "@/config/site";
+import { WORK_WITH } from "@/data/shared/common";
+import { Faq } from "@/components/sections/Faq";
+import { ProcessSteps } from "@/components/sections/ProcessSteps";
+import { SectionHead } from "@/components/sections/SectionHead";
+import { SectionIntro } from "@/components/sections/SectionIntro";
+import { CtaBand } from "@/components/sections/CtaBand";
+import { AmbientGlow, AmbientGrid } from "@/components/ui/Ambient";
+import { Reveal } from "@/components/ui/Reveal";
+import { Portrait } from "@/components/ui/Portrait";
+import { AdsVisual, AuditVisual, BundleHeroVisual, RedesignVisual, TrackingVisual } from "@/components/ui/BundleVisuals";
+import { Accent } from "@/components/ui/Accent";
+
+const PART_ICONS = { redesign: LayoutTemplate, tracking: BarChart3, ads: Megaphone } as const;
+const PART_VISUALS = { redesign: RedesignVisual, tracking: TrackingVisual, ads: AdsVisual } as const;
+const PROBLEM_ICONS = { store: MousePointerClick, tracking: Unplug, ads: Target } as const;
+const AUDIENCE_ICONS = { launch: Rocket, traffic: Store, spend: Gauge } as const;
+
+/**
+ * The body of a package landing page (website redesign + tracking implementation + ads management). One markup for
+ * every such page: the E-commerce Service Package (`/ecommerce-service-package`) and the WooCommerce Store Package
+ * (`/offer/woocommerce-store`) differ only in the data they pass. The page file keeps its metadata and JSON-LD.
+ * Order: hero, the client offer strip, tools, the problem, the three parts, why one package, process, the free-audit
+ * offer, who it is for, who Imran is, FAQ, closing call to action. All text comes from `bundle` (what the package is,
+ * src/data/shared/package.ts or the page's own data file), `copy` (headings, labels and buttons of the page) and
+ * `steps` (the four process steps, src/data/shared/process.ts or the page's own data file). `showOffer={false}` leaves
+ * the client offer strip out of a page.
+ */
+export function PackageLanding({ bundle, copy, steps, showOffer = true }: { bundle: PackageContent; copy: PackageCopy; steps: readonly ProcessStep[]; showOffer?: boolean }) {
+  const { offer } = bundle;
+
+  return (
+    <>
+      {/* Hero */}
+      <section className="bg-grid rule-b ambient-host">
+        <AmbientGlow />
+        <div className="container-page grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:py-20">
+          <div>
+            <p className="eyebrow animate-rise">{bundle.name}</p>
+            <h1 className="page-hero-title title-settle mt-3 font-bold">
+              {copy.hero.title.lead}<Accent>{copy.hero.title.accent}</Accent>
+            </h1>
+            <p className="animate-rise mt-4 text-lg text-muted-foreground md:max-w-xl" style={{ animationDelay: "180ms" }}>{bundle.summary}</p>
+            <div className="page-hero-actions animate-rise mt-6 flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center" style={{ animationDelay: "270ms" }}>
+              <Link href="/contact" className="btn btn-lg btn-signal w-full md:w-auto">
+                {offer.cta} <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
+              </Link>
+              <a href="#included" className="btn btn-lg btn-outline w-full md:w-auto">{copy.hero.secondary}</a>
+            </div>
+            <ul className="animate-rise mt-7 grid max-w-md grid-cols-2 gap-x-6 gap-y-2.5 text-sm font-medium" style={{ animationDelay: "360ms" }}>
+              {bundle.highlights.map((item) => (
+                <li key={item} className="flex items-center gap-2">
+                  <Check className="size-4 shrink-0 text-ring" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <BundleHeroVisual />
+        </div>
+      </section>
+
+      {/* The client offer (OFFER, src/data/shared/offer.ts): the package is where it applies, as the home section says */}
+      {showOffer && (
+        <section className="rule-b bg-[oklch(0.90_0.17_128)] text-[oklch(0.20_0.035_255)]">
+          <div className="container-page flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:gap-4">
+            <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-[oklch(0.235_0.035_155)] px-3 py-1 text-xs font-extrabold text-[oklch(0.90_0.17_128)]">
+              <BadgePercent className="size-3.5" aria-hidden="true" />
+              {OFFER.label}
+            </span>
+            <p className="font-semibold leading-snug">
+              {OFFER.headline} <span className="font-medium text-[oklch(0.3_0.04_150)]">{OFFER.fineprint}</span>
+            </p>
+          </div>
+        </section>
+      )}
+
+      {/* Tools */}
+      <section className="rule-b bg-secondary/40">
+        <div className="container-page flex flex-col gap-4 py-7 md:flex-row md:items-center md:gap-8">
+          <p className="eyebrow shrink-0">{copy.tools}</p>
+          <ul className="flex flex-wrap gap-2">
+            {bundle.tools.map((tool) => (
+              <li key={tool} className="pill rounded-full px-3 py-1.5 text-xs font-semibold">{tool}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* The problem */}
+      <section className="container-page py-16 md:py-20">
+        <SectionIntro
+          eyebrow={copy.problem.eyebrow}
+          title={<>{copy.problem.title.lead}<Accent>{copy.problem.title.accent}</Accent></>}
+          text={copy.problem.text}
+        />
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {bundle.problems.map((problem, index) => {
+            const Icon = PROBLEM_ICONS[problem.key];
+            return (
+              <Reveal key={problem.title} as="article" delay={index * 85} className="hover-lift rounded-3xl border bg-card p-6 sm:p-8">
+                <span className="service-icon-tile grid size-12 place-items-center rounded-2xl border" aria-hidden="true">
+                  <Icon className="size-6" strokeWidth={1.7} />
+                </span>
+                <h3 className="mt-5 font-display text-xl font-bold leading-tight tracking-tight">{problem.title}</h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{problem.text}</p>
+              </Reveal>
+            );
+          })}
+        </div>
+        <Reveal className="mt-8 flex items-center gap-3 text-lg font-semibold">
+          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-signal text-signal-foreground" aria-hidden="true">
+            <ArrowRight className="size-4" />
+          </span>
+          {copy.problem.closing}
+        </Reveal>
+      </section>
+
+      {/* The three parts */}
+      <section id="included" className="rule-t rule-b scroll-mt-24 bg-secondary/40">
+        <div className="container-page py-16 md:py-24">
+          <SectionIntro
+            eyebrow={copy.parts.eyebrow}
+            title={<>{copy.parts.title.lead}<Accent>{copy.parts.title.accent}</Accent></>}
+            text={copy.parts.text}
+          />
+          <div className="mt-12 space-y-16 md:mt-16 md:space-y-24">
+            {bundle.parts.map((part, index) => {
+              const Icon = PART_ICONS[part.key];
+              const Visual = PART_VISUALS[part.key];
+              const flipped = index % 2 === 1;
+              return (
+                <Reveal key={part.key} as="article" className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+                  <div className={flipped ? "lg:order-2" : undefined}>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="service-icon-tile grid size-12 place-items-center rounded-2xl border" aria-hidden="true">
+                        <Icon className="size-6" strokeWidth={1.7} />
+                      </span>
+                      <span className="service-chip inline-flex rounded-full border px-3 py-1.5 text-xs font-semibold">
+                        {copy.parts.part} {index + 1} {copy.parts.of} {bundle.parts.length}
+                      </span>
+                    </div>
+                    <h3 className="mt-5 font-display text-3xl font-bold leading-tight tracking-tight md:text-4xl">{part.title}</h3>
+                    <p className="accent-text mt-2 font-serif text-xl italic">{part.tagline}</p>
+                    <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{part.summary}</p>
+                    <ul className="mt-6 space-y-3">
+                      {part.items.map((item) => (
+                        <li key={item} className="flex items-start gap-3 leading-relaxed">
+                          <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-signal text-signal-foreground" aria-hidden="true">
+                            <Check className="size-3" strokeWidth={3} />
+                          </span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <ul className="mt-6 flex flex-wrap gap-2">
+                      {part.tools.map((tool) => (
+                        <li key={tool} className="pill rounded-full px-3 py-1.5 text-xs font-semibold">{tool}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className={flipped ? "lg:order-1" : undefined}>
+                    <Visual />
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Why one package */}
+      <section className="container-page py-16 md:py-24">
+        <SectionIntro
+          eyebrow={copy.why.eyebrow}
+          title={<>{copy.why.title.lead}<Accent>{copy.why.title.accent}</Accent></>}
+          text={copy.why.text}
+        />
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {bundle.reasons.map((reason, index) => (
+            <Reveal key={reason.title} as="article" delay={index * 85} className="rounded-3xl border bg-card p-6 sm:p-8">
+              <span className="process-journey-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <h3 className="mt-5 font-display text-xl font-bold leading-tight tracking-tight">{reason.title}</h3>
+              <p className="mt-3 leading-relaxed text-muted-foreground">{reason.text}</p>
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal className="mt-10 overflow-hidden rounded-[1.75rem] border bg-card shadow-soft">
+          <div className="hidden grid-cols-[9rem_minmax(0,1fr)_minmax(0,1fr)] border-b text-sm font-bold md:grid">
+            <span className="p-5" aria-hidden="true" />
+            <span className="p-5 text-muted-foreground">{copy.why.separateJobs}</span>
+            <span className="bg-secondary/70 p-5">{bundle.name}</span>
+          </div>
+          <ul>
+            {bundle.comparison.rows.map((row) => (
+              <li key={row.label} className="grid border-b last:border-b-0 md:grid-cols-[9rem_minmax(0,1fr)_minmax(0,1fr)]">
+                <p className="px-5 pt-5 font-display font-bold md:p-5">{row.label}</p>
+                <p className="flex items-start gap-2.5 px-5 pt-2 text-sm leading-relaxed text-muted-foreground md:p-5">
+                  <X className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                  <span><span className="font-semibold md:hidden">{copy.why.separateLabel}</span>{row.separate}</span>
+                </p>
+                <p className="flex items-start gap-2.5 px-5 pb-5 pt-2 text-sm font-medium leading-relaxed md:bg-secondary/40 md:p-5">
+                  <Check className="mt-0.5 size-4 shrink-0 text-ring" strokeWidth={2.5} aria-hidden="true" />
+                  <span><span className="font-semibold md:hidden">{copy.why.packageLabel}</span>{row.bundle}</span>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+        <p className="mt-5 text-muted-foreground">
+          {copy.why.singleText}{" "}
+          <Link href="/services" className="link-arrow font-semibold text-foreground underline underline-offset-4">{copy.why.singleLink}</Link>
+        </p>
+      </section>
+
+      {/* Process */}
+      <section className="ambient-grid-host container-page pb-16 md:pb-24">
+        <AmbientGrid />
+        <SectionHead eyebrow={copy.process.eyebrow} title={copy.process.title} />
+        <ProcessSteps steps={steps} className="mt-10" />
+      </section>
+
+      {/* The offer: the free audit */}
+      <section className="container-page pb-16 md:pb-24">
+        <Reveal className="relative overflow-hidden rounded-3xl border border-[oklch(0.34_0.025_155/0.45)] bg-[oklch(0.235_0.035_155)] px-5 py-9 text-[oklch(0.96_0.008_95)] shadow-[0_24px_60px_-38px_oklch(0.18_0.025_155/0.55)] sm:px-8 sm:py-12 md:px-14 md:py-14">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_120%_at_0%_0%,oklch(0.9_0.17_128/0.16),transparent_68%),radial-gradient(ellipse_65%_100%_at_100%_100%,oklch(0.62_0.09_205/0.12),transparent_72%)]" />
+          <div className="relative z-10 grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full bg-[oklch(0.90_0.17_128)] px-3 py-1.5 text-xs font-bold text-[oklch(0.20_0.035_255)]">
+                {offer.eyebrow} {copy.audit.free}
+              </span>
+              <h2 className="text-reveal mt-4 text-3xl font-bold md:text-5xl">
+                {offer.title} <span className="inline-block text-[oklch(90%_0.17_128)]">{offer.titleAccent}</span>
+              </h2>
+              <p className="mt-4 text-[oklch(0.82_0.012_150)] md:max-w-xl">{offer.text}</p>
+              <ul className="mt-6 space-y-3">
+                {offer.points.map((point) => (
+                  <li key={point} className="flex items-start gap-3 text-[oklch(0.94_0.008_95)]">
+                    <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-[oklch(0.90_0.17_128)] text-[oklch(0.20_0.035_255)]" aria-hidden="true">
+                      <Check className="size-3" strokeWidth={3} />
+                    </span>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+                <Link href="/contact" className="btn btn-lg btn-signal cta-band-button w-full text-center sm:w-auto">
+                  {offer.cta} <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
+                </Link>
+                <p className="flex items-center gap-2 text-sm text-[oklch(0.82_0.012_150)]">
+                  <Clock className="size-4 shrink-0" aria-hidden="true" />
+                  {copy.audit.replies}
+                </p>
+              </div>
+            </div>
+            <AuditVisual />
+          </div>
+        </Reveal>
+      </section>
+
+      {/* Who it is for */}
+      <section className="rule-t bg-secondary/40">
+        <div className="container-page py-16 md:py-24">
+          <SectionIntro
+            eyebrow={copy.audience.eyebrow}
+            title={<>{copy.audience.title.lead}<Accent>{copy.audience.title.accent}</Accent></>}
+            text={copy.audience.text}
+          />
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {bundle.audiences.map((audience, index) => {
+              const Icon = AUDIENCE_ICONS[audience.key];
+              return (
+                <Reveal key={audience.title} as="article" delay={index * 85} className="hover-lift rounded-3xl border bg-card p-6 sm:p-8">
+                  <span className="service-icon-tile grid size-12 place-items-center rounded-2xl border" aria-hidden="true">
+                    <Icon className="size-6" strokeWidth={1.7} />
+                  </span>
+                  <h3 className="mt-5 font-display text-xl font-bold leading-tight tracking-tight">{audience.title}</h3>
+                  <p className="mt-3 leading-relaxed text-muted-foreground">{audience.text}</p>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Who you work with */}
+      <section className="container-page py-16 md:py-24">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+          <Reveal>
+            <Portrait
+              alt={copy.imran.portraitAlt}
+              className="mx-auto aspect-[4/5] w-full max-w-[16rem] rounded-[2rem] bg-muted shadow-soft sm:max-w-sm lg:mx-0"
+              priority={false}
+            />
+          </Reveal>
+          <Reveal>
+            <p className="eyebrow">{WORK_WITH.eyebrow}</p>
+            <h2 className="text-reveal mt-3 text-3xl font-bold md:text-5xl">
+              {copy.imran.title.lead}<Accent>{copy.imran.title.accent}</Accent>
+            </h2>
+            <p className="mt-5 text-lg text-muted-foreground">
+              {WORK_WITH.bio}
+            </p>
+            <p className="mt-4 text-lg text-muted-foreground">
+              {copy.imran.paragraph}
+            </p>
+            <ul className="mt-6 space-y-3 text-sm font-medium">
+              <li className="flex items-center gap-3"><MapPin className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />{SITE.location}</li>
+              <li className="flex items-center gap-3"><Globe className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />{WORK_WITH.worldwide}</li>
+              <li className="flex items-center gap-3"><Clock className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />{WORK_WITH.replies}</li>
+            </ul>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href="/about" className="btn btn-lg btn-outline w-full sm:w-auto">
+                {WORK_WITH.more} <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="container-page pb-6 md:pb-10">
+        <SectionHead eyebrow={copy.faq.eyebrow} title={copy.faq.title} />
+        <Faq items={bundle.faqs} />
+      </section>
+
+      <CtaBand lead={copy.cta.lead} accent={copy.cta.accent} button={offer.cta} />
+    </>
+  );
+}

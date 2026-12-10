@@ -4,7 +4,7 @@ import { SOCIALS } from "@/config/social";
 import { FAVICON, LANG, LOCALE, OG_IMAGE, ROBOTS, SCHEMA_URL, TWITTER_HANDLE } from "@/config/metadata";
 import { SERVICES, type Service } from "@/data/shared/services";
 import { FAQS } from "@/data/shared/faq";
-import { BUNDLE } from "@/data/shared/package";
+import { BUNDLE, type PackageContent } from "@/data/shared/package";
 import { PAGE_SEO, OG_ALT, ADDRESS, KNOWS_ABOUT } from "@/data/shared/seo";
 
 /**
@@ -202,22 +202,25 @@ export function serviceJsonLd(service: Service) {
   };
 }
 
-/** The E-commerce Service Package as one Service made of its three parts (no price: it is a scope-based quote). */
-export function bundleJsonLd() {
+/** Stable @id of a package: its own page. For `BUNDLE` it is `ID.bundle`. */
+export const packageId = (bundle: Pick<PackageContent, "path">) => `${abs(bundle.path)}#service`;
+
+/** A package (BUNDLE, or the WooCommerce Store Package) as one Service made of its three parts (no price: it is a scope-based quote). */
+export function bundleJsonLd(bundle: PackageContent = BUNDLE) {
   return {
     "@context": SCHEMA_URL,
     "@type": "Service",
-    "@id": ID.bundle,
-    url: abs(BUNDLE.path),
-    name: BUNDLE.name,
-    serviceType: "E-commerce website redesign, tracking implementation and ads management",
-    description: BUNDLE.summary,
+    "@id": packageId(bundle),
+    url: abs(bundle.path),
+    name: bundle.name,
+    serviceType: bundle.serviceType,
+    description: bundle.summary,
     areaServed: "Worldwide",
     provider: { "@type": "ProfessionalService", "@id": ID.business, name: SITE.brand, url: abs("/") },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: `${BUNDLE.name}: what is included`,
-      itemListElement: BUNDLE.parts.map((p) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: p.title, description: p.summary } })),
+      name: `${bundle.name}: what is included`,
+      itemListElement: bundle.parts.map((p) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: p.title, description: p.summary } })),
     },
   };
 }

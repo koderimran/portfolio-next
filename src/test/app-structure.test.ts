@@ -57,6 +57,7 @@ describe("App structure", () => {
       "sections/Faq",
       "sections/HomePackage",
       "sections/HomeServices",
+      "sections/PackageLanding",
       "sections/PageHero",
       "sections/ProcessSteps",
       "sections/Reviews",
@@ -77,7 +78,7 @@ describe("App structure", () => {
 
   it("exports only what Next.js allows from a page file", () => {
     const allowed = new Set(["default", "metadata", "generateMetadata", "generateStaticParams", "dynamicParams"]);
-    const pages = ["page.tsx", "about/page.tsx", "portfolio/page.tsx", "services/page.tsx", "services/[slug]/page.tsx", "contact/page.tsx", "ecommerce-service-package/page.tsx"];
+    const pages = ["page.tsx", "about/page.tsx", "portfolio/page.tsx", "services/page.tsx", "services/[slug]/page.tsx", "contact/page.tsx", "ecommerce-service-package/page.tsx", "offer/woocommerce-store/page.tsx"];
     for (const page of pages) {
       const names = [...read(join("src/app", page)).matchAll(/^export (default|const|async function|function) ?(\w+)?/gm)].map((m) => (m[1] === "default" ? "default" : m[2]));
       for (const name of names) expect(allowed.has(name), `${page}: export ${name}`).toBe(true);
@@ -91,7 +92,7 @@ describe("App structure", () => {
   });
 
   it("keeps all content in src/data, split into pages/ (one file per page) and shared/ (used by several pages)", () => {
-    const pages = ["home", "about", "portfolio", "services", "service-pages", "ecommerce-service-package", "contact", "not-found", "error"];
+    const pages = ["home", "about", "portfolio", "services", "service-pages", "ecommerce-service-package", "woocommerce-store", "contact", "not-found", "error"];
     const shared = ["common", "seo", "services", "process", "package", "works", "faq", "testimonials", "offer"];
     const entries = readdirSync(join(ROOT, "src/data"), { withFileTypes: true });
     // No loose files at the top: every file is either one page's own copy or shared.
@@ -127,15 +128,25 @@ describe("App structure", () => {
   });
 
   it("shows every process through ProcessSteps, so the markup of a step exists once", () => {
-    // The home and Services pages show the tabs (Process), the service pages and the package page only their steps.
+    // The home and Services pages show the tabs (Process), the service pages and the package pages only their steps.
+    // Both package pages (/ecommerce-service-package, /offer/woocommerce-store) are the PackageLanding component.
     expect(read("src/components/sections/Process.tsx")).toContain("<ProcessSteps");
     expect(read("src/app/services/[slug]/page.tsx")).toContain("<ProcessSteps");
-    expect(read("src/app/ecommerce-service-package/page.tsx")).toContain("<ProcessSteps");
-    for (const file of ["src/components/sections/Process.tsx", "src/app/services/[slug]/page.tsx", "src/app/ecommerce-service-package/page.tsx"]) {
+    expect(read("src/components/sections/PackageLanding.tsx")).toContain("<ProcessSteps");
+    for (const file of ["src/components/sections/Process.tsx", "src/app/services/[slug]/page.tsx", "src/components/sections/PackageLanding.tsx"]) {
       // The step list (`process-journey-step`) lives in ProcessSteps only; the number badge class is also used by other blocks.
       expect(read(file), file).not.toContain("process-journey-step");
       expect(read(file), file).not.toContain('<ol className="process-journey');
     }
     expect(read("src/components/sections/ProcessSteps.tsx")).toContain("process-journey-step");
+  });
+
+  it("builds both package pages from one PackageLanding, so the page markup exists once", () => {
+    for (const file of ["src/app/ecommerce-service-package/page.tsx", "src/app/offer/woocommerce-store/page.tsx"]) {
+      const source = read(file);
+      expect(source, file).toContain("<PackageLanding");
+      // A package page file is metadata, structured data and one component: no section markup of its own.
+      expect(source, file).not.toMatch(/<(section|h1|h2|ul|table)[\s>]/);
+    }
   });
 });

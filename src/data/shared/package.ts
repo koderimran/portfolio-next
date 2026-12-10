@@ -15,6 +15,8 @@ export const BUNDLE = {
   /** One sentence: the hero text, the schema description. */
   summary:
     "Your store redesigned, your tracking set up properly and your Google Ads running on clean data, all from one specialist and one plan.",
+  /** The kind of service for the structured data. */
+  serviceType: "E-commerce website redesign, tracking implementation and ads management",
   /** Short facts under the hero buttons. */
   highlights: ["Shopify & WooCommerce", "GA4 & Tag Manager", "Google Ads", "Clients worldwide"],
   /** The tools named across the three parts. */
@@ -133,3 +135,43 @@ export const BUNDLE = {
     },
   ],
 } as const;
+
+/** A heading with a coloured ending: `lead` is the plain start (keep its trailing space), `accent` is set in the serif italic. */
+type Heading = { lead: string; accent: string };
+
+/**
+ * What a package landing page is about (components/sections/PackageLanding.tsx): `BUNDLE` above is one, and the
+ * pages under /offer have their own. The parts, problems and audiences carry a `key` that picks their icon and drawing.
+ */
+export type PackageContent = {
+  name: string;
+  /** Public URL path; also the folder of its route in src/app. */
+  path: string;
+  summary: string;
+  /** The kind of service for the structured data. */
+  serviceType: string;
+  highlights: readonly string[];
+  tools: readonly string[];
+  parts: readonly { key: "redesign" | "tracking" | "ads"; title: string; tagline: string; summary: string; items: readonly string[]; tools: readonly string[] }[];
+  problems: readonly { key: "store" | "tracking" | "ads"; title: string; text: string }[];
+  reasons: readonly { title: string; text: string }[];
+  offer: { eyebrow: string; title: string; titleAccent: string; text: string; points: readonly string[]; cta: string };
+  audiences: readonly { key: "launch" | "traffic" | "spend"; title: string; text: string }[];
+  comparison: { rows: readonly { label: string; separate: string; bundle: string }[] };
+  faqs: readonly { q: string; a: string }[];
+};
+
+/** The wording of a package landing page that is not part of the package itself: section headings, labels and buttons. */
+export type PackageCopy = {
+  hero: { title: Heading; secondary: string };
+  tools: string;
+  problem: { eyebrow: string; title: Heading; text: string; closing: string };
+  parts: { eyebrow: string; title: Heading; text: string; part: string; of: string };
+  why: { eyebrow: string; title: Heading; text: string; separateJobs: string; separateLabel: string; packageLabel: string; singleText: string; singleLink: string };
+  process: { eyebrow: string; title: string };
+  audit: { free: string; replies: string };
+  audience: { eyebrow: string; title: Heading; text: string };
+  imran: { portraitAlt: string; title: Heading; paragraph: string };
+  faq: { eyebrow: string; title: string };
+  cta: { lead: string; accent: string };
+};

@@ -23,8 +23,8 @@ const AUDIENCE_ICONS = { launch: Rocket, traffic: Store, spend: Gauge } as const
 
 /**
  * The body of a package landing page (website redesign + tracking implementation + ads management). One markup for
- * every such page: the E-commerce Service Package (`/ecommerce-service-package`) and the WooCommerce Store Package
- * (`/offer/woocommerce-store`) differ only in the data they pass. The page file keeps its metadata and JSON-LD.
+ * every such page. Today that is the WooCommerce Store Package (`/offer/woocommerce-store`); a further package page
+ * would differ only in the data it passes. The page file keeps its metadata and JSON-LD.
  * Order: hero, the client offer strip, tools, the problem, the three parts, why one package, process, the free-audit
  * offer, who it is for, who Imran is, FAQ, closing call to action. All text comes from `bundle` (what the package is,
  * src/data/shared/package.ts or the page's own data file), `copy` (headings, labels and buttons of the page) and

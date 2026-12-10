@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { BarChart3, CalendarCheck, Check, Clock, LayoutTemplate, Megaphone, ShoppingBag, Smartphone, Wallet } from "lucide-react";
 
 /**
- * Illustrations for the E-commerce Service Package page (the Shopify, tracking and ads ones are also used by the
+ * Illustrations for the package page (the Shopify, tracking and ads ones are also used by the
  * service pages, and WebsiteVisual is made for the WordPress service page). They are drawn in markup (no image files), from the
  * site's own colour tokens, so they follow the light and dark theme and weigh nothing.
  *

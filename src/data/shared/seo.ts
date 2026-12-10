@@ -41,11 +41,6 @@ export const PAGE_SEO = {
     description:
       "Professional WordPress websites and WooCommerce stores with GA4, Google Tag Manager and conversion tracking, technical SEO and speed improvements.",
   },
-  "/ecommerce-service-package": {
-    title: "E-commerce Service Package: Redesign, Tracking & Ads",
-    description:
-      "One package for your online store: Shopify or WordPress website redesign, GA4 tracking implementation and Google Ads management from one specialist.",
-  },
   "/offer/woocommerce-store": {
     title: "WooCommerce Store Package: Redesign, Tracking & Ads",
     description:

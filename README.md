@@ -28,7 +28,6 @@ npm test           # vitest
 | `/` | `src/app/page.tsx` |
 | `/services` | `src/app/services/page.tsx` |
 | `/services/<slug>` (4 pages) | `src/app/services/[slug]/page.tsx` |
-| `/ecommerce-service-package` | `src/app/ecommerce-service-package/page.tsx` |
 | `/offer/woocommerce-store` | `src/app/offer/woocommerce-store/page.tsx` |
 | `/portfolio` | `src/app/portfolio/page.tsx` |
 | `/about` | `src/app/about/page.tsx` |
@@ -48,7 +47,7 @@ src/
   config/         how the site runs: site (name, contact, logos, fonts), metadata (share image, robots, language), social, navigation
   data/           all the content (plain TypeScript, no JSX)
     pages/        the wording of one page each: home, about, portfolio, services, service-pages,
-                  ecommerce-service-package, woocommerce-store, contact, not-found, error
+                  woocommerce-store, contact, not-found, error
     shared/       what several pages read: common (header, footer, CTA band), seo, services, process, package, works, faq, testimonials, offer
   lib/            code only: seo.ts (builds metadata and JSON-LD), utils.ts
   test/           vitest tests

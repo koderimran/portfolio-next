@@ -2831,7 +2831,7 @@ button {
   }
 }
 
-/* E-commerce Service Package page: the floating cards of the hero illustration drift gently up and down. */
+/* Package page: the floating cards of the hero illustration drift gently up and down. */
 @keyframes bundle-float {
   from { transform: translateY(0); }
   to { transform: translateY(-6px); }

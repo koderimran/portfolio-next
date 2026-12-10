@@ -271,7 +271,7 @@ export const SERVICE_PAGE_COPY = {
     title: { lead: "Explore the rest of ", accent: "the work." },
     text: "Each service works on its own. Together they cover your website, your data and your ads.",
     view: "View service",
-    packageText: "Website redesign, tracking and ads for an online store, delivered together as one package.",
+    packageText: "Website redesign, tracking and ads for a WooCommerce store, delivered together as one package.",
     viewPackage: "View package",
   },
   faq: { eyebrow: "FAQ", title: "Questions about {label}" },

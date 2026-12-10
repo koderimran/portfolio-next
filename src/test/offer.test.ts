@@ -8,9 +8,9 @@ const ROOT = process.cwd();
 const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
 
 describe("Package offer", () => {
-  it("is a percentage off the quote of the E-commerce Service Package", () => {
+  it("is a percentage off the quote of the WooCommerce Store Package", () => {
     expect(OFFER.percent).toBe(20);
-    expect(BUNDLE.name).toBe("E-commerce Service Package");
+    expect(BUNDLE.name).toBe("WooCommerce Store Package");
     // The wording follows the percentage, so changing OFFER.percent cannot leave a stale "20%" in the copy.
     expect(OFFER.headline).toContain(`${OFFER.percent}%`);
     expect(OFFER.headline).toContain("package");
@@ -78,17 +78,15 @@ describe("Package offer", () => {
     expect(read("src/app/globals.css")).not.toContain("offer-ticket");
   });
 
-  it("is shown on the package pages too, from the same OFFER, so the visitor finds it where it applies", () => {
-    // Both package pages (/ecommerce-service-package and /offer/woocommerce-store) are components/sections/PackageLanding.tsx.
+  it("is shown on the package page too, from the same OFFER, so the visitor finds it where it applies", () => {
+    // The package page (/offer/woocommerce-store) is components/sections/PackageLanding.tsx.
     const landing = read("src/components/sections/PackageLanding.tsx");
 
     expect(landing).toContain("OFFER.headline");
     expect(landing).toContain("OFFER.fineprint");
-    // On by default; a page leaves it out with showOffer={false}. Both pages show it today.
+    // On by default; a page leaves it out with showOffer={false}. The package page shows it today.
     expect(landing).toContain("showOffer = true");
-    for (const file of [`src/app${BUNDLE.path}/page.tsx`, "src/app/offer/woocommerce-store/page.tsx"]) {
-      expect(read(file), file).not.toMatch(/<PackageLanding[^>]*showOffer/);
-    }
+    expect(read(`src/app${BUNDLE.path}/page.tsx`)).not.toMatch(/<PackageLanding[^>]*showOffer/);
   });
 
   it("is not part of the package's structured data", () => {

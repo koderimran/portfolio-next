@@ -1,8 +1,8 @@
 /**
  * Every process step of the site, in one file: the four steps of each service (Home and Services pages show them
- * all with tabs, each /services/<slug> page shows only its own) and the four steps of the E-commerce Service
+ * all with tabs, each /services/<slug> page shows only its own) and the four steps of the WooCommerce Store
  * Package. The section headings differ per page, so they stay in the page's own file (pages/home.ts, pages/services.ts,
- * pages/service-pages.ts, pages/ecommerce-service-package.ts). The markup is components/sections/ProcessSteps.tsx
+ * pages/service-pages.ts, pages/woocommerce-store.ts). The markup is components/sections/ProcessSteps.tsx
  * (the list) and components/sections/Process.tsx (the list with the service tabs).
  */
 
@@ -44,10 +44,10 @@ export const SERVICE_PROCESS_LABELS: Record<string, string> = {
   "wordpress-design-tracking-ads": "WordPress",
 };
 
-/** The four steps of the E-commerce Service Package (the package page). */
+/** The four steps of the WooCommerce Store Package (its page, /offer/woocommerce-store). */
 export const PACKAGE_PROCESS = [
-  { title: "Discovery and store audit", text: "I review your store, your current tracking and your ad accounts, then we agree on goals and a scope-based quote." },
-  { title: "Redesign and build", text: "The storefront is redesigned and built on Shopify or WordPress / WooCommerce, with speed and mobile use in mind." },
+  { title: "Discovery and store audit", text: "I review your WooCommerce store, your current tracking and your ad accounts, then we agree on goals and a scope-based quote." },
+  { title: "Redesign and build", text: "The storefront is redesigned and built on WordPress with WooCommerce, with speed and mobile use in mind." },
   { title: "Tracking set up and tested", text: "GA4, Tag Manager and conversion events are implemented and checked before any ad budget goes live." },
   { title: "Ads launch and optimisation", text: "Google Ads campaigns launch on clean data and are reviewed and optimised on an ongoing basis." },
 ] as const;

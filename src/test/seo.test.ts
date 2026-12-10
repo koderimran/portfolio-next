@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { BUNDLE } from "@/data/shared/package";
 import { PACKAGE_PROCESS } from "@/data/shared/process";
-import { WOOCOMMERCE_STORE, WOOCOMMERCE_PAGE, WOOCOMMERCE_PROCESS } from "@/data/pages/woocommerce-store";
+import { WOOCOMMERCE_PAGE } from "@/data/pages/woocommerce-store";
 import { ID, abs, breadcrumbJsonLd, bundleJsonLd, faqPageJsonLd, jsonLdScript, packageId, pageMetadata, serviceId, serviceJsonLd, servicePath, servicesJsonLd, siteJsonLd, type PagePath } from "@/lib/seo";
 import { PAGE_SEO } from "@/data/shared/seo";
 import { SERVICE_PAGES } from "@/data/pages/service-pages";
@@ -97,11 +97,19 @@ describe("Structured data", () => {
   });
 });
 
-describe("E-commerce Service Package", () => {
-  it("is a page of its own, at the path its route file is named after", () => {
+describe("WooCommerce Store Package", () => {
+  it("is a page of its own under /offer, at the path its route file is named after", () => {
+    expect(BUNDLE.path).toBe("/offer/woocommerce-store");
     expect(BUNDLE.path in PAGE_SEO).toBe(true);
     expect(existsSync(join(ROOT, `src/app${BUNDLE.path}/page.tsx`))).toBe(true);
-    expect(BUNDLE.name).toBe("E-commerce Service Package");
+    expect(BUNDLE.name).toBe("WooCommerce Store Package");
+  });
+
+  it("is indexable and canonical to itself", () => {
+    const meta = pageMetadata(BUNDLE.path);
+
+    expect(meta.alternates?.canonical).toBe(abs(BUNDLE.path));
+    expect(JSON.stringify(meta)).not.toMatch(/noindex/i);
   });
 
   it("bundles website redesign, tracking implementation and ads management", () => {
@@ -111,18 +119,28 @@ describe("E-commerce Service Package", () => {
   });
 
   it("is a landing page with enough to read: problems, offer, comparison, audiences, process and FAQ", () => {
-    expect(BUNDLE.problems.length).toBe(3);
+    expect(BUNDLE.problems.map((p) => p.key)).toEqual(["store", "tracking", "ads"]);
     expect(BUNDLE.reasons.length).toBe(3);
-    expect(BUNDLE.audiences.length).toBe(3);
+    expect(BUNDLE.audiences.map((a) => a.key)).toEqual(["launch", "traffic", "spend"]);
     expect(PACKAGE_PROCESS.length).toBe(4);
     expect(BUNDLE.offer.points.length).toBeGreaterThanOrEqual(3);
     expect(BUNDLE.comparison.rows.length).toBeGreaterThanOrEqual(4);
     expect(BUNDLE.faqs.length).toBeGreaterThanOrEqual(5);
   });
 
+  it("is about WooCommerce only: Shopify is named once, in the FAQ that sends Shopify stores to the Shopify service", () => {
+    const { faqs, ...rest } = BUNDLE;
+    const text = JSON.stringify({ rest, page: WOOCOMMERCE_PAGE, process: PACKAGE_PROCESS });
+
+    expect(text).not.toMatch(/shopify|liquid/i);
+    expect(faqs.filter((f) => /shopify/i.test(`${f.q} ${f.a}`)).length).toBe(1);
+    expect(BUNDLE.tools).toContain("WooCommerce");
+  });
+
   it("makes no price or discount claim: the only offer is the free audit and a scope-based quote", () => {
-    // A real discount belongs in BUNDLE only once the owner has given its exact terms.
-    expect(JSON.stringify(BUNDLE)).not.toMatch(/[$€£৳]|\d\s?%|discount|\bsave\b|\bcheap|coupon|limited time/i);
+    // A real discount belongs in BUNDLE only once the owner has given its exact terms. The client offer is OFFER
+    // (shared/offer.ts), shown by the page component, and is not text of the package.
+    expect(JSON.stringify([BUNDLE, WOOCOMMERCE_PAGE, PACKAGE_PROCESS])).not.toMatch(/[$€£৳]|\d\s?%|discount|\bsave\b|\bcheap|coupon|limited time/i);
     expect(`${BUNDLE.offer.title} ${BUNDLE.offer.titleAccent}`).toBe("Start with a free 30-minute audit");
   });
 
@@ -134,79 +152,36 @@ describe("E-commerce Service Package", () => {
     expect(existsSync(join(ROOT, "src/components/sections/BundleModal.tsx"))).toBe(false);
   });
 
-  it("has exactly one h1 (the markup is PackageLanding, shared with the WooCommerce Store Package)", () => {
+  it("has exactly one h1 (the markup is PackageLanding)", () => {
     const landing = readFileSync(join(ROOT, "src/components/sections/PackageLanding.tsx"), "utf8");
 
     expect(landing.match(/<h1[\s>]/g)?.length).toBe(1);
   });
 
-  it("keeps its structured data on the id it always had", () => {
+  it("tells search engines only what the page says: one Service on one id, its FAQ and its breadcrumb, no price", () => {
+    const service = bundleJsonLd();
+
     expect(packageId(BUNDLE)).toBe(ID.bundle);
-    expect(bundleJsonLd()["@id"]).toBe(ID.bundle);
-    expect(bundleJsonLd().serviceType).toBe(BUNDLE.serviceType);
-  });
-});
-
-describe("WooCommerce Store Package", () => {
-  it("is a page of its own under /offer, with its own entry in PAGE_SEO and the sitemap", () => {
-    expect(WOOCOMMERCE_STORE.path).toBe("/offer/woocommerce-store");
-    expect(WOOCOMMERCE_STORE.path in PAGE_SEO).toBe(true);
-    expect(existsSync(join(ROOT, `src/app${WOOCOMMERCE_STORE.path}/page.tsx`))).toBe(true);
-    expect(readFileSync(join(ROOT, "public/sitemap.xml"), "utf8")).toContain(`<loc>${abs(WOOCOMMERCE_STORE.path)}</loc>`);
-    expect(readFileSync(join(ROOT, "public/llms.txt"), "utf8")).toContain(abs(WOOCOMMERCE_STORE.path));
-  });
-
-  it("is indexable and canonical to itself, not to the E-commerce Service Package", () => {
-    const meta = pageMetadata(WOOCOMMERCE_STORE.path as PagePath);
-
-    expect(meta.alternates?.canonical).toBe(abs(WOOCOMMERCE_STORE.path));
-    expect(JSON.stringify(meta)).not.toMatch(/noindex/i);
-    expect(PAGE_SEO[WOOCOMMERCE_STORE.path as PagePath].title).not.toBe(PAGE_SEO[BUNDLE.path as PagePath].title);
-    expect(PAGE_SEO[WOOCOMMERCE_STORE.path as PagePath].description).not.toBe(PAGE_SEO[BUNDLE.path as PagePath].description);
-  });
-
-  it("has the same shape as the package: three parts, problems, reasons, audiences, process and FAQ", () => {
-    expect(WOOCOMMERCE_STORE.parts.map((p) => p.key)).toEqual(["redesign", "tracking", "ads"]);
-    for (const part of WOOCOMMERCE_STORE.parts) expect(part.items.length, part.title).toBeGreaterThanOrEqual(3);
-    expect(WOOCOMMERCE_STORE.problems.map((p) => p.key)).toEqual(["store", "tracking", "ads"]);
-    expect(WOOCOMMERCE_STORE.reasons.length).toBe(3);
-    expect(WOOCOMMERCE_STORE.audiences.map((a) => a.key)).toEqual(["launch", "traffic", "spend"]);
-    expect(WOOCOMMERCE_PROCESS.length).toBe(4);
-    expect(WOOCOMMERCE_STORE.comparison.rows.length).toBeGreaterThanOrEqual(4);
-    expect(WOOCOMMERCE_STORE.faqs.length).toBeGreaterThanOrEqual(5);
-  });
-
-  it("is about WooCommerce only: no Shopify in the offer except the FAQ that points Shopify stores to the other package", () => {
-    const { faqs, ...rest } = WOOCOMMERCE_STORE;
-    const text = JSON.stringify({ rest, page: WOOCOMMERCE_PAGE, process: WOOCOMMERCE_PROCESS });
-
-    expect(text).not.toMatch(/shopify|liquid/i);
-    expect(faqs.filter((f) => /shopify/i.test(`${f.q} ${f.a}`)).length).toBe(1);
-    expect(WOOCOMMERCE_STORE.tools).toContain("WooCommerce");
-  });
-
-  it("makes no price, discount or result claim: the only offer is the free audit and a scope-based quote", () => {
-    // The 20% client offer is OFFER (shared/offer.ts), shown by the page component, and is not text of this package.
-    const all = JSON.stringify([WOOCOMMERCE_STORE, WOOCOMMERCE_PAGE, WOOCOMMERCE_PROCESS]);
-
-    expect(all).not.toMatch(/[$€£৳]|\d\s?%|discount|\bsave\b|\bcheap|coupon|limited time/i);
-    expect(`${WOOCOMMERCE_STORE.offer.title} ${WOOCOMMERCE_STORE.offer.titleAccent}`).toBe("Start with a free 30-minute audit");
-  });
-
-  it("tells search engines only what the page says: its own Service, FAQ and breadcrumb, no price", () => {
-    const service = bundleJsonLd(WOOCOMMERCE_STORE);
-
-    expect(service["@id"]).toBe(packageId(WOOCOMMERCE_STORE));
-    expect(service["@id"]).not.toBe(ID.bundle);
-    expect(service.url).toBe(abs(WOOCOMMERCE_STORE.path));
-    expect(service.hasOfferCatalog.itemListElement.map((o) => o.itemOffered.name)).toEqual(WOOCOMMERCE_STORE.parts.map((p) => p.title));
+    expect(service["@id"]).toBe(ID.bundle);
+    expect(service.url).toBe(abs(BUNDLE.path));
+    expect(service.serviceType).toBe(BUNDLE.serviceType);
     expect(JSON.stringify(service)).not.toMatch(/"price|priceCurrency|lowPrice|highPrice|discount/);
-    expect(faqPageJsonLd(WOOCOMMERCE_STORE.faqs).mainEntity.map((q) => q.name)).toEqual(WOOCOMMERCE_STORE.faqs.map((f) => f.q));
-    const route = readFileSync(join(ROOT, `src/app${WOOCOMMERCE_STORE.path}/page.tsx`), "utf8");
+    const route = readFileSync(join(ROOT, `src/app${BUNDLE.path}/page.tsx`), "utf8");
     expect(route).toContain("webPageJsonLd(");
     expect(route).toContain("breadcrumbJsonLd(");
-    expect(route).toContain("faqPageJsonLd(");
-    expect(route).toContain("bundleJsonLd(WOOCOMMERCE_STORE)");
+    expect(route).toContain("faqPageJsonLd(BUNDLE.faqs)");
+    expect(route).toContain("bundleJsonLd()");
+  });
+
+  it("is the one package: the E-commerce Service Package page is gone and its address redirects here", () => {
+    expect(existsSync(join(ROOT, "src/app/ecommerce-service-package"))).toBe(false);
+    expect("/ecommerce-service-package" in PAGE_SEO).toBe(false);
+    expect(readFileSync(join(ROOT, "public/sitemap.xml"), "utf8")).not.toContain("ecommerce-service-package");
+    expect(readFileSync(join(ROOT, "public/llms.txt"), "utf8")).not.toContain("ecommerce-service-package");
+    const config = readFileSync(join(ROOT, "next.config.ts"), "utf8");
+    expect(config).toContain('source: "/ecommerce-service-package"');
+    expect(config).toContain(`destination: "${BUNDLE.path}"`);
+    expect(config).toContain("permanent: true");
   });
 });
 

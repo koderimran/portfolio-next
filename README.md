@@ -43,7 +43,7 @@ src/
   components/
     ui/           building blocks: button, Reveal, Ambient, Portrait, JsonLd, Accent, BundleVisuals
     layout/       Header, Footer, ThemeProvider
-    sections/     page sections: CtaBand, SectionIntro, SectionHead, PageHero, HomeServices, HomePackage, PackageLanding, ServiceGrid, WorkGrid, Reviews, Process, ProcessSteps, Faq, ContactSection
+    sections/     page sections: CtaBand, SectionIntro, SectionHead, PageHero, HomeServices, HomePackage, PackageLanding, SkillsMarquee, ServiceGrid, WorkGrid, Reviews, Process, ProcessSteps, Faq, ContactSection
   config/         how the site runs: site (name, contact, logos, fonts), metadata (share image, robots, language), social, navigation
   data/           all the content (plain TypeScript, no JSX)
     pages/        the wording of one page each: home, about, portfolio, services, service-pages,

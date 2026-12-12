@@ -1,5 +1,6 @@
 /**
- * Copy of the home page (src/app/page.tsx) and of the service cards on it (components/sections/HomeServices.tsx).
+ * Copy of the home page (src/app/page.tsx), of the skills marquee and the figures under the hero
+ * (components/sections/SkillsMarquee.tsx) and of the service cards (components/sections/HomeServices.tsx).
  * A heading with a coloured ending is `{ lead, accent }`: `lead` is the plain start (keep its trailing space),
  * `accent` is the part set in green serif italic. In `hero.intro` an `{ strong }` part is set in bold.
  * The "Complete solution" band after the Services section reads shared/offer.ts, the FAQ reads shared/faq.ts, the reviews
@@ -25,11 +26,29 @@ export const HOME = {
     secondaryCta: { label: "See my work", href: "/portfolio" },
     trust: "Trusted by clients in the USA, UK & Europe",
   },
+  /** The tools and platforms in the moving row under the hero (components/sections/SkillsMarquee.tsx). `label` names the list for screen readers. */
+  skills: {
+    label: "Skills and tools",
+    items: [
+      "GA4",
+      "Google Tag Manager",
+      "Shopify",
+      "WordPress",
+      "WooCommerce",
+      "Google Ads",
+      "Facebook Ads",
+      "Meta Pixel",
+      "Meta CAPI",
+      "TikTok Ads",
+      "Looker Studio",
+      "Merchant Center",
+    ],
+  },
+  /** The three figures under the marquee. */
   stats: [
     { k: "100+", v: "Projects delivered" },
     { k: "5★", v: "Average client rating" },
     { k: "4+ yrs", v: "Hands-on experience" },
-    { k: "24/7", v: "Support & communication" },
   ],
   services: {
     eyebrow: "Services",

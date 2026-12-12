@@ -370,6 +370,56 @@
   border-top: var(--rule-width) solid var(--rule);
 }
 
+/* Skills marquee under the hero (components/sections/SkillsMarquee.tsx). The script sets each word's scale, blur and
+   opacity from its distance to the middle; the mask finishes the job by blending both ends into the background. */
+.skills-marquee {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  height: clamp(5rem, 11vw, 7.5rem);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.45) 7%, #000 24%, #000 76%, rgb(0 0 0 / 0.45) 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.45) 7%, #000 24%, #000 76%, rgb(0 0 0 / 0.45) 93%, transparent 100%);
+}
+.skills-marquee-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.skills-marquee-word {
+  flex: none;
+  margin-inline-end: clamp(1.75rem, 5vw, 4.5rem);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 5.4vw, 3.75rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  color: var(--foreground);
+}
+/* While the script moves the row every word starts hidden; the script then gives it its own opacity, scale and blur. */
+.skills-marquee[data-mode="live"] .skills-marquee-track { will-change: transform; }
+.skills-marquee[data-mode="live"] .skills-marquee-word { opacity: 0; will-change: transform, opacity, filter; }
+/* Less motion: a still, wrapped list. */
+.skills-marquee[data-mode="static"] {
+  height: auto;
+  padding-block: 1.5rem;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.skills-marquee[data-mode="static"] .skills-marquee-track {
+  width: auto;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.75rem;
+  padding-inline: 1.5rem;
+}
+.skills-marquee[data-mode="static"] .skills-marquee-word { margin: 0; font-size: clamp(1.25rem, 3.4vw, 1.75rem); }
+
 @utility container-page {
   width: 100%;
   max-width: 75rem;

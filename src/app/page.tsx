@@ -11,6 +11,7 @@ import { Process } from "@/components/sections/Process";
 import { Faq } from "@/components/sections/Faq";
 import { HomeServices } from "@/components/sections/HomeServices";
 import { HomePackage } from "@/components/sections/HomePackage";
+import { SkillsMarquee } from "@/components/sections/SkillsMarquee";
 import { Reveal } from "@/components/ui/Reveal";
 import { Accent } from "@/components/ui/Accent";
 import { CtaBand } from "@/components/sections/CtaBand";
@@ -62,13 +63,18 @@ export default function HomePage() {
           </div>
         </div>
         <div className="home-section-top-rule home-stats-section">
-          <div className="container-page grid grid-cols-2 gap-6 py-8 text-center md:grid-cols-4">
-            {HOME.stats.map((s, i) => (
-              <Reveal key={s.v} delay={i * 90}>
-                <p className="font-display text-3xl font-bold">{s.k}</p>
-                <p className="text-sm text-muted-foreground">{s.v}</p>
-              </Reveal>
-            ))}
+          <Reveal>
+            <SkillsMarquee items={HOME.skills.items} label={HOME.skills.label} />
+          </Reveal>
+          <div className="home-section-top-rule">
+            <div className="container-page grid grid-cols-3 gap-3 py-6 text-center sm:gap-6 sm:py-8">
+              {HOME.stats.map((s, i) => (
+                <Reveal key={s.v} delay={i * 90}>
+                  <p className="font-display text-2xl font-bold sm:text-3xl">{s.k}</p>
+                  <p className="text-xs text-muted-foreground sm:text-sm">{s.v}</p>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>

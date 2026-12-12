@@ -64,18 +64,8 @@ export default function HomePage() {
         </div>
         <div className="home-section-top-rule home-stats-section">
           <Reveal>
-            <SkillsMarquee items={HOME.skills.items} label={HOME.skills.label} />
+            <SkillsMarquee items={HOME.marquee.items} label={HOME.marquee.label} pauseLabel={HOME.marquee.pause} playLabel={HOME.marquee.play} />
           </Reveal>
-          <div className="home-section-top-rule">
-            <div className="container-page grid grid-cols-3 gap-3 py-6 text-center sm:gap-6 sm:py-8">
-              {HOME.stats.map((s, i) => (
-                <Reveal key={s.v} delay={i * 90}>
-                  <p className="font-display text-2xl font-bold sm:text-3xl">{s.k}</p>
-                  <p className="text-xs text-muted-foreground sm:text-sm">{s.v}</p>
-                </Reveal>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 

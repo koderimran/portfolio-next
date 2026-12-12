@@ -370,14 +370,22 @@
   border-top: var(--rule-width) solid var(--rule);
 }
 
-/* Skills marquee under the hero (components/sections/SkillsMarquee.tsx). The script sets each word's scale, blur and
-   opacity from its distance to the middle; the mask finishes the job by blending both ends into the background. */
+/* Skills and figures marquee under the hero (components/sections/SkillsMarquee.tsx). The script sets each word's scale,
+   blur and opacity from its distance to the middle; the mask finishes the job by blending both ends into the
+   background. The wrapper holds the pause button, which must not be masked. */
+.skills-marquee-wrap {
+  position: relative;
+}
 .skills-marquee {
   position: relative;
   display: flex;
   align-items: center;
   overflow: hidden;
-  height: clamp(5rem, 11vw, 7.5rem);
+  height: clamp(6.5rem, 12vw, 9rem);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.45) 7%, #000 24%, #000 76%, rgb(0 0 0 / 0.45) 93%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.45) 7%, #000 24%, #000 76%, rgb(0 0 0 / 0.45) 93%, transparent 100%);
 }
@@ -401,12 +409,53 @@
   white-space: nowrap;
   color: var(--foreground);
 }
+/* A figure is a word too (it takes the same size, blur and fade), but the number is the big part, in the accent
+   colour, and what it counts sits under it in the quiet text colour. The caption hangs below the number without
+   taking part in the vertical centring (the negative bottom margin), so the numbers stand on the same line as the
+   tool names around them; the scale pivots on the middle of the number for the same reason. */
+.skills-marquee-stat {
+  --caption-size: clamp(0.8rem, 1.5vw, 1rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  margin-block-end: calc(-1 * (var(--caption-size) * 1.25 + 0.4rem));
+  transform-origin: 50% 0.5em;
+}
+.skills-marquee-caption {
+  font-family: var(--font-sans);
+  font-size: var(--caption-size);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: var(--muted-foreground);
+}
 /* While the script moves the row every word starts hidden; the script then gives it its own opacity, scale and blur. */
 .skills-marquee[data-mode="live"] .skills-marquee-track { will-change: transform; }
 .skills-marquee[data-mode="live"] .skills-marquee-word { opacity: 0; will-change: transform, opacity, filter; }
+.skills-marquee[data-dragging] { cursor: grabbing; }
+/* The pause button: small and quiet in the corner, clear on hover and for the keyboard. */
+.skills-marquee-pause {
+  position: absolute;
+  /* In line with the right edge of the page content (container-page is 75rem wide), not the edge of the screen. */
+  right: max(var(--page-gutter), calc((100% - 75rem) / 2 + var(--page-gutter)));
+  bottom: 0.25rem;
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  color: var(--muted-foreground);
+  opacity: 0.6;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+.skills-marquee-pause:hover,
+.skills-marquee-pause:focus-visible { opacity: 1; color: var(--foreground); }
+.skills-marquee-pause:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 /* Less motion: a still, wrapped list. */
 .skills-marquee[data-mode="static"] {
   height: auto;
+  cursor: auto;
   padding-block: 1.5rem;
   -webkit-mask-image: none;
   mask-image: none;
@@ -419,6 +468,7 @@
   padding-inline: 1.5rem;
 }
 .skills-marquee[data-mode="static"] .skills-marquee-word { margin: 0; font-size: clamp(1.25rem, 3.4vw, 1.75rem); }
+.skills-marquee[data-mode="static"] .skills-marquee-stat { flex-direction: row; align-items: baseline; gap: 0.5rem; margin-block-end: 0; transform-origin: 50% 50%; }
 
 @utility container-page {
   width: 100%;

@@ -1,5 +1,5 @@
 /**
- * Copy of the home page (src/app/page.tsx), of the skills marquee and the figures under the hero
+ * Copy of the home page (src/app/page.tsx), of the marquee of skills and figures under the hero
  * (components/sections/SkillsMarquee.tsx) and of the service cards (components/sections/HomeServices.tsx).
  * A heading with a coloured ending is `{ lead, accent }`: `lead` is the plain start (keep its trailing space),
  * `accent` is the part set in green serif italic. In `hero.intro` an `{ strong }` part is set in bold.
@@ -26,16 +26,26 @@ export const HOME = {
     secondaryCta: { label: "See my work", href: "/portfolio" },
     trust: "Trusted by clients in the USA, UK & Europe",
   },
-  /** The tools and platforms in the moving row under the hero (components/sections/SkillsMarquee.tsx). `label` names the list for screen readers. */
-  skills: {
-    label: "Skills and tools",
+  /**
+   * The moving row under the hero (components/sections/SkillsMarquee.tsx): the tools and platforms Imran works with, with
+   * the three figures (projects, rating, experience) set between them. A plain string is a tool; `{ k, v }` is a figure,
+   * `k` the number and `v` what it counts. The row opens with the first item in the middle, so it opens with a figure.
+   * `label` names the list for screen readers; `pause` and `play` are the labels of the button that stops and starts the row.
+   */
+  marquee: {
+    label: "Skills, tools and key figures",
+    pause: "Pause the moving row",
+    play: "Play the moving row",
     items: [
+      { k: "100+", v: "Projects delivered" },
       "GA4",
       "Google Tag Manager",
       "Shopify",
+      { k: "5★", v: "Average client rating" },
       "WordPress",
       "WooCommerce",
       "Google Ads",
+      { k: "4+ yrs", v: "Hands-on experience" },
       "Facebook Ads",
       "Meta Pixel",
       "Meta CAPI",
@@ -44,12 +54,6 @@ export const HOME = {
       "Merchant Center",
     ],
   },
-  /** The three figures under the marquee. */
-  stats: [
-    { k: "100+", v: "Projects delivered" },
-    { k: "5★", v: "Average client rating" },
-    { k: "4+ yrs", v: "Hands-on experience" },
-  ],
   services: {
     eyebrow: "Services",
     title: { lead: "Everything your online business ", accent: "needs to grow." },

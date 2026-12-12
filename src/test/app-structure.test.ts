@@ -44,6 +44,7 @@ describe("App structure", () => {
       "sections/ServiceGrid",
       "sections/WorkGrid",
       "sections/Process",
+      "sections/SkillsMarquee",
     ]) {
       expect(read(`src/components/${file}.tsx`).startsWith('"use client"'), file).toBe(true);
     }

@@ -44,12 +44,10 @@ export const HOME = {
    * the three figures (projects, rating, experience) set between them. An item with a `name` is a tool; an item with
    * `k` and `v` is a figure, `k` the number and `v` what it counts. Every item has an `icon`, a key of `MarqueeIcon`
    * (a picture of what it does, not a logo). The row opens with the first item at the start, so it opens with a figure.
-   * `label` names the list for screen readers; `pause` and `play` are the labels of the button that stops and starts the row.
+   * `label` names the list for screen readers.
    */
   marquee: {
     label: "Skills, tools and key figures",
-    pause: "Pause the moving row",
-    play: "Play the moving row",
     items: [
       { k: "100+", v: "Projects delivered", icon: "projects" },
       { name: "GA4", icon: "analytics" },

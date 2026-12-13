@@ -64,7 +64,7 @@ export default function HomePage() {
         </div>
         <div className="home-section-top-rule home-stats-section">
           <Reveal>
-            <SkillsMarquee items={HOME.marquee.items} label={HOME.marquee.label} pauseLabel={HOME.marquee.pause} playLabel={HOME.marquee.play} />
+            <SkillsMarquee items={HOME.marquee.items} label={HOME.marquee.label} />
           </Reveal>
         </div>
       </section>

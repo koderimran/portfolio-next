@@ -23,8 +23,9 @@ describe("Skills and figures marquee under the hero", () => {
     }
     expect(names.length).toBeGreaterThanOrEqual(8);
     expect(HOME.marquee.label.length).toBeGreaterThan(0);
-    expect(HOME.marquee.pause.length).toBeGreaterThan(0);
-    expect(HOME.marquee.play.length).toBeGreaterThan(0);
+    // The pause button is gone, so its two labels are gone from the data as well.
+    expect("pause" in HOME.marquee).toBe(false);
+    expect("play" in HOME.marquee).toBe(false);
   });
 
   it("carries the three figures inside the row (no 24/7), and opens on one of them", () => {
@@ -49,21 +50,19 @@ describe("Skills and figures marquee under the hero", () => {
 
     expect(page).toContain("<SkillsMarquee");
     expect(page).toContain("HOME.marquee.items");
-    expect(page).toContain("HOME.marquee.pause");
-    expect(page).toContain("HOME.marquee.play");
+    expect(page).not.toContain("HOME.marquee.pause");
+    expect(page).not.toContain("HOME.marquee.play");
     expect(page).not.toContain("HOME.stats");
     expect(page).not.toContain("HOME.skills");
     expect("stats" in HOME).toBe(false);
     expect("skills" in HOME).toBe(false);
   });
 
-  it("sends the server one still copy: every word, figure and picture once, nothing hidden from screen readers and no button", () => {
+  it("sends the server one still copy: every word, figure and picture once, nothing hidden from screen readers, no button and no edge layers", () => {
     const html = renderToStaticMarkup(
       <SkillsMarquee
         items={[{ k: "9+", v: "Things done", icon: "projects" }, { name: "Alpha", icon: "analytics" }, { name: "Beta", icon: "tags" }]}
         label="Tools"
-        pauseLabel="Pause"
-        playLabel="Play"
       />,
     );
 
@@ -74,16 +73,13 @@ describe("Skills and figures marquee under the hero", () => {
     expect(html).toContain("skills-marquee-stat");
     expect(html).toContain("9+");
     expect(html).toContain("Things done");
-    expect(html).toContain("skills-marquee-edge--start");
-    expect(html).toContain("skills-marquee-edge--end");
+    expect(html).not.toContain("skills-marquee-edge");
     expect(html).not.toMatch(/<li [^>]*aria-hidden/);
     expect(html).not.toContain("<button");
   });
 
   it("draws a picture for every item of the real data (a key without a picture would leave a hole)", () => {
-    const html = renderToStaticMarkup(
-      <SkillsMarquee items={items} label={HOME.marquee.label} pauseLabel={HOME.marquee.pause} playLabel={HOME.marquee.play} />,
-    );
+    const html = renderToStaticMarkup(<SkillsMarquee items={items} label={HOME.marquee.label} />);
 
     expect(html.match(/<li /g)?.length).toBe(items.length);
     expect(html.match(/<li [^>]*>\s*<span class="skills-marquee-icon service-icon-tile"><svg /g)?.length).toBe(items.length);
@@ -132,23 +128,22 @@ describe("Skills and figures marquee under the hero", () => {
     expect(css).not.toContain(".skills-marquee-word:nth");
   });
 
-  it("softens only the outer 10% of each side, with a blur that grows steadily towards the edge", () => {
+  it("runs the full width of its container, sharp to the very ends: no blur, no fade, no edge layers", () => {
     const css = read("src/app/globals.css");
-    const strip = block(css, ".skills-marquee-edge {");
-
-    expect(css).toContain("--marquee-edge: max(10%, 3rem);");
-    // Four layers per strip, each stronger and shorter than the one before.
-    const radii = [1, 2, 3, 4].map((n) => Number(new RegExp(`\\.skills-marquee-edge > span:nth-child\\(${n}\\) \\{\\s+-webkit-backdrop-filter: blur\\(([\\d.]+)px\\)`).exec(css)?.[1]));
-    expect(radii.every((r) => r > 0)).toBe(true);
-    expect([...radii].sort((a, b) => a - b)).toEqual(radii);
-    expect(radii[3]).toBeLessThanOrEqual(6);
-    // The strips themselves must not blur or fade (it would hide the row from the layers inside them).
-    expect(strip).not.toContain("backdrop-filter");
-    expect(strip).not.toContain("mask");
-    expect(strip).toContain("pointer-events: none");
-    // The source has the four empty layers in each strip.
     const source = read("src/components/sections/SkillsMarquee.tsx");
-    expect(source.match(/<span \/>/g)?.length).toBe(8);
+    const window = css.slice(css.indexOf(".skills-marquee {"), css.indexOf(".skills-marquee-track {"));
+
+    // The 10% blur and the fade are gone (the owner asked for them to be removed): the row is just cut off by its container.
+    expect(css).not.toContain("--marquee-edge");
+    expect(css).not.toContain(".skills-marquee-edge");
+    expect(css).not.toContain(".skills-marquee-wrap");
+    expect(window).not.toContain("mask");
+    expect(window).not.toContain("backdrop-filter");
+    expect(window).toContain("overflow: hidden");
+    expect(source).not.toContain("skills-marquee-edge");
+    expect(source).not.toContain("<span />");
+    // The first word starts in line with the page content, in the server layout and after every loop.
+    expect(block(css, ".skills-marquee-track {")).toContain("margin: 0 0 0 max(var(--page-gutter), calc((100% - 75rem) / 2 + var(--page-gutter)))");
   });
 
   it("eases to a stop and back instead of jumping, and can be dragged and flung with a mouse or a finger", () => {
@@ -167,14 +162,26 @@ describe("Skills and figures marquee under the hero", () => {
     expect(css).toContain(".skills-marquee[data-dragging]");
   });
 
-  it("has a real pause button (moving content that starts by itself must be stoppable), only once the row moves", () => {
+  it("has no pause button any more, but still stops while the mouse is over the row", () => {
     const source = read("src/components/sections/SkillsMarquee.tsx");
     const css = read("src/app/globals.css");
+    const server = renderToStaticMarkup(<SkillsMarquee items={items} label={HOME.marquee.label} />);
 
-    expect(source).toContain('type="button"');
-    expect(source).toContain("aria-label={paused ? playLabel : pauseLabel}");
-    expect(source).toContain('mode === "live" && (');
-    expect(css).toContain(".skills-marquee-pause:focus-visible");
+    // No button, no labels, no paused state, no styles for one.
+    expect(source).not.toContain("<button");
+    expect(source).not.toContain("pauseLabel");
+    expect(source).not.toContain("playLabel");
+    expect(source).not.toContain("pausedRef");
+    expect(source).not.toContain("setPaused");
+    expect(css).not.toContain("skills-marquee-pause");
+    expect(server).not.toContain("<button");
+    // The mouse over the row stops it (a touch does not: a finger drags instead), and leaving lets it go again.
+    expect(source).toContain('e.pointerType === "mouse"');
+    expect(source).toContain("hovering = true");
+    expect(source).toContain("hovering = false");
+    expect(source).toContain("const still = hovering;");
+    expect(source).toContain('"pointerenter"');
+    expect(source).toContain('"pointerleave"');
   });
 
   it("stops when it cannot be seen, and cleans up after itself", () => {
@@ -198,14 +205,5 @@ describe("Skills and figures marquee under the hero", () => {
     expect(source).toContain('"static"');
     expect(source).toContain("aria-hidden={copy > 0 ? true : undefined}");
     expect(css).toContain('.skills-marquee[data-mode="static"]');
-  });
-
-  it("blends both ends into the background with a mask, not with a colour", () => {
-    const css = read("src/app/globals.css");
-    const window = css.slice(css.indexOf(".skills-marquee {"), css.indexOf(".skills-marquee-track {"));
-
-    expect(window).toContain("mask-image: linear-gradient(90deg, transparent");
-    expect(window).toContain("var(--marquee-edge)");
-    expect(window).not.toMatch(/background/);
   });
 });

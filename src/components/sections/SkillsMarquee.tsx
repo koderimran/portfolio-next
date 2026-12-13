@@ -51,7 +51,7 @@ const SPEED = 30;
  * that more copies are added (see `needed` below).
  */
 const COPIES = 3;
-/** Time constants in ms (smaller is quicker): slowing to a stop on hover or pause, picking the pace up again, and a flick losing its momentum. */
+/** Time constants in ms (smaller is quicker): slowing to a stop while the mouse is over the row, picking the pace up again, and a flick losing its momentum. */
 const STOP_MS = 260;
 const GO_MS = 520;
 const FLING_MS = 700;
@@ -65,32 +65,19 @@ const keyOf = (item: MarqueeItem) => ("name" in item ? item.name : `${item.k} ${
 
 /**
  * A row of the tools and platforms Imran works with, and the figures that back them (HOME.marquee in
- * src/data/pages/home.ts), each with a small picture, drifting across the full width of the page. Every word is the same
- * size and fully sharp, except in the outer edge of each side (10% of the width, never less than 3rem), where the words
- * blur gradually more and fade into the background; that is done in CSS alone (`.skills-marquee` and
- * `.skills-marquee-edge` in globals.css), so the script only has to move the row.
+ * src/data/pages/home.ts), each with a small picture, drifting across the full width of its container. Every word is the
+ * same size and fully sharp all the way to the two ends, where the row is simply cut off by the edge of the container:
+ * there is no fade and no blur, and no button (the styles are `.skills-marquee` in globals.css, so the script only has
+ * to move the row).
  *
- * Moving: the row eases to a stop while the mouse is over it or after the pause button, and eases back up to speed. A
- * mouse or a finger can drag it either way and let go to fling it; it then settles back to its own pace. It stops
- * while it is off screen and while the tab is hidden. With prefers-reduced-motion it is a still, wrapped list. Only
- * the first copy is read by screen readers, and the pause button is there for anyone who cannot or does not want to
- * use the mouse (moving content that starts by itself needs a way to stop it).
+ * Moving: the row eases to a stop while the mouse is over it and eases back up to speed when the mouse leaves. A mouse
+ * or a finger can drag it either way and let go to fling it; it then settles back to its own pace. It stops while it is
+ * off screen and while the tab is hidden. With prefers-reduced-motion it is a still, wrapped list. Only the first copy
+ * is read by screen readers.
  */
-export function SkillsMarquee({
-  items,
-  label,
-  pauseLabel,
-  playLabel,
-}: {
-  items: readonly MarqueeItem[];
-  label: string;
-  pauseLabel: string;
-  playLabel: string;
-}) {
+export function SkillsMarquee({ items, label }: { items: readonly MarqueeItem[]; label: string }) {
   const [mode, setMode] = useState<Mode>("server");
   const [liveCopies, setLiveCopies] = useState(COPIES);
-  const [paused, setPaused] = useState(false);
-  const pausedRef = useRef(false);
   const windowRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
 
@@ -144,7 +131,7 @@ export function SkillsMarquee({
       const dt = last ? Math.min(now - last, 64) : 0;
       last = now;
       if (!dragging) {
-        const still = pausedRef.current || hovering;
+        const still = hovering;
         const target = still ? 0 : SPEED;
         // Past its own pace (after a flick) the row loses momentum slowly; otherwise it eases to the target.
         const tau = still ? STOP_MS : Math.abs(velocity) > SPEED ? FLING_MS : GO_MS;
@@ -251,65 +238,35 @@ export function SkillsMarquee({
 
   const copies = mode === "live" ? liveCopies : 1;
   return (
-    <div className="skills-marquee-wrap">
-      <div ref={windowRef} className="skills-marquee" data-mode={mode}>
-        <ul ref={trackRef} className="skills-marquee-track" aria-label={label}>
-          {Array.from({ length: copies }, (_, copy) =>
-            items.map((item) => {
-              const Icon = ICONS[item.icon];
-              return (
-                <li
-                  key={`${copy}-${keyOf(item)}`}
-                  className={"name" in item ? "skills-marquee-word" : "skills-marquee-word skills-marquee-stat"}
-                  aria-hidden={copy > 0 ? true : undefined}
-                >
-                  <span className="skills-marquee-icon service-icon-tile">
-                    <Icon strokeWidth={1.9} aria-hidden="true" />
-                  </span>
-                  <span className="skills-marquee-label">
-                    {"name" in item ? (
-                      item.name
-                    ) : (
-                      <>
-                        <span className="skills-marquee-figure accent-text">{item.k}</span>{" "}
-                        <span className="skills-marquee-caption">{item.v}</span>
-                      </>
-                    )}
-                  </span>
-                </li>
-              );
-            }),
-          )}
-        </ul>
-        {/* The two soft edges: strips of empty layers, drawn by CSS (a progressive blur of what is behind them). */}
-        <div className="skills-marquee-edge skills-marquee-edge--start">
-          <span />
-          <span />
-          <span />
-          <span />
-        </div>
-        <div className="skills-marquee-edge skills-marquee-edge--end">
-          <span />
-          <span />
-          <span />
-          <span />
-        </div>
-      </div>
-      {mode === "live" && (
-        <button
-          type="button"
-          className="skills-marquee-pause"
-          aria-label={paused ? playLabel : pauseLabel}
-          onClick={() => {
-            pausedRef.current = !paused;
-            setPaused(!paused);
-          }}
-        >
-          <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
-            {paused ? <path d="M4.5 2.5v11l9-5.5z" /> : <path d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z" />}
-          </svg>
-        </button>
-      )}
+    <div ref={windowRef} className="skills-marquee" data-mode={mode}>
+      <ul ref={trackRef} className="skills-marquee-track" aria-label={label}>
+        {Array.from({ length: copies }, (_, copy) =>
+          items.map((item) => {
+            const Icon = ICONS[item.icon];
+            return (
+              <li
+                key={`${copy}-${keyOf(item)}`}
+                className={"name" in item ? "skills-marquee-word" : "skills-marquee-word skills-marquee-stat"}
+                aria-hidden={copy > 0 ? true : undefined}
+              >
+                <span className="skills-marquee-icon service-icon-tile">
+                  <Icon strokeWidth={1.9} aria-hidden="true" />
+                </span>
+                <span className="skills-marquee-label">
+                  {"name" in item ? (
+                    item.name
+                  ) : (
+                    <>
+                      <span className="skills-marquee-figure accent-text">{item.k}</span>{" "}
+                      <span className="skills-marquee-caption">{item.v}</span>
+                    </>
+                  )}
+                </span>
+              </li>
+            );
+          }),
+        )}
+      </ul>
     </div>
   );
 }

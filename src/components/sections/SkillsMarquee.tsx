@@ -1,15 +1,54 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import {
+  BadgeCheck,
+  BarChart3,
+  Clapperboard,
+  Crosshair,
+  History,
+  LayoutDashboard,
+  LayoutTemplate,
+  Megaphone,
+  MousePointerClick,
+  PackageCheck,
+  Server,
+  ShoppingBag,
+  ShoppingCart,
+  Store,
+  Tags,
+  type LucideIcon,
+} from "lucide-react";
+import type { MarqueeIcon, MarqueeItem } from "@/data/pages/home";
 
-/** One word of the row: a plain string is a tool or platform, `{ k, v }` is a figure (`k` the number, `v` what it counts). */
-export type MarqueeItem = string | { readonly k: string; readonly v: string };
+/**
+ * The picture for each `MarqueeIcon` key of the data (HOME.marquee in src/data/pages/home.ts). They are the site's usual
+ * line icons showing what each thing does, not the brands' own logos.
+ */
+const ICONS: Record<MarqueeIcon, LucideIcon> = {
+  analytics: BarChart3,
+  tags: Tags,
+  shop: ShoppingBag,
+  website: LayoutTemplate,
+  cart: ShoppingCart,
+  search: MousePointerClick,
+  social: Megaphone,
+  pixel: Crosshair,
+  server: Server,
+  video: Clapperboard,
+  report: LayoutDashboard,
+  merchant: Store,
+  projects: PackageCheck,
+  rating: BadgeCheck,
+  experience: History,
+};
 
 /** How fast the row drifts to the left, in pixels per second. */
 const SPEED = 30;
 /**
  * The row is repeated so the loop never shows a gap: the middle copy is the one on screen at the start, with a copy
- * before it and one after it. One copy is always longer than the window (about 3000px on a phone, 5500px on a desktop).
+ * before it and one after it. One copy is about 3000px long on a phone and 4400px on a desktop; on a window wider than
+ * that more copies are added (see `needed` below).
  */
 const COPIES = 3;
 /** Time constants in ms (smaller is quicker): slowing to a stop on hover or pause, picking the pace up again, and a flick losing its momentum. */
@@ -22,14 +61,14 @@ const MAX_FLING = 3200;
 /** "server": one copy, still (what the server sends). "live": three copies, moving. "static": one copy as a wrapped list, for people who asked for less motion. */
 type Mode = "server" | "live" | "static";
 
-const keyOf = (item: MarqueeItem) => (typeof item === "string" ? item : `${item.k} ${item.v}`);
+const keyOf = (item: MarqueeItem) => ("name" in item ? item.name : `${item.k} ${item.v}`);
 
 /**
  * A row of the tools and platforms Imran works with, and the figures that back them (HOME.marquee in
- * src/data/pages/home.ts), drifting across the full width of the page. Every word is the same size and fully sharp,
- * except in the outer edge of each side (5% of the width, never less than 2rem), where the words blur lightly and fade
- * into the background; that is done in CSS alone (`.skills-marquee` and `.skills-marquee-edge` in globals.css), so the
- * script only has to move the row.
+ * src/data/pages/home.ts), each with a small picture, drifting across the full width of the page. Every word is the same
+ * size and fully sharp, except in the outer edge of each side (10% of the width, never less than 3rem), where the words
+ * blur gradually more and fade into the background; that is done in CSS alone (`.skills-marquee` and
+ * `.skills-marquee-edge` in globals.css), so the script only has to move the row.
  *
  * Moving: the row eases to a stop while the mouse is over it or after the pause button, and eases back up to speed. A
  * mouse or a finger can drag it either way and let go to fling it; it then settles back to its own pace. It stops
@@ -49,6 +88,7 @@ export function SkillsMarquee({
   playLabel: string;
 }) {
   const [mode, setMode] = useState<Mode>("server");
+  const [liveCopies, setLiveCopies] = useState(COPIES);
   const [paused, setPaused] = useState(false);
   const pausedRef = useRef(false);
   const windowRef = useRef<HTMLDivElement>(null);
@@ -70,6 +110,7 @@ export function SkillsMarquee({
     if (!win || !track) return;
 
     const words = Array.from(track.children) as HTMLElement[];
+    const rendered = words.length / items.length;
     // Length of one copy of the row.
     let loop = 1;
     // Position along the loop, and speed along it in px/s (positive: the row moves left).
@@ -132,6 +173,10 @@ export function SkillsMarquee({
 
     const resize = new ResizeObserver(() => {
       measure();
+      // What is on screen runs from one copy in to two copies and a window further, so a very wide window (a big
+      // monitor) needs more copies than the usual three. They are only ever added, so the row never flips back and forth.
+      const needed = Math.ceil(win.clientWidth / loop) + 2;
+      if (needed > rendered) setLiveCopies(needed);
       draw();
     });
     resize.observe(win);
@@ -202,35 +247,53 @@ export function SkillsMarquee({
       // Hand the row back to the stylesheet (a still list when the mode changes).
       track.style.transform = "";
     };
-  }, [mode, items]);
+  }, [mode, items, liveCopies]);
 
-  const copies = mode === "live" ? COPIES : 1;
+  const copies = mode === "live" ? liveCopies : 1;
   return (
     <div className="skills-marquee-wrap">
       <div ref={windowRef} className="skills-marquee" data-mode={mode}>
         <ul ref={trackRef} className="skills-marquee-track" aria-label={label}>
           {Array.from({ length: copies }, (_, copy) =>
-            items.map((item) => (
-              <li
-                key={`${copy}-${keyOf(item)}`}
-                className={typeof item === "string" ? "skills-marquee-word" : "skills-marquee-word skills-marquee-stat"}
-                aria-hidden={copy > 0 ? true : undefined}
-              >
-                {typeof item === "string" ? (
-                  item
-                ) : (
-                  <>
-                    <span className="skills-marquee-figure accent-text">{item.k}</span>{" "}
-                    <span className="skills-marquee-caption">{item.v}</span>
-                  </>
-                )}
-              </li>
-            )),
+            items.map((item) => {
+              const Icon = ICONS[item.icon];
+              return (
+                <li
+                  key={`${copy}-${keyOf(item)}`}
+                  className={"name" in item ? "skills-marquee-word" : "skills-marquee-word skills-marquee-stat"}
+                  aria-hidden={copy > 0 ? true : undefined}
+                >
+                  <span className="skills-marquee-icon service-icon-tile">
+                    <Icon strokeWidth={1.9} aria-hidden="true" />
+                  </span>
+                  <span className="skills-marquee-label">
+                    {"name" in item ? (
+                      item.name
+                    ) : (
+                      <>
+                        <span className="skills-marquee-figure accent-text">{item.k}</span>{" "}
+                        <span className="skills-marquee-caption">{item.v}</span>
+                      </>
+                    )}
+                  </span>
+                </li>
+              );
+            }),
           )}
         </ul>
-        {/* The two soft edges: empty, drawn by CSS (a light blur of what is behind them). */}
-        <div className="skills-marquee-edge skills-marquee-edge--start" />
-        <div className="skills-marquee-edge skills-marquee-edge--end" />
+        {/* The two soft edges: strips of empty layers, drawn by CSS (a progressive blur of what is behind them). */}
+        <div className="skills-marquee-edge skills-marquee-edge--start">
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className="skills-marquee-edge skills-marquee-edge--end">
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
       </div>
       {mode === "live" && (
         <button

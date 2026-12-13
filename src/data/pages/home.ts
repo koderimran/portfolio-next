@@ -6,6 +6,19 @@
  * The "Complete solution" band after the Services section reads shared/offer.ts, the FAQ reads shared/faq.ts, the reviews
  * read shared/testimonials.ts, the projects read shared/works.ts and the process reads shared/process.ts.
  */
+/**
+ * The picture beside each word of the marquee. A key names what the picture shows (not a brand): the component keeps the
+ * table from key to drawing (SkillsMarquee.tsx), so this file stays plain data.
+ */
+export type MarqueeIcon =
+  | "analytics" | "tags" | "shop" | "website" | "cart" | "search" | "social" | "pixel" | "server" | "video" | "report" | "merchant"
+  | "projects" | "rating" | "experience";
+
+/** A tool or platform (`name`) or a figure (`k` the number, `v` what it counts), each with its picture. */
+export type MarqueeItem =
+  | { readonly name: string; readonly icon: MarqueeIcon }
+  | { readonly k: string; readonly v: string; readonly icon: MarqueeIcon };
+
 export const HOME = {
   hero: {
     portraitAlt: "Imran, Google Ads and e-commerce web specialist",
@@ -28,8 +41,9 @@ export const HOME = {
   },
   /**
    * The moving row under the hero (components/sections/SkillsMarquee.tsx): the tools and platforms Imran works with, with
-   * the three figures (projects, rating, experience) set between them. A plain string is a tool; `{ k, v }` is a figure,
-   * `k` the number and `v` what it counts. The row opens with the first item in the middle, so it opens with a figure.
+   * the three figures (projects, rating, experience) set between them. An item with a `name` is a tool; an item with
+   * `k` and `v` is a figure, `k` the number and `v` what it counts. Every item has an `icon`, a key of `MarqueeIcon`
+   * (a picture of what it does, not a logo). The row opens with the first item at the start, so it opens with a figure.
    * `label` names the list for screen readers; `pause` and `play` are the labels of the button that stops and starts the row.
    */
   marquee: {
@@ -37,21 +51,21 @@ export const HOME = {
     pause: "Pause the moving row",
     play: "Play the moving row",
     items: [
-      { k: "100+", v: "Projects delivered" },
-      "GA4",
-      "Google Tag Manager",
-      "Shopify",
-      { k: "5★", v: "Average client rating" },
-      "WordPress",
-      "WooCommerce",
-      "Google Ads",
-      { k: "4+ yrs", v: "Hands-on experience" },
-      "Facebook Ads",
-      "Meta Pixel",
-      "Meta CAPI",
-      "TikTok Ads",
-      "Looker Studio",
-      "Merchant Center",
+      { k: "100+", v: "Projects delivered", icon: "projects" },
+      { name: "GA4", icon: "analytics" },
+      { name: "Google Tag Manager", icon: "tags" },
+      { name: "Shopify", icon: "shop" },
+      { k: "5★", v: "Average client rating", icon: "rating" },
+      { name: "WordPress", icon: "website" },
+      { name: "WooCommerce", icon: "cart" },
+      { name: "Google Ads", icon: "search" },
+      { k: "4+ yrs", v: "Hands-on experience", icon: "experience" },
+      { name: "Facebook Ads", icon: "social" },
+      { name: "Meta Pixel", icon: "pixel" },
+      { name: "Meta CAPI", icon: "server" },
+      { name: "TikTok Ads", icon: "video" },
+      { name: "Looker Studio", icon: "report" },
+      { name: "Merchant Center", icon: "merchant" },
     ],
   },
   services: {

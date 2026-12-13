@@ -370,31 +370,35 @@
   border-top: var(--rule-width) solid var(--rule);
 }
 
-/* Skills and figures marquee under the hero (components/sections/SkillsMarquee.tsx). The script sets each word's scale,
-   blur and opacity from its distance to the middle; the mask finishes the job by blending both ends into the
-   background. The wrapper holds the pause button, which must not be masked. */
+/* Skills and figures marquee under the hero (components/sections/SkillsMarquee.tsx). Every word is the same size and
+   sharp; only the outer edge of each side (`--marquee-edge`: 5% of the width, never less than 2rem) blurs lightly and
+   fades out. The mask fades the words into the page, the two `.skills-marquee-edge` layers blur them on the way. The
+   wrapper holds the pause button, which must not be masked. */
 .skills-marquee-wrap {
   position: relative;
 }
 .skills-marquee {
+  --marquee-edge: max(5%, 2rem);
   position: relative;
   display: flex;
   align-items: center;
   overflow: hidden;
-  height: clamp(6.5rem, 12vw, 9rem);
+  height: clamp(6rem, 10vw, 8.5rem);
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.45) 7%, #000 24%, #000 76%, rgb(0 0 0 / 0.45) 93%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.45) 7%, #000 24%, #000 76%, rgb(0 0 0 / 0.45) 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, rgb(0 0 0 / 0.3) calc(var(--marquee-edge) * 0.45), #000 var(--marquee-edge), #000 calc(100% - var(--marquee-edge)), rgb(0 0 0 / 0.3) calc(100% - var(--marquee-edge) * 0.45), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, rgb(0 0 0 / 0.3) calc(var(--marquee-edge) * 0.45), #000 var(--marquee-edge), #000 calc(100% - var(--marquee-edge)), rgb(0 0 0 / 0.3) calc(100% - var(--marquee-edge) * 0.45), transparent 100%);
 }
 .skills-marquee-track {
   position: relative;
   display: flex;
+  flex: none;
   align-items: center;
   width: max-content;
-  margin: 0;
+  /* The first word starts where the sharp part starts. */
+  margin: 0 0 0 var(--marquee-edge);
   padding: 0;
   list-style: none;
 }
@@ -409,10 +413,10 @@
   white-space: nowrap;
   color: var(--foreground);
 }
-/* A figure is a word too (it takes the same size, blur and fade), but the number is the big part, in the accent
-   colour, and what it counts sits under it in the quiet text colour. The caption hangs below the number without
-   taking part in the vertical centring (the negative bottom margin), so the numbers stand on the same line as the
-   tool names around them; the scale pivots on the middle of the number for the same reason. */
+/* A figure is a word too (same size as the tool names), but the number is the big part, in the accent colour, and
+   what it counts sits under it in the quiet text colour. The caption hangs below the number without taking part in
+   the vertical centring (the negative bottom margin), so the numbers stand on the same line as the tool names around
+   them. */
 .skills-marquee-stat {
   --caption-size: clamp(0.8rem, 1.5vw, 1rem);
   display: flex;
@@ -420,7 +424,6 @@
   align-items: center;
   gap: 0.4rem;
   margin-block-end: calc(-1 * (var(--caption-size) * 1.25 + 0.4rem));
-  transform-origin: 50% 0.5em;
 }
 .skills-marquee-caption {
   font-family: var(--font-sans);
@@ -430,20 +433,50 @@
   letter-spacing: 0;
   color: var(--muted-foreground);
 }
-/* While the script moves the row every word starts hidden; the script then gives it its own opacity, scale and blur. */
 .skills-marquee[data-mode="live"] .skills-marquee-track { will-change: transform; }
-.skills-marquee[data-mode="live"] .skills-marquee-word { opacity: 0; will-change: transform, opacity, filter; }
 .skills-marquee[data-dragging] { cursor: grabbing; }
-/* The pause button: small and quiet in the corner, clear on hover and for the keyboard. */
+/* The soft edges: an empty strip over each end of the row with two blur layers, a light one that reaches in further
+   and a stronger one at the very edge, each fading out towards the sharp part. The strips set no blur themselves (a
+   blur on the strip would hide the row from the layers inside it); the layers are its two pseudo-elements. Where
+   `backdrop-filter` is not supported the mask alone still fades the words out. */
+.skills-marquee-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--marquee-edge);
+  pointer-events: none;
+}
+.skills-marquee-edge--start { left: 0; }
+.skills-marquee-edge--end { right: 0; }
+.skills-marquee-edge::before,
+.skills-marquee-edge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.skills-marquee-edge::before {
+  -webkit-backdrop-filter: blur(1.5px);
+  backdrop-filter: blur(1.5px);
+}
+.skills-marquee-edge::after {
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.skills-marquee-edge--start::before { -webkit-mask-image: linear-gradient(90deg, #000 0, #000 45%, transparent 100%); mask-image: linear-gradient(90deg, #000 0, #000 45%, transparent 100%); }
+.skills-marquee-edge--start::after { -webkit-mask-image: linear-gradient(90deg, #000 0, transparent 70%); mask-image: linear-gradient(90deg, #000 0, transparent 70%); }
+.skills-marquee-edge--end::before { -webkit-mask-image: linear-gradient(270deg, #000 0, #000 45%, transparent 100%); mask-image: linear-gradient(270deg, #000 0, #000 45%, transparent 100%); }
+.skills-marquee-edge--end::after { -webkit-mask-image: linear-gradient(270deg, #000 0, transparent 70%); mask-image: linear-gradient(270deg, #000 0, transparent 70%); }
+/* The pause button: small and quiet in the top corner, above the row (the words and the captions under the figures
+   fill the rest of the height, so a button anywhere else would cover them), clear on hover and for the keyboard. */
 .skills-marquee-pause {
   position: absolute;
   /* In line with the right edge of the page content (container-page is 75rem wide), not the edge of the screen. */
   right: max(var(--page-gutter), calc((100% - 75rem) / 2 + var(--page-gutter)));
-  bottom: 0.25rem;
+  top: 0.125rem;
   display: inline-grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
+  width: 1.75rem;
+  height: 1.75rem;
   border-radius: 9999px;
   color: var(--muted-foreground);
   opacity: 0.6;
@@ -460,15 +493,17 @@
   -webkit-mask-image: none;
   mask-image: none;
 }
+.skills-marquee[data-mode="static"] .skills-marquee-edge { display: none; }
 .skills-marquee[data-mode="static"] .skills-marquee-track {
   width: auto;
+  margin: 0;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.5rem 1.75rem;
   padding-inline: 1.5rem;
 }
 .skills-marquee[data-mode="static"] .skills-marquee-word { margin: 0; font-size: clamp(1.25rem, 3.4vw, 1.75rem); }
-.skills-marquee[data-mode="static"] .skills-marquee-stat { flex-direction: row; align-items: baseline; gap: 0.5rem; margin-block-end: 0; transform-origin: 50% 50%; }
+.skills-marquee[data-mode="static"] .skills-marquee-stat { flex-direction: row; align-items: baseline; gap: 0.5rem; margin-block-end: 0; }
 
 @utility container-page {
   width: 100%;

@@ -6,14 +6,11 @@ import { useEffect, useRef, useState } from "react";
 export type MarqueeItem = string | { readonly k: string; readonly v: string };
 
 /** How fast the row drifts to the left, in pixels per second. */
-const SPEED = 55;
-/** Words this close to the middle (share of the half-width) stay fully sharp. */
-const PLATEAU = 0.12;
-/** What a word looks like at the edge of the window: scale, blur in px and opacity. In the middle it is 1, 0 and 1. */
-const EDGE_SCALE = 0.46;
-const EDGE_BLUR = 7;
-const EDGE_OPACITY = 0.06;
-/** The row is repeated so the loop never shows a gap: the middle copy is the one on screen at the start. */
+const SPEED = 30;
+/**
+ * The row is repeated so the loop never shows a gap: the middle copy is the one on screen at the start, with a copy
+ * before it and one after it. One copy is always longer than the window (about 3000px on a phone, 5500px on a desktop).
+ */
 const COPIES = 3;
 /** Time constants in ms (smaller is quicker): slowing to a stop on hover or pause, picking the pace up again, and a flick losing its momentum. */
 const STOP_MS = 260;
@@ -25,15 +22,14 @@ const MAX_FLING = 3200;
 /** "server": one copy, still (what the server sends). "live": three copies, moving. "static": one copy as a wrapped list, for people who asked for less motion. */
 type Mode = "server" | "live" | "static";
 
-const smooth = (t: number) => t * t * (3 - 2 * t);
 const keyOf = (item: MarqueeItem) => (typeof item === "string" ? item : `${item.k} ${item.v}`);
 
 /**
  * A row of the tools and platforms Imran works with, and the figures that back them (HOME.marquee in
- * src/data/pages/home.ts), drifting across the window. The word in the middle is large, bold and sharp; going out to
- * either side each word gets smaller, blurrier and fainter until it has blended into the background (the CSS mask in
- * `.skills-marquee` finishes the fade). The size, blur and fade are set from each word's distance to the middle on
- * every frame, which CSS alone cannot do for a row that is moving.
+ * src/data/pages/home.ts), drifting across the full width of the page. Every word is the same size and fully sharp,
+ * except in the outer edge of each side (5% of the width, never less than 2rem), where the words blur lightly and fade
+ * into the background; that is done in CSS alone (`.skills-marquee` and `.skills-marquee-edge` in globals.css), so the
+ * script only has to move the row.
  *
  * Moving: the row eases to a stop while the mouse is over it or after the pause button, and eases back up to speed. A
  * mouse or a finger can drag it either way and let go to fling it; it then settles back to its own pace. It stops
@@ -74,11 +70,8 @@ export function SkillsMarquee({
     if (!win || !track) return;
 
     const words = Array.from(track.children) as HTMLElement[];
-    const hidden = words.map(() => false);
-    let width = 0;
+    // Length of one copy of the row.
     let loop = 1;
-    let base = 0;
-    let centers: number[] = [];
     // Position along the loop, and speed along it in px/s (positive: the row moves left).
     let offset = 0;
     let velocity = SPEED;
@@ -93,36 +86,15 @@ export function SkillsMarquee({
     let dragX = 0;
     let dragT = 0;
 
-    // Positions come from layout (offsetLeft/offsetWidth), which transforms do not change, so they are read only when the size changes.
+    // The length comes from layout (offsetLeft), which transforms do not change, so it is read only when the size changes.
     const measure = () => {
-      width = win.clientWidth;
       loop = Math.max(1, words[items.length].offsetLeft - words[0].offsetLeft);
-      centers = words.map((word) => word.offsetLeft + word.offsetWidth / 2);
-      base = width / 2 - centers[items.length];
     };
 
+    // The middle copy starts where the row starts in the still layout; the copy before it fills the left side.
     const draw = () => {
       offset = ((offset % loop) + loop) % loop;
-      const x = base - offset;
-      track.style.transform = `translate3d(${x}px,0,0)`;
-      const half = width / 2;
-      for (let i = 0; i < words.length; i++) {
-        const word = words[i];
-        // 0 in the middle of the window, 1 at its edge.
-        const d = Math.abs(centers[i] + x - half) / half;
-        if (d > 1.15) {
-          if (!hidden[i]) {
-            word.style.opacity = "0";
-            hidden[i] = true;
-          }
-          continue;
-        }
-        hidden[i] = false;
-        const focus = 1 - smooth(Math.min(1, Math.max(0, (d - PLATEAU) / (1 - PLATEAU))));
-        word.style.opacity = String(EDGE_OPACITY + (1 - EDGE_OPACITY) * focus);
-        word.style.transform = `scale(${EDGE_SCALE + (1 - EDGE_SCALE) * focus})`;
-        word.style.filter = focus > 0.98 ? "" : `blur(${(1 - focus) * EDGE_BLUR}px)`;
-      }
+      track.style.transform = `translate3d(${-(loop + offset)}px,0,0)`;
       dirty = false;
     };
 
@@ -227,9 +199,8 @@ export function SkillsMarquee({
       win.removeEventListener("pointerup", release);
       win.removeEventListener("pointercancel", release);
       delete win.dataset.dragging;
-      // Hand the words back to the stylesheet (a still list when the mode changes).
+      // Hand the row back to the stylesheet (a still list when the mode changes).
       track.style.transform = "";
-      for (const word of words) word.removeAttribute("style");
     };
   }, [mode, items]);
 
@@ -257,6 +228,9 @@ export function SkillsMarquee({
             )),
           )}
         </ul>
+        {/* The two soft edges: empty, drawn by CSS (a light blur of what is behind them). */}
+        <div className="skills-marquee-edge skills-marquee-edge--start" />
+        <div className="skills-marquee-edge skills-marquee-edge--end" />
       </div>
       {mode === "live" && (
         <button

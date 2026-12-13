@@ -63,18 +63,48 @@ describe("Skills and figures marquee under the hero", () => {
     expect(html).toContain("skills-marquee-stat");
     expect(html).toContain("9+");
     expect(html).toContain("Things done");
+    expect(html).toContain("skills-marquee-edge--start");
+    expect(html).toContain("skills-marquee-edge--end");
     expect(html).not.toContain("aria-hidden");
     expect(html).not.toContain("<button");
   });
 
-  it("is a client component that moves the row and sets size, blur and fade from the distance to the middle", () => {
+  it("is a client component that only moves the row: every word keeps the same size and sharpness", () => {
     const source = read("src/components/sections/SkillsMarquee.tsx");
 
     expect(source.startsWith('"use client"')).toBe(true);
     expect(source).toContain("requestAnimationFrame");
-    expect(source).toContain("scale(");
-    expect(source).toContain("blur(");
-    expect(source).toContain("style.opacity");
+    expect(source).toContain("translate3d(");
+    // No per-word size, blur or fade any more (the owner asked for one size across the whole row).
+    expect(source).not.toContain("scale(");
+    expect(source).not.toContain("blur(");
+    expect(source).not.toContain("style.opacity");
+    expect(source).not.toContain("style.filter");
+  });
+
+  it("drifts slowly (the owner asked for a slower row)", () => {
+    const source = read("src/components/sections/SkillsMarquee.tsx");
+    const speed = Number(/const SPEED = (\d+);/.exec(source)?.[1]);
+
+    expect(speed).toBeGreaterThan(0);
+    expect(speed).toBeLessThanOrEqual(40);
+  });
+
+  it("blurs lightly and fades only in the outer 5% of each side, with the words the same size everywhere else", () => {
+    const css = read("src/app/globals.css");
+    const word = css.slice(css.indexOf(".skills-marquee-word {"), css.indexOf("}", css.indexOf(".skills-marquee-word {")));
+
+    expect(css).toContain("--marquee-edge: max(5%, 2rem);");
+    expect(css).toContain(".skills-marquee-edge::before");
+    expect(css).toContain("backdrop-filter: blur(");
+    // The edge strips themselves must not blur or fade (it would hide the row from the layers inside them).
+    const strip = css.slice(css.indexOf(".skills-marquee-edge {"), css.indexOf("}", css.indexOf(".skills-marquee-edge {")));
+    expect(strip).not.toContain("backdrop-filter");
+    expect(strip).not.toContain("mask");
+    expect(strip).toContain("pointer-events: none");
+    // One font size for every word.
+    expect(word).toContain("font-size: clamp(2rem, 5.4vw, 3.75rem)");
+    expect(css).not.toContain(".skills-marquee-word:nth");
   });
 
   it("eases to a stop and back instead of jumping, and can be dragged and flung with a mouse or a finger", () => {
@@ -129,6 +159,7 @@ describe("Skills and figures marquee under the hero", () => {
     const block = css.slice(css.indexOf(".skills-marquee {"), css.indexOf(".skills-marquee-track {"));
 
     expect(block).toContain("mask-image: linear-gradient(90deg, transparent");
+    expect(block).toContain("var(--marquee-edge)");
     expect(block).not.toMatch(/background/);
   });
 });

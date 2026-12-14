@@ -143,7 +143,7 @@ describe("Skills and figures marquee under the hero", () => {
     expect(source).not.toContain("skills-marquee-edge");
     expect(source).not.toContain("<span />");
     // The first word starts in line with the page content, in the server layout and after every loop.
-    expect(block(css, ".skills-marquee-track {")).toContain("margin: 0 0 0 max(var(--page-gutter), calc((100% - 75rem) / 2 + var(--page-gutter)))");
+    expect(block(css, ".skills-marquee-track {")).toContain("margin: 0 0 0 max(var(--page-gutter), calc((100% - var(--page-max)) / 2 + var(--page-gutter)))");
   });
 
   it("eases to a stop and back instead of jumping, and can be dragged and flung with a mouse or a finger", () => {

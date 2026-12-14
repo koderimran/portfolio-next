@@ -1,0 +1,26 @@
+/* Typography: the fonts of the page, the look of headings, and the text helpers. The font stacks and the tracking values
+   are tokens (token.css). Component text sizes stay with their components in globals.css. */
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: var(--heading-tracking); }
+}
+
+/* Long words and links wrap instead of pushing the page wider. */
+:where(h1, h2, h3, h4, p, li, a, button, label, dt, dd) {
+  overflow-wrap: break-word;
+}
+
+/* Small label above a heading. */
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}

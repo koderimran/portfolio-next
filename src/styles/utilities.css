@@ -1,0 +1,72 @@
+/* Utilities: small helpers any page can use, written with Tailwind's `@utility` so Tailwind variants can be put in front of them.
+   Only self-contained ones live here. A class that has its own hover, focus or pseudo-element rules next to it (`btn`, `chip`,
+   `pill`, `nav-link`, `hover-lift`, ...) stays in globals.css beside those rules. */
+
+/* The framed page: full width up to 1200px, then a fixed-width column with a side outline. */
+@utility page-frame {
+  width: 100%;
+  margin-inline: auto;
+  background: var(--gradient-page);
+  /* Laptop & small desktop */
+  @media (min-width: 1024px) { max-width: 100%; }
+  /* Standard desktop and wider: fixed-width frame with a side outline.
+     Clipping here also keeps the 100vw section dividers inside the frame. */
+  @media (min-width: 1200px) {
+    max-width: var(--frame-max);
+    border-inline: var(--rule-width) solid var(--rule);
+    overflow: clip;
+  }
+}
+
+/* Section dividers: the same hairline in both themes (the colour is --rule). */
+@utility rule-t { border-top: var(--rule-width) solid var(--rule); }
+@utility rule-b { border-bottom: var(--rule-width) solid var(--rule); }
+
+/* The content column, with the page gutter as side padding. */
+@utility container-page {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* A faint grid texture. */
+@utility bg-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* The soft card shadow (the value is a theme token, so it follows light and dark). */
+@utility shadow-soft { box-shadow: var(--shadow-soft); }
+
+/* Hero entrance */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility animate-rise {
+  animation: rise-in var(--dur-enter) var(--ease-out) both;
+}
+
+/* Mobile menu drop-in */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility animate-menu-in {
+  animation: menu-in var(--dur-base) var(--ease-out) both;
+}

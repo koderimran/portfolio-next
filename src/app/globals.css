@@ -1,204 +1,14 @@
 @import "tailwindcss" source(none);
+/* The tokens, the themes, the reset, the typography and the utilities are in src/styles; this file imports them (the
+   order matters) and holds the styles of the components and sections. */
+@import "../styles/token.css";
+@import "../styles/theme.css";
+@import "../styles/reset.css";
+@import "../styles/typography.css";
+@import "../styles/utilities.css";
+
 /* globals.css lives in src/app, so the sources to scan are one level up (src/). */
 @source "../../src";
-
-@custom-variant dark (&:is(.dark *));
-
-@theme inline {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-ink: var(--ink);
-  --color-ink-foreground: var(--ink-foreground);
-  --color-signal: var(--signal);
-  --color-signal-foreground: var(--signal-foreground);
-}
-
-:root {
-  color-scheme: light;
-  --radius: 0.875rem;
-  /* 60% — calm, low-chroma page canvas */
-  --background: oklch(0.985 0.006 130);
-  --foreground: oklch(0.22 0.025 255);
-  /* 30% — restrained sage surfaces */
-  --card: oklch(0.998 0.003 130);
-  --card-foreground: var(--foreground);
-  --popover: var(--card);
-  --popover-foreground: var(--foreground);
-  /* Accessible structure and interaction */
-  --primary: oklch(0.24 0.035 255);
-  --primary-foreground: oklch(0.985 0.006 130);
-  --secondary: oklch(0.955 0.014 135);
-  --secondary-foreground: oklch(0.27 0.035 150);
-  --muted: oklch(0.955 0.009 135);
-  --muted-foreground: oklch(0.46 0.022 255);
-  /* 10% — brand color is retained, but its filled surfaces are softened */
-  --accent: oklch(0.94 0.035 132);
-  --accent-foreground: oklch(0.29 0.045 145);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.89 0.012 145);
-  /* Structural rules (page outline, section dividers, header/footer): ~1.3:1 on the canvas, tinted to the page hue. */
-  --rule: oklch(0.905 0.01 135);
-  /* Form-field outline: ~3.5:1 on the canvas (WCAG 1.4.11 asks for 3:1). */
-  --input: oklch(0.62 0.02 150);
-  --ring: oklch(0.43 0.09 145);
-  --ink: oklch(0.20 0.03 255);
-  --ink-foreground: oklch(0.985 0.006 130);
-  --signal: oklch(0.90 0.17 128);
-  --signal-foreground: oklch(0.20 0.035 255);
-  --btn-primary-bg: var(--ink);
-  --btn-primary-fg: var(--ink-foreground);
-  --btn-primary-hover: oklch(0.29 0.035 255);
-  --btn-primary-shadow: 0 12px 26px -18px oklch(0.20 0.03 255 / 0.32);
-  --btn-primary-hover-shadow: 0 20px 38px -18px oklch(0.20 0.03 255 / 0.38);
-  --btn-outline-line: oklch(0.74 0.02 145); /* ~2:1 on the card, so the button reads without hover */
-  --shadow-soft: 0 20px 50px -28px oklch(0.22 0.025 255 / 0.22);
-  --grid-line: oklch(0.30 0.025 150 / 0.045);
-  --outer: var(--background);
-  --gradient-page: linear-gradient(160deg,
-    oklch(0.99 0.008 130) 0%,
-    oklch(0.985 0.006 130) 52%,
-    oklch(0.978 0.009 155) 100%);
-  /* Light theme: the sticky header is fully opaque. At 88-91% it let whatever scrolled under it (the dark
-     portrait, black buttons, dark headings) show through as a faint grey smudge over the menu. */
-  --header-background: var(--background);
-  --header-scrolled-background: var(--background);
-  --header-scrolled-border: var(--rule);
-  --shadow-header: 0 8px 24px -14px oklch(0.22 0.025 255 / 0.22);
-  /* Hero uses the same neutral canvas; only a quiet sage wash supports the portrait. */
-  --hero-surface: var(--background);
-  --hero-gradient:
-    radial-gradient(ellipse 64% 78% at 58% 45%,
-      oklch(0.955 0.018 155 / 0.55) 0%,
-      oklch(0.972 0.012 155 / 0.22) 48%,
-      transparent 100%),
-    radial-gradient(ellipse 68% 82% at 100% 0%,
-      oklch(0.975 0.018 135 / 0.58) 0%,
-      transparent 75%),
-    linear-gradient(110deg,
-      oklch(0.99 0.008 130) 0%,
-      oklch(0.985 0.006 140) 52%,
-      oklch(0.975 0.01 175) 100%);
-  /* Signal-colour glow in the top-left corner, deep enough to read as a tint. */
-  --hero-corner-glow: radial-gradient(ellipse 60% 75% at 0% 0%,
-    oklch(0.90 0.17 128 / 0.12) 0%,
-    transparent 100%);
-  /* Light theme: a wash from the copy side keeps the heading and buttons readable over the photo. */
-  --hero-photo-overlay:
-    linear-gradient(90deg,
-      color-mix(in oklab, var(--background) 94%, transparent) 0%,
-      color-mix(in oklab, var(--background) 82%, transparent) 42%,
-      color-mix(in oklab, var(--background) 20%, transparent) 64%,
-      transparent 80%);
-  --hero-mobile-overlay: none;
-  --hero-badge-glass: color-mix(in oklab, var(--card) 48%, transparent);
-  --hero-badge-border: color-mix(in oklab, var(--card) 75%, var(--border));
-  --hero-badge-shadow: 0 8px 24px -12px color-mix(in oklab, var(--foreground) 28%, transparent);
-}
-
-:root.dark {
-  color-scheme: dark;
-  --background: oklch(0.18 0.008 160);
-  --foreground: oklch(0.95 0.006 95);
-  --card: oklch(0.225 0.01 160);
-  --card-foreground: var(--foreground);
-  --popover: var(--card);
-  --popover-foreground: var(--foreground);
-  --primary: oklch(0.88 0.19 128);
-  --primary-foreground: oklch(0.19 0.015 160);
-  --secondary: oklch(0.26 0.015 160);
-  --secondary-foreground: var(--foreground);
-  --muted: oklch(0.275 0.012 160);
-  --muted-foreground: oklch(0.74 0.012 150);
-  --accent: oklch(0.33 0.065 140);
-  --accent-foreground: oklch(0.91 0.12 128);
-  --border: oklch(0.35 0.014 160);
-  --rule: oklch(0.28 0.01 160);
-  /* Form-field outline: ~3.9:1 on the canvas (WCAG 1.4.11 asks for 3:1). */
-  --input: oklch(0.55 0.02 160);
-  --ring: oklch(0.79 0.16 135);
-  --ink: oklch(0.13 0.008 160);
-  --ink-foreground: oklch(0.96 0.008 95);
-  --signal: oklch(0.88 0.19 128);
-  --signal-foreground: oklch(0.2 0.04 255);
-  --btn-primary-bg: var(--signal);
-  --btn-primary-fg: var(--signal-foreground);
-  --btn-primary-hover: color-mix(in oklab, var(--signal) 86%, var(--foreground));
-  --btn-primary-shadow: 0 12px 28px -16px color-mix(in oklab, var(--signal) 70%, transparent);
-  --btn-primary-hover-shadow: 0 22px 42px -16px color-mix(in oklab, var(--signal) 80%, transparent);
-  --btn-outline-line: oklch(0.50 0.02 160);
-  --outer: var(--background);
-  --gradient-page:
-    radial-gradient(ellipse 82rem 54rem at 5% 0%, oklch(0.34 0.075 142 / 0.17) 0%, transparent 68%),
-    radial-gradient(ellipse 76rem 58rem at 100% 18%, oklch(0.31 0.065 220 / 0.16) 0%, transparent 70%),
-    radial-gradient(ellipse 90rem 60rem at 48% 72%, oklch(0.28 0.045 175 / 0.12) 0%, transparent 72%),
-    linear-gradient(155deg, oklch(0.205 0.026 155) 0%, oklch(0.17 0.012 165) 38%, oklch(0.185 0.022 210) 72%, oklch(0.205 0.03 160) 100%);
-  --grid-line: oklch(0.9 0.015 150 / 0.045);
-  --shadow-soft: 0 20px 50px -25px oklch(0.05 0 0 / 0.7);
-  --header-background: color-mix(in oklab, var(--background) 92%, transparent);
-  --header-scrolled-background: color-mix(in oklab, var(--background) 68%, transparent);
-  --header-scrolled-border: var(--rule);
-  --shadow-header: 0 8px 24px -12px oklch(0.05 0 0 / 0.8);
-  --hero-gradient:
-    radial-gradient(ellipse 68% 78% at 2% 0%, oklch(0.88 0.19 128 / 0.13) 0%, transparent 72%),
-    radial-gradient(ellipse 66% 82% at 57% 48%, oklch(0.235 0.035 172 / 0.72) 0%, oklch(0.205 0.03 180 / 0.34) 46%, transparent 100%),
-    radial-gradient(ellipse 62% 76% at 100% 6%, oklch(0.62 0.13 225 / 0.14) 0%, transparent 74%),
-    linear-gradient(112deg, oklch(0.185 0.032 150) 0%, oklch(0.175 0.024 170) 48%, oklch(0.205 0.035 215) 100%);
-  --hero-photo-overlay: none;
-  --hero-mobile-overlay: none;
-  --hero-badge-glass: color-mix(in oklab, var(--card) 54%, transparent);
-  --hero-badge-border: color-mix(in oklab, var(--foreground) 24%, transparent);
-
-  /* Pinned dark values for tokens the light system now redefines. */
-  --hero-surface: var(--background);
-  --hero-corner-glow: radial-gradient(ellipse 60% 75% at 0% 0%, color-mix(in oklab, var(--signal) 28%, transparent) 0%, color-mix(in oklab, var(--signal) 12%, transparent) 42%, transparent 100%);
-}
-
-/* Light theme desktop: align the portrait wash with the photo's focal area
-   and carry the cool page tint gradually into the right-side image edge. */
-
-@media (min-width: 1024px) {
-  :root:not(.dark) {
-    --hero-gradient:
-      radial-gradient(ellipse 58% 68% at 78% 40%,
-        oklch(0.955 0.016 175 / 0.58) 0%,
-        oklch(0.97 0.012 175 / 0.28) 48%,
-        transparent 100%),
-      radial-gradient(ellipse 70% 85% at 100% 0%,
-        oklch(0.975 0.018 135 / 0.55) 0%,
-        transparent 75%),
-      var(--hero-corner-glow),
-      linear-gradient(110deg,
-        oklch(0.99 0.008 130) 0%,
-        oklch(0.985 0.006 140) 52%,
-        oklch(0.975 0.01 175) 100%);
-  }
-}
 
 .theme-toggle { border-radius: 999px; }
 /* Mobile: the theme button keeps a visible theme-tinted fill even before hover. */
@@ -279,64 +89,7 @@
   .site-header, .site-header-row, .site-header-logo { transition: none; }
 }
 
-@layer base {
-  * { border-color: var(--color-border); }
-  /* One keyboard-focus rule for every interactive element; component rules may override it. */
-  :where(a, button, input, textarea, select, summary, [role="button"], [tabindex]):focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 3px;
-  }
-  html {
-    scroll-behavior: smooth;
-    /* Clip viewport-level overflow (notably 100vw section dividers) without
-       disabling intentional horizontal scrollers inside the page. */
-    overflow-x: clip;
-  }
-  body {
-    background: var(--outer);
-    color: var(--color-foreground);
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-  }
-  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.025em; }
-}
 
-@utility page-frame {
-  width: 100%;
-  margin-inline: auto;
-  background: var(--gradient-page);
-  /* Laptop & small desktop */
-  @media (min-width: 1024px) { max-width: 100%; }
-  /* Standard desktop and wider: fixed-width frame with a side outline.
-     Clipping here also keeps the 100vw section dividers inside the frame. */
-  @media (min-width: 1200px) {
-    max-width: 77.5rem;
-    border-inline: var(--rule-width) solid var(--rule);
-    overflow: clip;
-  }
-}
-
-:root { --page-gutter: 1.25rem; }
-@media (min-width: 768px) { :root { --page-gutter: 2rem; } }
-@media (min-width: 1200px) { :root { --page-gutter: 1.5rem; } }
-@media (min-width: 1400px) { :root { --page-gutter: 1.25rem; } }
-
-
-/* One divider system: same 1px thickness in both themes, colour comes from --rule. */
-:root {
-  --rule-width: 1px;
-  /* Motion scale: three durations for UI feedback, one for entrances, one easing. */
-  --dur-fast: 180ms;
-  --dur-base: 280ms;
-  --dur-slow: 480ms;
-  --dur-enter: 700ms;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  /* Slow, soft fade for large images (the hero portrait): opacity only, never movement. */
-  --dur-fade: 1200ms;
-  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
-}
-@utility rule-t { border-top: var(--rule-width) solid var(--rule); }
-@utility rule-b { border-bottom: var(--rule-width) solid var(--rule); }
  .home-section-divider {
   position: relative;
 }
@@ -390,9 +143,9 @@
   flex: none;
   align-items: center;
   width: max-content;
-  /* The first word starts in line with the page content (container-page is 75rem wide), so the still row the server
+  /* The first word starts in line with the page content (container-page is `--page-max` wide), so the still row the server
      sends, the first moving frame and every loop start on the same line as the text above and below. */
-  margin: 0 0 0 max(var(--page-gutter), calc((100% - 75rem) / 2 + var(--page-gutter)));
+  margin: 0 0 0 max(var(--page-gutter), calc((100% - var(--page-max)) / 2 + var(--page-gutter)));
   padding: 0;
   list-style: none;
 }
@@ -458,21 +211,8 @@
 }
 .skills-marquee[data-mode="static"] .skills-marquee-word { margin: 0; font-size: clamp(1.0625rem, 3vw, 1.375rem); }
 
-@utility container-page {
-  width: 100%;
-  max-width: 75rem;
-  margin-inline: auto;
-  padding-inline: var(--page-gutter);
-}
 
-@utility bg-grid {
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 44px 44px;
-}
 
-@utility shadow-soft { box-shadow: var(--shadow-soft); }
 
 /* Original portrait is an unframed background layer: no filters or retouching. */
 .hero-backdrop {
@@ -623,16 +363,6 @@
   .hero-copy .hero-title { font-size: 3.25rem; }
 }
 
-@utility eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-muted-foreground);
-}
 /* Section eyebrows use a clean text-only treatment without a leading marker. */
 
 /* ===== Animations ===== */
@@ -652,20 +382,6 @@
 /* A block whose heading has its own text reveal only fades: no double slide-up. */
 .js .reveal:not(.is-visible):has(.text-reveal) { transform: none; }
 
-/* Hero entrance */
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(22px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@utility animate-rise {
-  animation: rise-in var(--dur-enter) var(--ease-out) both;
-}
 
 /* Nav link underline sweep */
 @utility nav-link {
@@ -1142,20 +858,6 @@ footer .footer-link:hover {
   height: auto;
 }
 
-/* Mobile menu drop-in */
-@keyframes menu-in {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@utility animate-menu-in {
-  animation: menu-in var(--dur-base) var(--ease-out) both;
-}
 
 @media (prefers-reduced-motion: reduce) {
   .reveal,
@@ -1205,8 +907,6 @@ footer .footer-link:hover {
 
 /* ===== Responsive refinements ===== */
 @media (width < 768px) {
-  :root { --page-gutter: clamp(1rem, 4.5vw, 1.25rem); }
-
   html, body { max-width: 100%; overflow-x: clip; }
   img, video, svg { max-width: 100%; }
 
@@ -1882,25 +1582,6 @@ footer .footer-link:hover {
 }
 
 
-/* Responsive hardening: prevent intrinsic content from forcing viewport overflow. */
-img,
-svg,
-video,
-canvas {
-  max-width: 100%;
-}
-:where(main, section, article, aside, header, footer, nav, form, fieldset) {
-  min-width: 0;
-}
-:where(h1, h2, h3, h4, p, li, a, button, label, dt, dd) {
-  overflow-wrap: break-word;
-}
-input,
-select,
-textarea,
-button {
-  max-width: 100%;
-}
 .container-page > *,
 .page-frame > *,
 .hero-row > *,
@@ -1918,9 +1599,6 @@ button {
 
 /* Small screens: use the available width instead of fixed desktop gutters. */
 @media (width < 768px) {
-  :root {
-    --page-gutter: clamp(1rem, 4.5vw, 1.25rem);
-  }
   .container-page {
     padding-inline: var(--page-gutter);
   }

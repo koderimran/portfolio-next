@@ -1,0 +1,107 @@
+/* Design tokens: the raw values every other file builds on. Nothing in here depends on the theme.
+   - Palette: the named colours. theme.css decides which of them play which role in the light and dark themes.
+   - Fonts, radii, layout widths, the page gutter, the divider width, type tracking and motion.
+   Anything that changes between light and dark (surfaces, text, lines, shadows, gradients) belongs in theme.css. */
+
+/* Fonts and corner radii. They are Tailwind theme values, so they also make the `font-*` and `rounded-*` utilities.
+   `inline` keeps the real value in the utility instead of a `var()` to it. */
+@theme inline {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+}
+
+:root {
+  /* ===== Palette ===== */
+  /* Sage: the greenish whites and quiet lines of the light theme */
+  --sage-50: oklch(0.998 0.003 130);
+  --sage-100: oklch(0.985 0.006 130);
+  --sage-200: oklch(0.955 0.014 135);
+  --sage-250: oklch(0.955 0.009 135);
+  --sage-400: oklch(0.905 0.01 135);
+  --sage-500: oklch(0.89 0.012 145);
+  --sage-700: oklch(0.62 0.02 150);
+
+  /* Forest: deep greens (light theme text and focus ring, dark theme accent surface) */
+  --forest-600: oklch(0.43 0.09 145);
+  --forest-700: oklch(0.33 0.065 140);
+  --forest-800: oklch(0.29 0.045 145);
+  --forest-900: oklch(0.27 0.035 150);
+
+  /* Ink: the blue-black of text and buttons (900, 910 and 920 differ only a little in chroma) */
+  --ink-500: oklch(0.46 0.022 255);
+  --ink-800: oklch(0.24 0.035 255);
+  --ink-850: oklch(0.22 0.025 255);
+  --ink-900: oklch(0.20 0.03 255);
+  --ink-910: oklch(0.20 0.035 255);
+  --ink-920: oklch(0.2 0.04 255);
+
+  /* Lime: the brand colour (the "signal"), from the pale tint to the strongest */
+  --lime-100: oklch(0.94 0.035 132);
+  --lime-200: oklch(0.91 0.12 128);
+  --lime-300: oklch(0.90 0.17 128);
+  --lime-400: oklch(0.88 0.19 128);
+  --lime-500: oklch(0.79 0.16 135);
+
+  /* Night: the green-blacks of the dark theme (higher is darker) */
+  --night-300: oklch(0.74 0.012 150);
+  --night-400: oklch(0.55 0.02 160);
+  --night-600: oklch(0.35 0.014 160);
+  --night-700: oklch(0.28 0.01 160);
+  --night-750: oklch(0.275 0.012 160);
+  --night-800: oklch(0.26 0.015 160);
+  --night-850: oklch(0.225 0.01 160);
+  --night-880: oklch(0.19 0.015 160);
+  --night-900: oklch(0.18 0.008 160);
+  --night-950: oklch(0.13 0.008 160);
+
+  /* Cream: the warm off-whites of text on the dark theme */
+  --cream-100: oklch(0.96 0.008 95);
+  --cream-200: oklch(0.95 0.006 95);
+
+  /* Red and white */
+  --red-500: oklch(0.577 0.245 27.325);
+  --white: oklch(0.98 0 0);
+
+  /* ===== Shape ===== */
+  --radius: 0.875rem;
+
+  /* ===== Layout ===== */
+  /* The content column (`container-page`), and the framed page on a wide screen (`page-frame`). */
+  --page-max: 75rem;
+  --frame-max: 77.5rem;
+  /* One divider system: same 1px thickness in both themes, colour comes from --rule (theme.css). */
+  --rule-width: 1px;
+
+  /* ===== Type ===== */
+  /* Headings are set a little tighter than body text; eyebrows are small capitals with wide spacing. */
+  --heading-tracking: -0.025em;
+  --eyebrow-tracking: 0.16em;
+
+  /* ===== Motion ===== */
+  /* Three durations for UI feedback, one for entrances, one easing. */
+  --dur-fast: 180ms;
+  --dur-base: 280ms;
+  --dur-slow: 480ms;
+  --dur-enter: 700ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Slow, soft fade for large images (the hero portrait): opacity only, never movement. */
+  --dur-fade: 1200ms;
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== Page gutter: the side padding of every full-width section, by screen width ===== */
+:root { --page-gutter: 1.25rem; }
+@media (min-width: 768px) { :root { --page-gutter: 2rem; } }
+@media (min-width: 1200px) { :root { --page-gutter: 1.5rem; } }
+@media (min-width: 1400px) { :root { --page-gutter: 1.25rem; } }
+/* Phones: a little narrower, between 1rem and 1.25rem depending on the width. */
+@media (width < 768px) { :root { --page-gutter: clamp(1rem, 4.5vw, 1.25rem); } }
+
+/* Breakpoints used across the site (media queries cannot read variables, so they are written out where used):
+   400, 640, 768, 904 (hero), 1024, 1200 and 1400px. Tailwind's own breakpoints (`sm:`, `md:`, `lg:`) are not changed. */

@@ -39,7 +39,8 @@ npm test           # vitest
 
 ```
 src/
-  app/            pages (routes), layout, 404, error, globals.css (all styles, Tailwind v4)
+  app/            pages (routes), layout, 404, error, globals.css (styles of the components and sections; it imports src/styles)
+  styles/         token.css (palette, fonts, radius, layout, motion), theme.css (light and dark roles), reset.css, typography.css, utilities.css
   components/
     ui/           building blocks: button, Reveal, Ambient, Portrait, JsonLd, Accent, BundleVisuals
     layout/       Header, Footer, ThemeProvider

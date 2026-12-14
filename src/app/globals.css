@@ -127,11 +127,16 @@
    fully sharp across the whole width, with a small icon tile in front of it. The row runs the full width of its container
    and is simply cut off by the container's two edges: there is no fade, no blur and no button. */
 .skills-marquee {
+  /* The air above and below the row, the same on both sides. It grows with the viewport together with the row's own size
+     (the tile is 1.5em of 1.25rem to 1.875rem), so the strip keeps its proportions: the two paddings add up to about two
+     tile heights on every screen (64px around a 30px tile on a phone, 88px around a 45px tile on a desktop). The strip
+     has no fixed height, it is the row plus this air. */
+  --marquee-pad: clamp(2rem, 3.6vw, 2.75rem);
   position: relative;
   display: flex;
   align-items: center;
   overflow: hidden;
-  height: clamp(4.75rem, 6.5vw, 5.5rem);
+  padding-block: var(--marquee-pad);
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
@@ -197,9 +202,7 @@
 .skills-marquee[data-dragging] { cursor: grabbing; }
 /* Less motion: a still, wrapped list. */
 .skills-marquee[data-mode="static"] {
-  height: auto;
   cursor: auto;
-  padding-block: 1.5rem;
 }
 .skills-marquee[data-mode="static"] .skills-marquee-track {
   width: auto;

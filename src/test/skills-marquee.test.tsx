@@ -146,6 +146,18 @@ describe("Skills and figures marquee under the hero", () => {
     expect(block(css, ".skills-marquee-track {")).toContain("margin: 0 0 0 max(var(--page-gutter), calc((100% - var(--page-max)) / 2 + var(--page-gutter)))");
   });
 
+  it("has the same generous air above and below the row, and no fixed height", () => {
+    const css = read("src/app/globals.css");
+    const window = block(css, ".skills-marquee {");
+
+    // The owner asked for more padding above and below the stats strip (it was a fixed 76px to 88px, about 23px of air a side).
+    expect(window).toContain("--marquee-pad: clamp(2rem, 3.6vw, 2.75rem)");
+    expect(window).toContain("padding-block: var(--marquee-pad)");
+    expect(window).not.toMatch(/^\s*height:/m);
+    // The still list (reduced motion) keeps the same air: it sets no padding of its own.
+    expect(block(css, '.skills-marquee[data-mode="static"] {')).not.toContain("padding");
+  });
+
   it("eases to a stop and back instead of jumping, and can be dragged and flung with a mouse or a finger", () => {
     const source = read("src/components/sections/SkillsMarquee.tsx");
     const css = read("src/app/globals.css");

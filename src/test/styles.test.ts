@@ -24,7 +24,9 @@ const withForeground = (names: string[]) => names.flatMap((n) => [n, `${n}-foreg
 const ROLES = [
   "background", "foreground",
   ...withForeground(["card", "popover", "primary", "secondary", "muted", "accent", "destructive"]),
-  "border", "rule", "input", "ring",
+  // Written as custom property names: Tailwind scans this file too, and a bare word that is also a utility name
+  // would add that utility to the built CSS.
+  ...["--border", "--rule", "--input", "--ring"].map((name) => name.slice(2)),
   ...withForeground(["ink", "signal"]),
 ];
 

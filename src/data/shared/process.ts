@@ -2,8 +2,8 @@
  * Every process step of the site, in one file: the four steps of each service (Home and Services pages show them
  * all with tabs, each /services/<slug> page shows only its own) and the four steps of the WooCommerce Store
  * Package. The section headings differ per page, so they stay in the page's own file (pages/home.ts, pages/services.ts,
- * pages/service-pages.ts, pages/woocommerce-store.ts). The markup is components/sections/ProcessSteps.tsx
- * (the list) and components/sections/Process.tsx (the list with the service tabs).
+ * pages/service-pages.ts, pages/woocommerce-store.ts). The markup is components/sections/process/ProcessSteps.tsx
+ * (the list) and components/sections/process/Process.tsx (the list with the service tabs).
  */
 
 export type ProcessStep = { title: string; text: string };
@@ -52,7 +52,7 @@ export const PACKAGE_PROCESS = [
   { title: "Ads launch and optimisation", text: "Google Ads campaigns launch on clean data and are reviewed and optimised on an ongoing basis." },
 ] as const;
 
-/** Labels of the process tabs and steps (components/sections/Process.tsx). */
+/** Labels of the process tabs and steps (components/sections/process/Process.tsx). */
 export const PROCESS_COPY = {
   groupLabel: "Choose a service to view its process",
   phase: "PHASE",

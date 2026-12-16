@@ -35,7 +35,7 @@ export const LOGO = {
 export const FONTS_URL =
   "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Manrope:wght@400..800&display=swap";
 
-/** Shown when the image of a project fails to load (components/sections/WorkGrid.tsx). */
+/** Shown when the image of a project fails to load (features/home/work/WorkGrid.tsx). */
 export const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=85";
 
 /**

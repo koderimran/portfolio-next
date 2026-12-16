@@ -36,36 +36,36 @@ describe("App structure", () => {
 
   it("marks only the files that need the browser as client components", () => {
     for (const file of [
-      "layout/Header",
-      "layout/Footer",
-      "layout/ThemeProvider",
-      "ui/Reveal",
-      "sections/ContactSection",
-      "sections/ServiceGrid",
-      "sections/WorkGrid",
-      "sections/Process",
-      "sections/SkillsMarquee",
+      "components/layout/Header",
+      "components/layout/Footer",
+      "components/layout/ThemeProvider",
+      "components/ui/Reveal",
+      "components/sections/process/Process",
+      "features/contact/contact-section/ContactSection",
+      "features/services/grid/ServiceGrid",
+      "features/home/work/WorkGrid",
+      "features/home/stats/SkillsMarquee",
     ]) {
-      expect(read(`src/components/${file}.tsx`).startsWith('"use client"'), file).toBe(true);
+      expect(read(`src/${file}.tsx`).startsWith('"use client"'), file).toBe(true);
     }
     // These stay server components: plain markup, no state, effects or event handlers.
     for (const file of [
-      "ui/Portrait",
-      "ui/Ambient",
-      "ui/BundleVisuals",
-      "ui/JsonLd",
-      "sections/CtaBand",
-      "sections/Faq",
-      "sections/HomePackage",
-      "sections/HomeServices",
-      "sections/PackageLanding",
-      "sections/PageHero",
-      "sections/ProcessSteps",
-      "sections/Reviews",
-      "sections/SectionHead",
-      "sections/SectionIntro",
+      "components/ui/Portrait",
+      "components/ui/Ambient",
+      "components/ui/BundleVisuals",
+      "components/ui/JsonLd",
+      "components/sections/CtaBand",
+      "components/sections/Faq",
+      "components/sections/process/ProcessSteps",
+      "components/sections/Reviews",
+      "components/sections/SectionHead",
+      "components/sections/SectionIntro",
+      "features/home/package/HomePackage",
+      "features/home/services/HomeServices",
+      "features/services/hero/PageHero",
+      "features/woocommerce-store/package-landing/PackageLanding",
     ]) {
-      expect(read(`src/components/${file}.tsx`).startsWith('"use client"'), file).toBe(false);
+      expect(read(`src/${file}.tsx`).startsWith('"use client"'), file).toBe(false);
     }
   });
 
@@ -73,7 +73,7 @@ describe("App structure", () => {
     // A server component cannot read a value exported from a client file, only render its components.
     // So the data tables of the service pages live in src/data, not in ServiceGrid.tsx.
     expect(read("src/data/shared/services.ts").startsWith('"use client"')).toBe(false);
-    expect(read("src/components/sections/ServiceGrid.tsx")).not.toContain("export const SERVICE_");
+    expect(read("src/features/services/grid/ServiceGrid.tsx")).not.toContain("export const SERVICE_");
     expect(read("src/app/services/[slug]/page.tsx")).toContain('@/data/shared/services"');
   });
 
@@ -130,23 +130,30 @@ describe("App structure", () => {
 
   it("shows every process through ProcessSteps, so the markup of a step exists once", () => {
     // The home and Services pages show the tabs (Process), the service pages and the package page only their steps.
-    // The package page (/offer/woocommerce-store) is the PackageLanding component.
-    expect(read("src/components/sections/Process.tsx")).toContain("<ProcessSteps");
-    expect(read("src/app/services/[slug]/page.tsx")).toContain("<ProcessSteps");
-    expect(read("src/components/sections/PackageLanding.tsx")).toContain("<ProcessSteps");
-    for (const file of ["src/components/sections/Process.tsx", "src/app/services/[slug]/page.tsx", "src/components/sections/PackageLanding.tsx"]) {
+    // The package page (/offer/woocommerce-store) is the PackageLanding component. Process and ProcessSteps are two
+    // files because Process is a client component (tabs) and ProcessSteps a server one (no script for the service pages).
+    const users = [
+      "src/components/sections/process/Process.tsx",
+      "src/features/service-detail/process/ServiceDetailProcess.tsx",
+      "src/features/woocommerce-store/package-landing/PackageLanding.tsx",
+    ];
+    for (const file of users) {
+      expect(read(file), file).toContain("<ProcessSteps");
       // The step list (`process-journey-step`) lives in ProcessSteps only; the number badge class is also used by other blocks.
       expect(read(file), file).not.toContain("process-journey-step");
       expect(read(file), file).not.toContain('<ol className="process-journey');
     }
-    expect(read("src/components/sections/ProcessSteps.tsx")).toContain("process-journey-step");
+    expect(read("src/components/sections/process/ProcessSteps.tsx")).toContain("process-journey-step");
+    expect(read("src/components/sections/process/ProcessSteps.tsx").startsWith('"use client"')).toBe(false);
   });
 
   it("builds the package page from PackageLanding, so the page markup is a component and not in the page file", () => {
     const source = read("src/app/offer/woocommerce-store/page.tsx");
 
-    expect(source).toContain("<PackageLanding");
-    // A package page file is metadata, structured data and one component: no section markup of its own.
+    // The route file is metadata, structured data and one feature page; the feature page renders PackageLanding.
+    expect(source).toContain("<WooCommerceStorePage");
+    expect(read("src/features/woocommerce-store/woocommerce-store-page.tsx")).toContain("<PackageLanding");
+    // A package page file has no section markup of its own.
     expect(source).not.toMatch(/<(section|h1|h2|ul|table)[\s>]/);
   });
 });

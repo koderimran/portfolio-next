@@ -2,7 +2,7 @@ import type { PackageCopy } from "@/data/shared/package";
 
 /**
  * Wording of the WooCommerce Store Package page (src/app/offer/woocommerce-store/page.tsx, markup in
- * components/sections/PackageLanding.tsx) that is not part of the package itself: section headings, labels and
+ * features/woocommerce-store/package-landing/PackageLanding.tsx) that is not part of the package itself: section headings, labels and
  * buttons. A heading with a coloured ending is `{ lead, accent }`. What the package is lives in `BUNDLE`
  * (shared/package.ts) and its four steps are PACKAGE_PROCESS (shared/process.ts); the offer strip and the free-audit
  * block read OFFER (shared/offer.ts) and `BUNDLE.offer`.

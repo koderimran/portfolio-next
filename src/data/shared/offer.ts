@@ -2,8 +2,8 @@
  * The client offer: a percentage off the quote when a client chooses the WooCommerce Store Package (BUNDLE in
  * shared/package.ts). It is shown in two places that both read this file: the full-width "Complete solution" band after
  * the Services section on the home page (HomePackage.tsx, which only carries the short pill) and the slim offer
- * strip under the hero of the package page (components/sections/PackageLanding.tsx, used by
- * src/app/offer/woocommerce-store/page.tsx), which says it in full.
+ * strip under the hero of the package page (features/woocommerce-store/package-landing/PackageLanding.tsx, used by
+ * src/features/woocommerce-store/), which says it in full.
  *
  * Changing the offer (the percentage, the wording, ending it) is a one-file edit. Keep it honest: no end date,
  * countdown or "only N left" unless the owner really sets one, and no price anywhere, because every service is

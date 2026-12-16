@@ -1,6 +1,6 @@
 /**
  * Copy of the home page (src/app/page.tsx), of the marquee of skills and figures under the hero
- * (components/sections/SkillsMarquee.tsx) and of the service cards (components/sections/HomeServices.tsx).
+ * (features/home/stats/SkillsMarquee.tsx) and of the service cards (features/home/services/HomeServices.tsx).
  * A heading with a coloured ending is `{ lead, accent }`: `lead` is the plain start (keep its trailing space),
  * `accent` is the part set in green serif italic. In `hero.intro` an `{ strong }` part is set in bold.
  * The "Complete solution" band after the Services section reads shared/offer.ts, the FAQ reads shared/faq.ts, the reviews
@@ -40,7 +40,7 @@ export const HOME = {
     trust: "Trusted by clients in the USA, UK & Europe",
   },
   /**
-   * The moving row under the hero (components/sections/SkillsMarquee.tsx): the tools and platforms Imran works with, with
+   * The moving row under the hero (features/home/stats/SkillsMarquee.tsx): the tools and platforms Imran works with, with
    * the three figures (projects, rating, experience) set between them. An item with a `name` is a tool; an item with
    * `k` and `v` is a figure, `k` the number and `v` what it counts. Every item has an `icon`, a key of `MarqueeIcon`
    * (a picture of what it does, not a logo). The row opens with the first item at the start, so it opens with a figure.

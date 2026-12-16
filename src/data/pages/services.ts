@@ -18,7 +18,7 @@ export const SERVICES_PAGE = {
   breadcrumb: "Services",
 } as const;
 
-/** Labels of one service panel on the Services page and of its package comparison window (components/sections/ServiceGrid.tsx). */
+/** Labels of one service panel on the Services page and of its package comparison window (features/services/grid/ServiceGrid.tsx). */
 export const SERVICE_PANEL = {
   tagline: "Personalised service · Worldwide",
   aboutLabel: "About the service",

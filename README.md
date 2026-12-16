@@ -23,15 +23,17 @@ npm test           # vitest
 
 ## Pages
 
-| URL | File |
-| --- | --- |
-| `/` | `src/app/page.tsx` |
-| `/services` | `src/app/services/page.tsx` |
-| `/services/<slug>` (4 pages) | `src/app/services/[slug]/page.tsx` |
-| `/offer/woocommerce-store` | `src/app/offer/woocommerce-store/page.tsx` |
-| `/portfolio` | `src/app/portfolio/page.tsx` |
-| `/about` | `src/app/about/page.tsx` |
-| `/contact` | `src/app/contact/page.tsx` |
+| URL | Route file (metadata and JSON-LD) | Page and its sections |
+| --- | --- | --- |
+| `/` | `src/app/page.tsx` | `src/features/home/` |
+| `/services` | `src/app/services/page.tsx` | `src/features/services/` |
+| `/services/<slug>` (4 pages) | `src/app/services/[slug]/page.tsx` | `src/features/service-detail/` |
+| `/offer/woocommerce-store` | `src/app/offer/woocommerce-store/page.tsx` | `src/features/woocommerce-store/` |
+| `/portfolio` | `src/app/portfolio/page.tsx` | `src/features/portfolio/` |
+| `/about` | `src/app/about/page.tsx` | `src/features/about/` |
+| `/contact` | `src/app/contact/page.tsx` | `src/features/contact/` |
+
+A route file (`page.tsx`) holds only the page's metadata and JSON-LD and renders one feature page (`<HomePage />`, `<AboutPage />`, ...). The feature page (`src/features/<page>/<page>-page.tsx`) lists the sections top to bottom; a section only that page uses is a component in its own folder next to it, and a section that two or more pages use lives in `src/components/sections/`.
 
 `src/app/layout.tsx` holds the site frame (header, footer, theme, fonts, site-wide structured data). `not-found.tsx` is the 404 page and `error.tsx` the error page.
 
@@ -39,12 +41,14 @@ npm test           # vitest
 
 ```
 src/
-  app/            pages (routes), layout, 404, error, globals.css (styles of the components and sections; it imports src/styles)
+  app/            routes (page.tsx = metadata + JSON-LD + one feature), layout, 404, error, globals.css (styles of the components and sections; it imports src/styles)
+  features/       one folder per page: <page>-page.tsx (the sections in order) and one folder per section that only this page uses
+    home/  about/  contact/  portfolio/  services/  service-detail/  woocommerce-store/
   styles/         token.css (palette, fonts, radius, layout, motion), theme.css (light and dark roles), reset.css, typography.css, utilities.css
   components/
     ui/           building blocks: button, Reveal, Ambient, Portrait, JsonLd, Accent, BundleVisuals
     layout/       Header, Footer, ThemeProvider
-    sections/     page sections: CtaBand, SectionIntro, SectionHead, PageHero, HomeServices, HomePackage, PackageLanding, SkillsMarquee, ServiceGrid, WorkGrid, Reviews, Process, ProcessSteps, Faq, ContactSection
+    sections/     sections that two or more pages use: CtaBand, SectionIntro, SectionHead, Reviews, Faq, process/ (Process with the tabs, ProcessSteps the list)
   config/         how the site runs: site (name, contact, logos, fonts), metadata (share image, robots, language), social, navigation
   data/           all the content (plain TypeScript, no JSX)
     pages/        the wording of one page each: home, about, portfolio, services, service-pages,

@@ -6,7 +6,7 @@ import { OFFER } from "@/data/shared/offer";
 import { SITE } from "@/config/site";
 import { WORK_WITH } from "@/data/shared/common";
 import { Faq } from "@/components/sections/Faq";
-import { ProcessSteps } from "@/components/sections/ProcessSteps";
+import { ProcessSteps } from "@/components/sections/process/ProcessSteps";
 import { SectionHead } from "@/components/sections/SectionHead";
 import { SectionIntro } from "@/components/sections/SectionIntro";
 import { CtaBand } from "@/components/sections/CtaBand";

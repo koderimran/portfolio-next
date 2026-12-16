@@ -1,5 +1,5 @@
 /**
- * The projects shown on the home page (Selected work, components/sections/WorkGrid.tsx) and on the Portfolio page,
+ * The projects shown on the home page (Selected work, features/home/work/WorkGrid.tsx) and on the Portfolio page,
  * and the labels of the home project cards. The copy of the Portfolio page itself is in pages/portfolio.ts.
  * DEMO DATA: the problem and result of every project are demo text, shown with a badge while
  * SHOW_DEMO_BADGE (config/site.ts) is true.
@@ -65,7 +65,7 @@ export const WORKS: Work[] = [
   },
 ];
 
-/** Labels of the project cards on the home page (components/sections/WorkGrid.tsx). `{name}` is the project name. */
+/** Labels of the project cards on the home page (features/home/work/WorkGrid.tsx). `{name}` is the project name. */
 export const WORK_GRID = {
   featuredAlt: "{name} website project by Imran",
   gridAlt: "{name} website designed by Imran",

@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { HOME, type MarqueeItem } from "@/data/pages/home";
-import { SkillsMarquee } from "@/components/sections/SkillsMarquee";
+import { SkillsMarquee } from "@/features/home/stats/SkillsMarquee";
 
 const ROOT = process.cwd();
 const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
@@ -46,8 +46,10 @@ describe("Skills and figures marquee under the hero", () => {
   });
 
   it("is on the home page as the only strip: no separate row of figures any more", () => {
-    const page = read("src/app/page.tsx");
+    // The strip is src/features/home/stats/StatsStrip.tsx, rendered by the home page.
+    const page = read("src/features/home/stats/StatsStrip.tsx");
 
+    expect(read("src/features/home/home-page.tsx")).toContain("<StatsStrip />");
     expect(page).toContain("<SkillsMarquee");
     expect(page).toContain("HOME.marquee.items");
     expect(page).not.toContain("HOME.marquee.pause");
@@ -86,7 +88,7 @@ describe("Skills and figures marquee under the hero", () => {
   });
 
   it("uses the site's own line icons, not the brands' logos", () => {
-    const source = read("src/components/sections/SkillsMarquee.tsx");
+    const source = read("src/features/home/stats/SkillsMarquee.tsx");
 
     expect(source).toContain('from "lucide-react"');
     expect(source).toContain("Record<MarqueeIcon, LucideIcon>");
@@ -94,7 +96,7 @@ describe("Skills and figures marquee under the hero", () => {
   });
 
   it("is a client component that only moves the row: every word keeps the same size and sharpness", () => {
-    const source = read("src/components/sections/SkillsMarquee.tsx");
+    const source = read("src/features/home/stats/SkillsMarquee.tsx");
 
     expect(source.startsWith('"use client"')).toBe(true);
     expect(source).toContain("requestAnimationFrame");
@@ -107,7 +109,7 @@ describe("Skills and figures marquee under the hero", () => {
   });
 
   it("drifts slowly (the owner asked for a slower row)", () => {
-    const source = read("src/components/sections/SkillsMarquee.tsx");
+    const source = read("src/features/home/stats/SkillsMarquee.tsx");
     const speed = Number(/const SPEED = (\d+);/.exec(source)?.[1]);
 
     expect(speed).toBeGreaterThan(0);
@@ -130,7 +132,7 @@ describe("Skills and figures marquee under the hero", () => {
 
   it("runs the full width of its container, sharp to the very ends: no blur, no fade, no edge layers", () => {
     const css = read("src/app/globals.css");
-    const source = read("src/components/sections/SkillsMarquee.tsx");
+    const source = read("src/features/home/stats/SkillsMarquee.tsx");
     const window = css.slice(css.indexOf(".skills-marquee {"), css.indexOf(".skills-marquee-track {"));
 
     // The 10% blur and the fade are gone (the owner asked for them to be removed): the row is just cut off by its container.
@@ -159,7 +161,7 @@ describe("Skills and figures marquee under the hero", () => {
   });
 
   it("eases to a stop and back instead of jumping, and can be dragged and flung with a mouse or a finger", () => {
-    const source = read("src/components/sections/SkillsMarquee.tsx");
+    const source = read("src/features/home/stats/SkillsMarquee.tsx");
     const css = read("src/app/globals.css");
 
     expect(source).toContain("Math.exp(");
@@ -175,7 +177,7 @@ describe("Skills and figures marquee under the hero", () => {
   });
 
   it("has no pause button any more, but still stops while the mouse is over the row", () => {
-    const source = read("src/components/sections/SkillsMarquee.tsx");
+    const source = read("src/features/home/stats/SkillsMarquee.tsx");
     const css = read("src/app/globals.css");
     const server = renderToStaticMarkup(<SkillsMarquee items={items} label={HOME.marquee.label} />);
 
@@ -197,7 +199,7 @@ describe("Skills and figures marquee under the hero", () => {
   });
 
   it("stops when it cannot be seen, and cleans up after itself", () => {
-    const source = read("src/components/sections/SkillsMarquee.tsx");
+    const source = read("src/features/home/stats/SkillsMarquee.tsx");
 
     expect(source).toContain("IntersectionObserver");
     expect(source).toContain("visibilitychange");
@@ -210,7 +212,7 @@ describe("Skills and figures marquee under the hero", () => {
   });
 
   it("is a still, wrapped list for people who prefer reduced motion, and its repeats are hidden from screen readers", () => {
-    const source = read("src/components/sections/SkillsMarquee.tsx");
+    const source = read("src/features/home/stats/SkillsMarquee.tsx");
     const css = read("src/app/globals.css");
 
     expect(source).toContain("prefers-reduced-motion: reduce");

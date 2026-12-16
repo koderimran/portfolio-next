@@ -135,7 +135,7 @@ export const BUNDLE = {
 type Heading = { lead: string; accent: string };
 
 /**
- * What a package landing page is about (components/sections/PackageLanding.tsx): `BUNDLE` above is its content, and
+ * What a package landing page is about (features/woocommerce-store/package-landing/PackageLanding.tsx): `BUNDLE` above is its content, and
  * another page under /offer would have its own. The parts, problems and audiences carry a `key` that picks their icon and drawing.
  */
 export type PackageContent = {

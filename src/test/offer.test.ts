@@ -22,18 +22,21 @@ describe("Package offer", () => {
   });
 
   it("is a full-width band after the Services section on the home page, before the work, and leads to the package page", () => {
-    const home = read("src/app/page.tsx");
-    const services = home.indexOf("<HomeServices />");
+    // The home page is src/features/home/home-page.tsx: Services section, then the band, then Selected work.
+    const home = read("src/features/home/home-page.tsx");
+    const services = home.indexOf("<HomeServicesSection />");
     const section = home.indexOf("<HomePackage />");
-    const work = home.indexOf("eyebrow={HOME.work.eyebrow}");
+    const work = home.indexOf("<HomeWork />");
 
     expect(services).toBeGreaterThan(-1);
     expect(section).toBeGreaterThan(services);
     expect(work).toBeGreaterThan(section);
+    expect(read("src/features/home/services/HomeServicesSection.tsx")).toContain("<HomeServices />");
+    expect(read("src/features/home/work/HomeWork.tsx")).toContain("eyebrow={HOME.work.eyebrow}");
     // The component is the section itself (full width), not a card inside a boxed section.
     expect(home).not.toMatch(/<section[^>]*container-page[^>]*>\s*<HomePackage \/>/);
 
-    const component = read("src/components/sections/HomePackage.tsx");
+    const component = read("src/features/home/package/HomePackage.tsx");
     expect(component).toContain("href={BUNDLE.path}");
     // One primary button in the section.
     expect(component.match(/btn-signal/g)?.length).toBe(1);
@@ -52,8 +55,9 @@ describe("Package offer", () => {
     expect(css).toContain(":root.dark .home-package-band { background: none; }");
     // Like every other home section, the band is bounded by full-width hairlines: the Services section above keeps
     // its bottom rule (the band's top line), and the band has its own `home-section-divider` rule (its bottom line).
-    expect(home).toMatch(/home-section-divider home-services-section/);
-    expect(home).not.toMatch(/home-section-divider--no-bottom-rule home-services-section/);
+    const servicesSection = read("src/features/home/services/HomeServicesSection.tsx");
+    expect(servicesSection).toMatch(/home-section-divider home-services-section/);
+    expect(servicesSection).not.toMatch(/home-section-divider--no-bottom-rule home-services-section/);
     expect(component).toMatch(/<section[^>]*home-package-band home-section-divider/);
 
     // The ambient variant fades out at the band's top and bottom, and stands still on phones and with reduced motion.
@@ -63,7 +67,7 @@ describe("Package offer", () => {
   });
 
   it("does not repeat the offer box or the two notes in the home band", () => {
-    const component = read("src/components/sections/HomePackage.tsx");
+    const component = read("src/features/home/package/HomePackage.tsx");
 
     expect(component).not.toContain("OFFER.headline");
     expect(component).not.toContain("OFFER.fineprint");
@@ -75,17 +79,20 @@ describe("Package offer", () => {
   it("replaced the old ticket banner: no HomeOffer component and no ticket styles are left", () => {
     expect(existsSync(join(ROOT, "src/components/sections/HomeOffer.tsx"))).toBe(false);
     expect(read("src/app/page.tsx")).not.toContain("HomeOffer");
+    expect(read("src/features/home/home-page.tsx")).not.toContain("HomeOffer");
     expect(read("src/app/globals.css")).not.toContain("offer-ticket");
   });
 
   it("is shown on the package page too, from the same OFFER, so the visitor finds it where it applies", () => {
-    // The package page (/offer/woocommerce-store) is components/sections/PackageLanding.tsx.
-    const landing = read("src/components/sections/PackageLanding.tsx");
+    // The package page (/offer/woocommerce-store) is src/features/woocommerce-store/: the page file renders
+    // package-landing/PackageLanding.tsx, which holds the markup.
+    const landing = read("src/features/woocommerce-store/package-landing/PackageLanding.tsx");
 
     expect(landing).toContain("OFFER.headline");
     expect(landing).toContain("OFFER.fineprint");
     // On by default; a page leaves it out with showOffer={false}. The package page shows it today.
     expect(landing).toContain("showOffer = true");
+    expect(read("src/features/woocommerce-store/woocommerce-store-page.tsx")).not.toMatch(/<PackageLanding[^>]*showOffer/);
     expect(read(`src/app${BUNDLE.path}/page.tsx`)).not.toMatch(/<PackageLanding[^>]*showOffer/);
   });
 

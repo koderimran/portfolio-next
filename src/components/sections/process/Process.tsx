@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { SERVICES } from "@/data/shared/services";
 import { SERVICE_PROCESSES, SERVICE_PROCESS_LABELS, PROCESS_COPY } from "@/data/shared/process";
-import { ProcessSteps } from "@/components/sections/ProcessSteps";
+import { ProcessSteps } from "@/components/sections/process/ProcessSteps";
 
 export function Process() {
   const [activeService, setActiveService] = useState(SERVICES[0].slug);

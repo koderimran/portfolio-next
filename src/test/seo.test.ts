@@ -145,7 +145,8 @@ describe("WooCommerce Store Package", () => {
   });
 
   it("is reached through a link on the Services page, not a popup", () => {
-    const services = readFileSync(join(ROOT, "src/app/services/page.tsx"), "utf8");
+    // The Services hero (and its primary button) is src/features/services/hero/ServicesHero.tsx.
+    const services = readFileSync(join(ROOT, "src/features/services/hero/ServicesHero.tsx"), "utf8");
 
     expect(services).toContain("href={BUNDLE.path}");
     expect(services).not.toMatch(/Dialog|Modal/);
@@ -153,7 +154,7 @@ describe("WooCommerce Store Package", () => {
   });
 
   it("has exactly one h1 (the markup is PackageLanding)", () => {
-    const landing = readFileSync(join(ROOT, "src/components/sections/PackageLanding.tsx"), "utf8");
+    const landing = readFileSync(join(ROOT, "src/features/woocommerce-store/package-landing/PackageLanding.tsx"), "utf8");
 
     expect(landing.match(/<h1[\s>]/g)?.length).toBe(1);
   });
@@ -208,7 +209,11 @@ describe("Service pages", () => {
     expect(route).toContain("generateStaticParams");
     expect(route).toContain("export const dynamicParams = false");
     expect(route).toContain("serviceJsonLd(service)");
-    expect(route.match(/<h1[\s>]/g)?.length).toBe(1);
+    // The route file holds no markup of its own: the page (and its one h1, in the hero) is src/features/service-detail/.
+    expect(route).toContain("<ServiceDetailPage");
+    expect(route).not.toMatch(/<h1[\s>]/);
+    const hero = readFileSync(join(ROOT, "src/features/service-detail/hero/ServiceDetailHero.tsx"), "utf8");
+    expect(hero.match(/<h1[\s>]/g)?.length).toBe(1);
   });
 
   it("is written out enough to rank and to be quoted: problems, audiences, reasons and 6 questions", () => {
@@ -246,11 +251,11 @@ describe("Service pages", () => {
   it("is linked from the home cards, the footer and the Services page, and the menu keeps /services", () => {
     const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
 
-    expect(read("src/components/sections/HomeServices.tsx")).toContain("href={`/services/${");
+    expect(read("src/features/home/services/HomeServices.tsx")).toContain("href={`/services/${");
     expect(read("src/components/layout/Footer.tsx")).toContain("href={`/services/${");
-    expect(read("src/components/sections/ServiceGrid.tsx")).toContain("href={`/services/${");
+    expect(read("src/features/services/grid/ServiceGrid.tsx")).toContain("href={`/services/${");
     expect(read("src/config/navigation.ts")).toContain('{ to: "/services", label: "Services" }');
-    expect(read("src/components/sections/HomeServices.tsx")).not.toContain("/services#service-");
+    expect(read("src/features/home/services/HomeServices.tsx")).not.toContain("/services#service-");
   });
 });
 

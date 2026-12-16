@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { BUNDLE } from "@/data/shared/package";
-import { WOOCOMMERCE_PAGE } from "@/data/pages/woocommerce-store";
-import { PACKAGE_PROCESS } from "@/data/shared/process";
 import { SERVICES_PAGE } from "@/data/pages/services";
 import { ID, bundleJsonLd, breadcrumbId, breadcrumbJsonLd, faqPageJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
-import { PackageLanding } from "@/components/sections/PackageLanding";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { WooCommerceStorePage } from "@/features/woocommerce-store/woocommerce-store-page";
 
 export const metadata: Metadata = pageMetadata("/offer/woocommerce-store");
 
@@ -20,19 +18,14 @@ const JSON_LD = [
 ];
 
 /**
- * Landing page of the WooCommerce Store Package (store redesign + tracking implementation + ads management for
- * stores on WordPress with WooCommerce), the one package of the site. The markup is
- * components/sections/PackageLanding.tsx; the text comes from BUNDLE (src/data/shared/package.ts),
- * WOOCOMMERCE_PAGE (src/data/pages/woocommerce-store.ts) and PACKAGE_PROCESS (src/data/shared/process.ts). The home
- * band, the Services hero button and the footer link to it. It shows the client offer strip (OFFER,
- * shared/offer.ts): pass `showOffer={false}` to PackageLanding to leave it out. The old address
- * /ecommerce-service-package redirects here (next.config.ts).
+ * The route file of the WooCommerce Store Package: metadata and JSON-LD, then one feature. The page itself (its
+ * sections, and how the text and the offer strip are wired) is in src/features/woocommerce-store/.
  */
-export default function WooCommerceStorePage() {
+export default function Page() {
   return (
     <>
       <JsonLd data={JSON_LD} />
-      <PackageLanding bundle={BUNDLE} copy={WOOCOMMERCE_PAGE} steps={PACKAGE_PROCESS} />
+      <WooCommerceStorePage />
     </>
   );
 }

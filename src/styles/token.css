@@ -29,6 +29,7 @@
 
   /* Forest: deep greens (light theme text and focus ring, dark theme accent surface) */
   --forest-600: oklch(0.43 0.09 145);
+  --forest-650: oklch(0.36 0.105 140);
   --forest-700: oklch(0.33 0.065 140);
   --forest-800: oklch(0.29 0.045 145);
   --forest-900: oklch(0.27 0.035 150);

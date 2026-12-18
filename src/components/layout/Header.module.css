@@ -1,0 +1,89 @@
+/* Header pieces that Tailwind utilities can't express (Header.tsx).
+   1. The theme toggle: both icons stay mounted and turn in and out. Each theme sets the pose of both icons, and the two
+      properties move at different speeds (turn: --dur-slow, fade: --dur-base), which one `transition-*` utility can't.
+   2. The "Book a call" pill: the lime fill is the ::after layer, clipped to the badge circle at rest, and the clip
+      opens to the whole pill on hover. clip-path animates without re-laying-out the button. */
+
+/* ---------- theme toggle ---------- */
+.themeIcon {
+  transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur-base) ease;
+}
+:global(:root:not(.dark)) .sun { opacity: 0; transform: rotate(90deg) scale(0.4); }
+:global(:root:not(.dark)) .moon { opacity: 1; transform: rotate(0) scale(1); }
+:global(:root.dark) .moon { opacity: 0; transform: rotate(-90deg) scale(0.4); }
+:global(:root.dark) .sun { opacity: 1; transform: rotate(0) scale(1); }
+/* The icon on show tilts a little when the pointer is over the button (devices that can hover). */
+@media (hover: hover) {
+  :global(:root:not(.dark)) .toggle:hover .moon { transform: rotate(-16deg) scale(1); }
+  :global(:root.dark) .toggle:hover .sun { transform: rotate(45deg) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .themeIcon { transition: none; }
+  :global(:root:not(.dark)) .toggle:hover .moon,
+  :global(:root.dark) .toggle:hover .sun { transform: none; }
+}
+
+/* ---------- "Book a call" pill ---------- */
+/* The pill sizes itself from its badge: a 2rem badge plus a 0.25rem ring on each side = 40px, the same as .btn-sm.
+   Every measure is a whole pixel so the edges stay crisp. It sits on .btn/.btn-ink (shape, colours, wipe), which the
+   rules below adjust: no wipe (::before) here, the badge fill (::after) instead. */
+.bookCall {
+  gap: 0.625rem;
+  color: var(--btn-primary-fg);
+}
+.bookCall::before { display: none; }
+.bookCall::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  /* The fill lives in the 0.25rem ring around the badge, exactly where the badge sits. */
+  inset: 0.25rem;
+  background: var(--signal);
+  /* Resting: only the 2rem badge circle at the right end. Hover: the whole inner pill. */
+  clip-path: inset(0 0 0 calc(100% - 2rem) round 9999px);
+  transition: clip-path var(--dur-slow) var(--ease-out);
+}
+:global(:root.dark) .bookCall::after { background: var(--signal-foreground); }
+/* Hover and keyboard focus: the fill opens and the label turns dark (light theme) or stays light (dark theme). The
+   pill keeps its dark ring, so it opts out of the generic .btn background swap. `.btn` in the selector raises it above
+   `.btn:hover`, whatever order the stylesheets load in. */
+.bookCall:global(.btn):hover,
+.bookCall:global(.btn):focus-visible {
+  color: var(--ink) !important;
+  background-color: var(--btn-bg);
+}
+:global(:root.dark) .bookCall:global(.btn):hover,
+:global(:root.dark) .bookCall:global(.btn):focus-visible {
+  color: var(--foreground) !important;
+}
+.bookCall:hover::after,
+.bookCall:focus-visible::after { clip-path: inset(0 0 0 0 round 9999px); }
+
+/* Full-width variant (mobile menu): label and badge sit side by side, centred. The badge carries its own colour and on
+   hover the fill fades in over the whole pill instead of growing from the right edge. */
+.bookCallBlock::after {
+  clip-path: inset(0 0 0 0 round 9999px);
+  opacity: 0;
+  transition: opacity var(--dur-base) ease;
+}
+.bookCallBlock:hover::after,
+.bookCallBlock:focus-visible::after { opacity: 1; }
+
+.label,
+.badge { position: relative; z-index: 1; }
+.badge {
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 2rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--ink);
+  transition: transform var(--dur-slow) var(--ease-out), color var(--dur-base) ease;
+}
+.bookCallBlock .badge { background: var(--signal); }
+:global(:root.dark) .badge { background: var(--signal-foreground); color: var(--foreground); }
+.bookCall:hover .badge,
+.bookCall:focus-visible .badge { transform: rotate(45deg); }

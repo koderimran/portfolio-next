@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
  */
 export function Accent({ children, inlineBlock = false }: { children: ReactNode; inlineBlock?: boolean }) {
   return (
-    <em className={inlineBlock ? "accent-text inline-block font-serif font-medium italic" : "accent-text font-serif font-medium italic"}>
+    <em className={inlineBlock ? "inline-block font-serif font-medium italic text-emphasis" : "font-serif font-medium italic text-emphasis"}>
       {children}
     </em>
   );

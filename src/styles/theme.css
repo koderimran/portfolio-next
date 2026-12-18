@@ -30,6 +30,7 @@
   --color-ink-foreground: var(--ink-foreground);
   --color-signal: var(--signal);
   --color-signal-foreground: var(--signal-foreground);
+  --color-emphasis: var(--emphasis);
 }
 
 :root {
@@ -64,6 +65,15 @@
   --ink-foreground: var(--sage-100);
   --signal: var(--lime-300);
   --signal-foreground: var(--ink-910);
+  /* The green of the serif italic that picks out words in headings (`Accent`, `text-emphasis`). */
+  --emphasis: var(--forest-650);
+  /* Ambient background motion (components/ui/Ambient): how far the glows travel (light surfaces move less, so white never
+     looks dirty), the three glow colours and the grid line. */
+  --amb-k: 0.75;
+  --amb-glow-1: oklch(0.88 0.09 140 / 0.5);
+  --amb-glow-2: oklch(0.9 0.06 215 / 0.42);
+  --amb-glow-lime: oklch(0.9 0.15 128 / 0.26);
+  --amb-grid: oklch(0.5 0.03 150 / 0.06);
   --btn-primary-bg: var(--ink);
   --btn-primary-fg: var(--ink-foreground);
   --btn-primary-hover: oklch(0.29 0.035 255);
@@ -139,6 +149,12 @@
   --ink-foreground: var(--cream-100);
   --signal: var(--lime-400);
   --signal-foreground: var(--ink-920);
+  --emphasis: var(--signal);
+  --amb-k: 1;
+  --amb-glow-1: oklch(0.34 0.075 142 / 0.55);
+  --amb-glow-2: oklch(0.36 0.08 220 / 0.6);
+  --amb-glow-lime: oklch(0.88 0.19 128 / 0.22);
+  --amb-grid: oklch(0.85 0.05 130 / 0.09);
   --btn-primary-bg: var(--signal);
   --btn-primary-fg: var(--signal-foreground);
   --btn-primary-hover: color-mix(in oklab, var(--signal) 86%, var(--foreground));

@@ -7,7 +7,7 @@ export function HomeReviews() {
     <section className="home-section-divider ambient-host testimonial-section overflow-hidden py-20 text-foreground">
       <AmbientGlow variant="proof" />
       <div className="container-page">
-        <Reviews />
+        <Reviews tone="paper" />
       </div>
     </section>
   );

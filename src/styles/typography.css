@@ -9,8 +9,10 @@
 }
 
 /* Long words and links wrap instead of pushing the page wider. */
-:where(h1, h2, h3, h4, p, li, a, button, label, dt, dd) {
-  overflow-wrap: break-word;
+@layer base {
+  :where(h1, h2, h3, h4, p, li, a, button, label, dt, dd) {
+    overflow-wrap: break-word;
+  }
 }
 
 /* Small label above a heading. */

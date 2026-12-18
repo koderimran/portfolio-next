@@ -13,7 +13,7 @@ export function ServiceDetailProcess({ service }: { service: Service }) {
     <section className="ambient-grid-host container-page pb-16 md:pb-24">
       <AmbientGrid />
       <SectionHead eyebrow={copy.process.eyebrow} title={copy.process.title} />
-      <ProcessSteps steps={steps} className="mt-10" />
+      <ProcessSteps steps={steps} />
     </section>
   );
 }

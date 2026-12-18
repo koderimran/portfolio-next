@@ -7,7 +7,9 @@ const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
 
 describe("Closing call-to-action band", () => {
   const band = read("src/components/sections/CtaBand.tsx");
-  const css = read("src/app/globals.css");
+  // The card, its colours per theme, the signal rings and the halo are in the CSS module beside the component.
+  const css = read("src/components/sections/CtaBand.module.css");
+  const globals = read("src/app/globals.css");
 
   it("keeps its wording and one primary button", () => {
     // The wording lives in CTA_BAND (src/data/shared/common.ts), the markup in the component.
@@ -19,15 +21,16 @@ describe("Closing call-to-action band", () => {
     expect(band.match(/btn-signal/g)?.length).toBe(1);
   });
 
-  it("takes its colours from .cta-band, not from fixed classes, so each theme can style it", () => {
-    expect(band).toContain("cta-band");
+  it("takes its colours from the --cta-* variables of the card, not from fixed classes, so each theme can style it", () => {
+    expect(band).toContain("styles.band");
+    expect(band).toContain("text-(--cta-muted)");
     expect(band).not.toContain("0.235_0.035_155");
     expect(band).not.toContain("cta-band-button");
   });
 
   it("is a light card in the light theme and the deep green card only in the dark theme", () => {
-    const base = css.slice(css.indexOf(".cta-band {"), css.indexOf("}", css.indexOf(".cta-band {")));
-    const dark = css.slice(css.indexOf(":root.dark .cta-band {"), css.indexOf("}", css.indexOf(":root.dark .cta-band {")));
+    const base = css.slice(css.indexOf(".band {"), css.indexOf("}", css.indexOf(".band {")));
+    const dark = css.slice(css.indexOf(":global(:root.dark) .band {"), css.indexOf("}", css.indexOf(":global(:root.dark) .band {")));
 
     expect(base).toContain("var(--card)");
     expect(base).not.toContain("oklch(0.235");
@@ -35,23 +38,30 @@ describe("Closing call-to-action band", () => {
   });
 
   it("is split into the heading and the offer, and the one button is the origin of the signal rings", () => {
-    expect(band).toContain("cta-band-offer");
+    // The hairline between the two halves is the offer's ::before, vertical from 1024px.
+    expect(band).toContain("lg:before:w-px");
     expect(band).toMatch(/lg:grid-cols-\[/);
-    // The button sits inside .cta-signal, which draws the rings (::before) and the halo (::after).
-    expect(band).toMatch(/<div className="cta-signal[^"]*">\s*<Link href=\{CTA_BAND\.href\} className="btn btn-lg btn-signal/);
-    expect(css).toContain(".cta-signal::before {");
+    // The button sits inside .signal, which draws the rings (::before) and the halo (::after).
+    expect(band).toMatch(/<div className=\{`\$\{styles\.signal\}[^`]*`\}>\s*<Link href=\{CTA_BAND\.href\} className="btn btn-lg btn-signal/);
+    expect(css).toContain(".signal::before {");
     expect(css).toContain("repeating-radial-gradient(circle");
-    expect(css).toContain("animation: cta-halo");
+    expect(css).toContain("animation: halo");
   });
 
   it("keeps the button label on one line when the offer sits beside it, and stops the halo with reduced motion", () => {
     expect(band).toContain("md:shrink-0");
-    const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)", css.indexOf(".cta-signal::after")));
-    expect(reduced).toContain(".cta-signal::after { animation: none; }");
+    const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)", css.indexOf(".signal::after")));
+    expect(reduced).toContain(".signal::after { animation: none; }");
+  });
+
+  it("leaves nothing of the old global CSS behind (only .cta-band-button, which the package page uses, stays)", () => {
+    expect(globals).not.toMatch(/\.cta-band(?!-button)/);
+    expect(globals).not.toContain(".cta-signal");
+    expect(globals).not.toContain("@keyframes cta-halo");
   });
 
   it("no longer has the light bar that swept across the card", () => {
     expect(band).not.toContain("cta-sweep");
-    expect(css).not.toContain("amb-sweep");
+    expect(globals).not.toContain("amb-sweep");
   });
 });

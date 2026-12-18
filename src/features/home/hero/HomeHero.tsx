@@ -11,7 +11,7 @@ const { hero } = HOME;
 export function HomeHero() {
   return (
     <div className="hero-backdrop">
-      <AmbientGlow />
+      <AmbientGlow soft />
       <div className="hero-photo-stage container-page" aria-hidden="true">
         <Portrait alt={hero.portraitAlt} className="hero-background-photo" />
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import styles from "./Reveal.module.css";
 
 /** Later items in long grids are already on screen; cap the stagger so none of them lag. */
 const MAX_STAGGER_MS = 270;
@@ -50,7 +51,7 @@ export function Reveal({ children, className = "", id, delay = 0, as: Tag = "div
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       ref={ref as any}
       id={id}
-      className={`reveal ${visible ? "is-visible" : ""} ${className}`}
+      className={`reveal ${styles.reveal} ${visible ? "is-visible" : ""} ${className}`}
       style={delay ? { transitionDelay: `${Math.min(delay, MAX_STAGGER_MS)}ms` } : undefined}
     >
       {children}

@@ -31,7 +31,11 @@
 .bookCall {
   gap: 0.625rem;
   color: var(--btn-primary-fg);
+  /* The pill keeps its own dark ring (ink in the light theme, the off-white of `secondary` in the dark theme) whatever the
+     `secondary` Button looks like in the light theme: its label, badge and fill are drawn for a dark ring. */
+  --btn-bg: var(--ink);
 }
+:global(:root.dark) .bookCall { --btn-bg: var(--btn-secondary-bg); }
 .bookCall::before { display: none; }
 .bookCall::after {
   content: "";

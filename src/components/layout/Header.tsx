@@ -9,6 +9,7 @@ import { useTheme } from "@/components/layout/ThemeProvider";
 import { LOGO } from "@/config/site";
 import { NAV } from "@/config/navigation";
 import { BOOK_CALL, HEADER } from "@/data/shared/common";
+import styles from "./Header.module.css";
 
 function BrandLogo() {
   const { theme } = useTheme();
@@ -16,7 +17,7 @@ function BrandLogo() {
     <img
       src={theme === "dark" ? LOGO.dark : LOGO.light}
       alt={HEADER.logoAlt}
-      className="brand-logo"
+      className="block h-full w-auto"
     />
   );
 }
@@ -28,7 +29,7 @@ function ThemeToggle() {
     <Button
       variant="ghost"
       size="icon"
-      className="theme-toggle shrink-0"
+      className={`${styles.toggle} relative shrink-0 rounded-full`}
       onClick={(event) => {
         const box = event.currentTarget.getBoundingClientRect();
         toggleTheme({ x: box.left + box.width / 2, y: box.top + box.height / 2 });
@@ -36,16 +37,16 @@ function ThemeToggle() {
       aria-label={label}
       title={label}
     >
-      {/* Both icons stay mounted; CSS swaps them with a turn, so the change animates. */}
-      <Moon className="theme-icon theme-icon-moon" aria-hidden="true" />
-      <Sun className="theme-icon theme-icon-sun" aria-hidden="true" />
+      {/* Both icons stay mounted; CSS swaps them with a turn, so the change animates (Header.module.css). */}
+      <Moon className={`${styles.themeIcon} ${styles.moon} absolute inset-0 m-auto`} aria-hidden="true" />
+      <Sun className={`${styles.themeIcon} ${styles.sun} absolute inset-0 m-auto`} aria-hidden="true" />
     </Button>
   );
 }
 
 /**
- * A nav link that marks itself as the current page: `aria-current="page"` (the `.nav-link` underline reads it) and
- * `activeClassName`. Like the router link it replaces, it is also current on the pages below it, so
+ * A nav link that marks itself as the current page: `aria-current="page"` (the underline of the desktop links reads it)
+ * and `activeClassName`. Like the router link it replaces, it is also current on the pages below it, so
  * /services/<slug> keeps "Services" marked.
  */
 function NavLink({
@@ -75,6 +76,33 @@ function NavLink({
   );
 }
 
+const NAV_LINK =
+  "relative text-base font-semibold text-muted-foreground transition-[color] motion-fast after:absolute after:inset-x-0 after:-bottom-[6px] after:h-[2px] after:origin-left after:scale-x-0 after:rounded-full after:bg-ring after:transition-transform after:motion-out hover:text-foreground hover:after:scale-x-100 aria-[current=page]:after:scale-x-100";
+const MENU_ITEM =
+  "-mx-5 -mt-px self-stretch border-b border-[color-mix(in_oklab,var(--border)_85%,transparent)] px-5 py-[0.95rem] text-lg font-semibold text-muted-foreground transition-[background-color,border-color,color] motion-fast hover:border-b-transparent hover:bg-[color-mix(in_oklab,var(--muted)_75%,transparent)] hover:text-foreground focus-visible:border-b-transparent focus-visible:bg-[color-mix(in_oklab,var(--muted)_75%,transparent)]";
+const PILL = "btn btn-ink items-center rounded-full p-1 text-sm font-bold max-md:whitespace-nowrap";
+const PILL_INLINE = "inline-flex pl-5";
+const PILL_BLOCK = "mt-4 flex w-full justify-center";
+
+/**
+ * The "Book a call" pill: a .btn with a round badge on the right. The lime fill, the badge and the hover motion are in
+ * Header.module.css. `block` is the full-width version at the bottom of the mobile menu.
+ */
+function BookCallButton({ block = false, onClick }: { block?: boolean; onClick?: () => void }) {
+  return (
+    <Link
+      href={BOOK_CALL.href}
+      onClick={onClick}
+      className={`${PILL} ${styles.bookCall} ${block ? `${styles.bookCallBlock} ${PILL_BLOCK}` : PILL_INLINE}`}
+    >
+      <span className={styles.label}>{BOOK_CALL.label}</span>{" "}
+      <span className={styles.badge} aria-hidden="true">
+        <ArrowUpRight className="size-4" />
+      </span>
+    </Link>
+  );
+}
+
 export function Header() {
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
@@ -89,11 +117,14 @@ export function Header() {
   }, []);
 
   return (
-    <header data-compact={compact} className="site-header rule-b sticky top-0 z-40 backdrop-blur">
-      <div className="site-header-row container-page relative flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr]">
+    <header
+      data-compact={compact}
+      className="group/header rule-b sticky top-0 z-40 bg-(--header-background) backdrop-filter-none transition-[background-color,border-color,box-shadow,margin-bottom] motion-base motion-reduce:transition-none data-[compact=true]:mb-6 data-[compact=true]:bg-(--header-scrolled-background) data-[compact=true]:shadow-(--shadow-header) max-md:data-[compact=true]:mb-3 dark:backdrop-blur dark:data-[compact=true]:border-b-(--header-scrolled-border) dark:data-[compact=true]:backdrop-blur-[18px] dark:data-[compact=true]:backdrop-saturate-160"
+    >
+      <div className="container-page relative flex h-18 items-center justify-between transition-[height] motion-base group-data-[compact=true]/header:h-12 max-md:min-h-15 motion-reduce:transition-none lg:grid lg:grid-cols-[1fr_auto_1fr]">
         <div className="flex items-center">
           <Link href="/" className="font-display inline-flex items-center text-lg font-bold" aria-label={HEADER.homeLabel}>
-            <span className="site-header-logo inline-flex items-center">
+            <span className="inline-flex h-10 items-center self-center transition-[height] motion-base group-data-[compact=true]/header:h-7 max-md:h-[2.15rem] max-md:group-data-[compact=true]/header:h-[1.6rem] motion-reduce:transition-none">
               <BrandLogo />
             </span>
           </Link>
@@ -101,19 +132,17 @@ export function Header() {
 
         <nav className="hidden items-center justify-center gap-8 lg:flex">
           {NAV.map((n) => (
-            <NavLink key={n.to} href={n.to} className="nav-link text-base font-semibold text-muted-foreground hover:text-foreground" activeClassName="text-foreground">
+            <NavLink key={n.to} href={n.to} className={NAV_LINK} activeClassName="text-foreground">
               {n.label}
             </NavLink>
           ))}
         </nav>
         <div className="hidden items-center gap-2 lg:flex lg:justify-self-end">
           <ThemeToggle />
-          <Link href={BOOK_CALL.href} className="btn btn-ink header-book-call inline-flex items-center rounded-full !p-1 !pl-5 text-sm font-bold">
-            <span className="header-book-call-label">{BOOK_CALL.label}</span> <span className="hero-audit-icon" aria-hidden="true"><ArrowUpRight className="size-4" /></span>
-          </Link>
+          <BookCallButton />
         </div>
 
-        <div className="flex items-center gap-1 lg:hidden">
+        <div className="flex items-center gap-1 max-md:ml-auto lg:hidden">
           <ThemeToggle />
           <Button variant="ghost" size="icon" aria-label={HEADER.menuLabel} aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? <X /> : <Menu />}
@@ -121,18 +150,17 @@ export function Header() {
         </div>
       </div>
       {open && (
-        <div className="animate-menu-in rule-t bg-muted/50 lg:hidden">
+        <div className="animate-menu-in rule-t bg-muted/50 motion-reduce:animate-none lg:hidden">
           <nav className="container-page flex flex-col items-stretch pb-6 pt-4 text-left">
             {NAV.map((n) => (
-              <NavLink key={n.to} href={n.to} onClick={() => setOpen(false)} className="menu-item text-lg font-semibold text-muted-foreground hover:text-foreground" activeClassName="text-foreground">
+              <NavLink key={n.to} href={n.to} onClick={() => setOpen(false)} className={MENU_ITEM} activeClassName="text-foreground">
                 {n.label}
               </NavLink>
             ))}
-            <Link href={BOOK_CALL.href} onClick={() => setOpen(false)} className="btn btn-ink header-book-call header-book-call--block mt-4 flex w-full items-center justify-center gap-3 rounded-full !p-1 text-sm font-bold"><span className="header-book-call-label">{BOOK_CALL.label}</span> <span className="hero-audit-icon" aria-hidden="true"><ArrowUpRight className="size-4" /></span></Link>
+            <BookCallButton block onClick={() => setOpen(false)} />
           </nav>
         </div>
       )}
-
     </header>
   );
 }

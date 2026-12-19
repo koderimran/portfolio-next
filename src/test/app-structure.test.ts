@@ -139,11 +139,11 @@ describe("App structure", () => {
     ];
     for (const file of users) {
       expect(read(file), file).toContain("<ProcessSteps");
-      // The step list (`process-journey-step`) lives in ProcessSteps only; the number badge class is also used by other blocks.
+      // The step list (the <ol> of numbered steps) lives in ProcessSteps only; the number badge class is also used by other blocks.
+      expect(read(file), file).not.toContain("<ol");
       expect(read(file), file).not.toContain("process-journey-step");
-      expect(read(file), file).not.toContain('<ol className="process-journey');
     }
-    expect(read("src/components/sections/process/ProcessSteps.tsx")).toContain("process-journey-step");
+    expect(read("src/components/sections/process/ProcessSteps.tsx")).toContain("<ol");
     expect(read("src/components/sections/process/ProcessSteps.tsx").startsWith('"use client"')).toBe(false);
   });
 

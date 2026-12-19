@@ -61,9 +61,10 @@ describe("Package offer", () => {
     expect(component).toMatch(/<section[^>]*home-package-band home-section-divider/);
 
     // The ambient variant fades out at the band's top and bottom, and stands still on phones and with reduced motion.
-    expect(css).toMatch(/\.ambient-glows--package \{[^}]*mask-image: linear-gradient\(to bottom, transparent/);
-    expect(css).toMatch(/prefers-reduced-motion: reduce\) \{[\s\S]*?\.ambient-glows--package \.ambient-glow \{ animation: none/);
-    expect(css).toMatch(/width < 768px\) \{[\s\S]*?\.ambient-glows--package \.ambient-glow \{ animation: none/);
+    const ambient = read("src/components/ui/Ambient.module.css");
+    expect(ambient).toMatch(/\.package \{[^}]*mask-image: linear-gradient\(to bottom, transparent/);
+    expect(ambient).toMatch(/prefers-reduced-motion: reduce\) \{[\s\S]*?\.package \.glow \{ animation: none/);
+    expect(ambient).toMatch(/width < 768px\) \{[\s\S]*?\.package \.glow \{ animation: none/);
   });
 
   it("does not repeat the offer box or the two notes in the home band", () => {

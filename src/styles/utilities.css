@@ -1,6 +1,6 @@
 /* Utilities: small helpers any page can use, written with Tailwind's `@utility` so Tailwind variants can be put in front of them.
    Only self-contained ones live here. A class that has its own hover, focus or pseudo-element rules next to it (`btn`, `chip`,
-   `pill`, `nav-link`, `hover-lift`, ...) stays in globals.css beside those rules. */
+   `pill`, `hover-lift`, ...) stays in globals.css beside those rules. */
 
 /* The framed page: full width up to 1200px, then a fixed-width column with a side outline. */
 @utility page-frame {
@@ -69,4 +69,32 @@
 }
 @utility animate-menu-in {
   animation: menu-in var(--dur-base) var(--ease-out) both;
+}
+
+/* Package page: the floating cards of the hero illustration drift gently up and down (BundleVisuals). The second one runs
+   half a loop behind the first. Pair with `motion-reduce:animate-none`. */
+@keyframes bundle-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+@utility animate-bundle-float { animation: bundle-float 5.5s ease-in-out infinite alternate; }
+@utility animate-bundle-float-late { animation: bundle-float 5.5s ease-in-out -2.7s infinite alternate; }
+
+/* Motion: how long and how soft a hover, focus or open change is. They only set the two numbers; put them next to
+   `transition-[...]`, which names the properties that move (`transition-[color,background-color] motion-fast`). */
+@utility motion-fast {
+  --tw-duration: var(--dur-fast);
+  --tw-ease: ease;
+}
+@utility motion-base {
+  --tw-duration: var(--dur-base);
+  --tw-ease: ease;
+}
+@utility motion-out {
+  --tw-duration: var(--dur-base);
+  --tw-ease: var(--ease-out);
+}
+@utility motion-slow {
+  --tw-duration: var(--dur-slow);
+  --tw-ease: var(--ease-out);
 }

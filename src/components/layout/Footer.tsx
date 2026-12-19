@@ -9,6 +9,14 @@ import { FOOTER } from "@/data/shared/common";
 import { SERVICES } from "@/data/shared/services";
 import { BUNDLE } from "@/data/shared/package";
 import { AmbientGlow } from "@/components/ui/Ambient";
+import styles from "./Footer.module.css";
+
+// Shared by every link in the footer: colour and the 4px nudge on hover (devices that can hover), and long words wrap on phones.
+const LINK =
+  "transition-[color,padding-left] motion-fast hover:pl-[4px] hover:text-foreground max-md:[overflow-wrap:anywhere]";
+// A list row with an icon in front (Contact and Social): the icon in the accent colour, the text beside it.
+const ROW = "flex items-center gap-2.5";
+const ICON = "size-4 flex-none text-emphasis";
 
 /**
  * The marks of the social networks, drawn here on the same 24px grid with the same 2px round strokes as the lucide
@@ -41,10 +49,10 @@ const SOCIAL_MARKS: Record<string, ReactNode> = {
 
 function SocialIcon({ label }: { label: string }) {
   const mark = SOCIAL_MARKS[label];
-  if (!mark) return <Globe className="footer-icon" aria-hidden="true" />;
+  if (!mark) return <Globe className={ICON} aria-hidden="true" />;
   return (
     <svg
-      className="footer-icon"
+      className={ICON}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -66,11 +74,11 @@ function BrandWords() {
   const [first, ...rest] = SITE.brand.split(" ");
   return (
     <>
-      <span className="fb-a">{first}</span>
+      <span className={styles.a}>{first}</span>
       {rest.length > 0 && (
         <>
           {" "}
-          <span className="fb-b">{rest.join(" ")}</span>
+          <span className={styles.b}>{rest.join(" ")}</span>
         </>
       )}
     </>
@@ -79,13 +87,15 @@ function BrandWords() {
 
 export function Footer() {
   return (
-    <footer className="ambient-host relative isolate overflow-hidden">
+    <footer className="ambient-host relative isolate overflow-hidden max-md:[overflow-wrap:anywhere]">
       <AmbientGlow variant="package" />
 
       <div className="container-page pt-14 md:pt-16">
-        <p className="footer-brand">
-          <span className="fb-fill"><BrandWords /></span>
-          <span className="fb-axis" aria-hidden="true" />
+        <p className={`${styles.brand} @container grid overflow-hidden select-none`}>
+          <span className={`${styles.fill} col-start-1 row-start-1 -ml-[0.0265em] block font-display text-(length:--fb-size) leading-[0.8] font-bold tracking-[-0.035em] whitespace-nowrap`}>
+            <BrandWords />
+          </span>
+          <span className={`${styles.axis} col-start-1 row-start-2 mt-[calc(var(--fb-size)*0.03)] block h-[12px]`} aria-hidden="true" />
         </p>
 
         <div className="mx-auto mt-8 max-w-xl text-center md:mt-10">
@@ -106,19 +116,19 @@ export function Footer() {
               <p className="eyebrow mb-4">{FOOTER.contact}</p>
               <ul className="space-y-3 text-muted-foreground">
                 <li>
-                  <a href={`mailto:${SITE.email}`} className="footer-link footer-row">
-                    <Mail className="footer-icon" aria-hidden="true" />
+                  <a href={`mailto:${SITE.email}`} className={`${LINK} ${ROW}`}>
+                    <Mail className={ICON} aria-hidden="true" />
                     <span className="min-w-0 break-all">{SITE.email}</span>
                   </a>
                 </li>
                 <li>
-                  <a href={`tel:${SITE.phone}`} className="footer-link footer-row">
-                    <Phone className="footer-icon" aria-hidden="true" />
+                  <a href={`tel:${SITE.phone}`} className={`${LINK} ${ROW}`}>
+                    <Phone className={ICON} aria-hidden="true" />
                     <span>{SITE.phone}</span>
                   </a>
                 </li>
-                <li className="footer-row">
-                  <MapPin className="footer-icon" aria-hidden="true" />
+                <li className={ROW}>
+                  <MapPin className={ICON} aria-hidden="true" />
                   <span>{SITE.location}</span>
                 </li>
               </ul>
@@ -127,9 +137,9 @@ export function Footer() {
               <p className="eyebrow mb-4">{FOOTER.services}</p>
               <ul className="space-y-3 text-muted-foreground">
                 {SERVICES.map((service) => (
-                  <li key={service.slug}><Link href={`/services/${service.slug}`} className="footer-link">{service.title}</Link></li>
+                  <li key={service.slug}><Link href={`/services/${service.slug}`} className={LINK}>{service.title}</Link></li>
                 ))}
-                <li><Link href={BUNDLE.path} className="footer-link font-semibold text-foreground">{BUNDLE.name}</Link></li>
+                <li><Link href={BUNDLE.path} className={`${LINK} font-semibold text-foreground`}>{BUNDLE.name}</Link></li>
               </ul>
             </div>
             <div>
@@ -137,7 +147,7 @@ export function Footer() {
               <ul className="space-y-3 text-muted-foreground">
                 {SOCIALS.map((s) => (
                   <li key={s.label}>
-                    <a href={s.href} target="_blank" rel="noopener noreferrer me" className="footer-link footer-row">
+                    <a href={s.href} target="_blank" rel="noopener noreferrer me" className={`${LINK} ${ROW}`}>
                       <SocialIcon label={s.label} />
                       <span>{s.label}</span>
                     </a>

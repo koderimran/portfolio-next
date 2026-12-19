@@ -15,6 +15,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Portrait } from "@/components/ui/Portrait";
 import { AdsVisual, AuditVisual, BundleHeroVisual, RedesignVisual, TrackingVisual } from "@/components/ui/BundleVisuals";
 import { Accent } from "@/components/ui/Accent";
+import { Button } from "@/components/ui/button";
 
 const PART_ICONS = { redesign: LayoutTemplate, tracking: BarChart3, ads: Megaphone } as const;
 const PART_VISUALS = { redesign: RedesignVisual, tracking: TrackingVisual, ads: AdsVisual } as const;
@@ -47,10 +48,10 @@ export function PackageLanding({ bundle, copy, steps, showOffer = true }: { bund
             </h1>
             <p className="animate-rise mt-4 text-lg text-muted-foreground md:max-w-xl" style={{ animationDelay: "180ms" }}>{bundle.summary}</p>
             <div className="page-hero-actions animate-rise mt-6 flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center" style={{ animationDelay: "270ms" }}>
-              <Link href="/contact" className="btn btn-lg btn-signal w-full md:w-auto">
-                {offer.cta} <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
-              </Link>
-              <a href="#included" className="btn btn-lg btn-outline w-full md:w-auto">{copy.hero.secondary}</a>
+              <Button href="/contact" variant="primary" size="lg" arrow="right" className="w-full md:w-auto">
+                {offer.cta}
+              </Button>
+              <Button href="#included" variant="outline" size="lg" className="w-full md:w-auto">{copy.hero.secondary}</Button>
             </div>
             <ul className="animate-rise mt-7 grid max-w-md grid-cols-2 gap-x-6 gap-y-2.5 text-sm font-medium" style={{ animationDelay: "360ms" }}>
               {bundle.highlights.map((item) => (
@@ -250,9 +251,9 @@ export function PackageLanding({ bundle, copy, steps, showOffer = true }: { bund
                 ))}
               </ul>
               <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-                <Link href="/contact" className="btn btn-lg btn-signal cta-band-button w-full text-center sm:w-auto">
-                  {offer.cta} <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
-                </Link>
+                <Button href="/contact" variant="special" size="lg" arrow="right" className="cta-band-button w-full text-center sm:w-auto">
+                  {offer.cta}
+                </Button>
                 <p className="flex items-center gap-2 text-sm text-[oklch(0.82_0.012_150)]">
                   <Clock className="size-4 shrink-0" aria-hidden="true" />
                   {copy.audit.replies}
@@ -316,9 +317,9 @@ export function PackageLanding({ bundle, copy, steps, showOffer = true }: { bund
               <li className="flex items-center gap-3"><Clock className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />{WORK_WITH.replies}</li>
             </ul>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/about" className="btn btn-lg btn-outline w-full sm:w-auto">
-                {WORK_WITH.more} <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
-              </Link>
+              <Button href="/about" variant="outline" size="lg" arrow="right" className="w-full sm:w-auto">
+                {WORK_WITH.more}
+              </Button>
             </div>
           </Reveal>
         </div>

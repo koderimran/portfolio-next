@@ -1,8 +1,8 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowUpRight } from "lucide-react";
+
 import { AmbientGlow } from "@/components/ui/Ambient";
 import { BOOK_CALL } from "@/data/shared/common";
+import { Button } from "@/components/ui/button";
 
 export function PageHero({ eyebrow, title, text, cta = BOOK_CALL.label, compact = false, extraAction }: { eyebrow: string; title: string; text: string; cta?: string; compact?: boolean; extraAction?: ReactNode }) {
   return (
@@ -17,14 +17,14 @@ export function PageHero({ eyebrow, title, text, cta = BOOK_CALL.label, compact 
           // Stacked and full width on phones (767px and below), one row from 768px up.
           <div className="page-hero-actions animate-rise mt-6 flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center" style={{ animationDelay: "270ms" }}>
             {extraAction}
-            <Link href={BOOK_CALL.href} className="page-hero-cta btn btn-lg btn-outline w-full md:w-auto">
-              {cta} <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
-            </Link>
+            <Button href={BOOK_CALL.href} variant="outline" size="lg" arrow="up-right" className="page-hero-cta w-full md:w-auto">
+              {cta}
+            </Button>
           </div>
         ) : (
-          <Link href={BOOK_CALL.href} className="page-hero-cta btn btn-lg btn-ink animate-rise mt-6" style={{ animationDelay: "270ms" }}>
-            {cta} <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
-          </Link>
+          <Button href={BOOK_CALL.href} variant="secondary" size="lg" style={{ animationDelay: "270ms" }} arrow="up-right" className="page-hero-cta animate-rise mt-6">
+            {cta}
+          </Button>
         )}
       </div>
     </section>

@@ -24,9 +24,10 @@
 }
 
 /* ---------- "Book a call" pill ---------- */
-/* The pill sizes itself from its badge: a 2rem badge plus a 0.25rem ring on each side = 40px, the same as .btn-sm.
-   Every measure is a whole pixel so the edges stay crisp. It sits on .btn/.btn-ink (shape, colours, wipe), which the
-   rules below adjust: no wipe (::before) here, the badge fill (::after) instead. */
+/* The pill sizes itself from its badge: a 2rem badge plus a 0.25rem ring on each side = 40px, the same as the `sm` Button.
+   Every measure is a whole pixel so the edges stay crisp. It is a `secondary` Button (shape, colours, wipe), which the
+   rules below adjust: no wipe (::before) here, the badge fill (::after) instead. Rules here are unlayered, so they win
+   over the Button's utilities. */
 .bookCall {
   gap: 0.625rem;
   color: var(--btn-primary-fg);
@@ -45,15 +46,14 @@
 }
 :global(:root.dark) .bookCall::after { background: var(--signal-foreground); }
 /* Hover and keyboard focus: the fill opens and the label turns dark (light theme) or stays light (dark theme). The
-   pill keeps its dark ring, so it opts out of the generic .btn background swap. `.btn` in the selector raises it above
-   `.btn:hover`, whatever order the stylesheets load in. */
-.bookCall:global(.btn):hover,
-.bookCall:global(.btn):focus-visible {
+   pill keeps its dark ring, so it opts out of the Button's background swap. */
+.bookCall:hover,
+.bookCall:focus-visible {
   color: var(--ink) !important;
   background-color: var(--btn-bg);
 }
-:global(:root.dark) .bookCall:global(.btn):hover,
-:global(:root.dark) .bookCall:global(.btn):focus-visible {
+:global(:root.dark) .bookCall:hover,
+:global(:root.dark) .bookCall:focus-visible {
   color: var(--foreground) !important;
 }
 .bookCall:hover::after,

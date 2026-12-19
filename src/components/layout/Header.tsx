@@ -29,7 +29,7 @@ function ThemeToggle() {
     <Button
       variant="ghost"
       size="icon"
-      className={`${styles.toggle} relative shrink-0 rounded-full`}
+      className={`${styles.toggle} shrink-0`}
       onClick={(event) => {
         const box = event.currentTarget.getBoundingClientRect();
         toggleTheme({ x: box.left + box.width / 2, y: box.top + box.height / 2 });
@@ -80,18 +80,21 @@ const NAV_LINK =
   "relative text-base font-semibold text-muted-foreground transition-[color] motion-fast after:absolute after:inset-x-0 after:-bottom-[6px] after:h-[2px] after:origin-left after:scale-x-0 after:rounded-full after:bg-ring after:transition-transform after:motion-out hover:text-foreground hover:after:scale-x-100 aria-[current=page]:after:scale-x-100";
 const MENU_ITEM =
   "-mx-5 -mt-px self-stretch border-b border-[color-mix(in_oklab,var(--border)_85%,transparent)] px-5 py-[0.95rem] text-lg font-semibold text-muted-foreground transition-[background-color,border-color,color] motion-fast hover:border-b-transparent hover:bg-[color-mix(in_oklab,var(--muted)_75%,transparent)] hover:text-foreground focus-visible:border-b-transparent focus-visible:bg-[color-mix(in_oklab,var(--muted)_75%,transparent)]";
-const PILL = "btn btn-ink items-center rounded-full p-1 text-sm font-bold max-md:whitespace-nowrap";
+const PILL = "p-1 text-sm max-md:whitespace-nowrap";
 const PILL_INLINE = "inline-flex pl-5";
 const PILL_BLOCK = "mt-4 flex w-full justify-center";
 
 /**
- * The "Book a call" pill: a .btn with a round badge on the right. The lime fill, the badge and the hover motion are in
- * Header.module.css. `block` is the full-width version at the bottom of the mobile menu.
+ * The "Book a call" pill: a `secondary` Button (no size: the pill sizes itself from its badge) with a round badge on the
+ * right. The lime fill, the badge and the hover motion are in Header.module.css. `block` is the full-width version at the
+ * bottom of the mobile menu.
  */
 function BookCallButton({ block = false, onClick }: { block?: boolean; onClick?: () => void }) {
   return (
-    <Link
+    <Button
       href={BOOK_CALL.href}
+      variant="secondary"
+      size="none"
       onClick={onClick}
       className={`${PILL} ${styles.bookCall} ${block ? `${styles.bookCallBlock} ${PILL_BLOCK}` : PILL_INLINE}`}
     >
@@ -99,7 +102,7 @@ function BookCallButton({ block = false, onClick }: { block?: boolean; onClick?:
       <span className={styles.badge} aria-hidden="true">
         <ArrowUpRight className="size-4" />
       </span>
-    </Link>
+    </Button>
   );
 }
 
@@ -144,7 +147,7 @@ export function Header() {
 
         <div className="flex items-center gap-1 max-md:ml-auto lg:hidden">
           <ThemeToggle />
-          <Button variant="ghost" size="icon" aria-label={HEADER.menuLabel} aria-expanded={open} onClick={() => setOpen(!open)}>
+          <Button variant="ghost" size="icon" className="rounded-md" aria-label={HEADER.menuLabel} aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? <X /> : <Menu />}
           </Button>
         </div>

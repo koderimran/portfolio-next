@@ -1,8 +1,7 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTA_BAND } from "@/data/shared/common";
 import styles from "./CtaBand.module.css";
+import { Button } from "@/components/ui/button";
 
 /**
  * The closing call-to-action band. The wording can be changed per page; the defaults are the site-wide text.
@@ -35,9 +34,9 @@ export function CtaBand({
               <strong className="font-bold text-(--cta-strong)">{CTA_BAND.strong}</strong>{CTA_BAND.text}
             </p>
             <div className={`${styles.signal} relative flex flex-col md:inline-flex md:shrink-0`}>
-              <Link href={CTA_BAND.href} className="btn btn-lg btn-signal text-center">
-                {button} <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
-              </Link>
+              <Button href={CTA_BAND.href} variant="primary" size="lg" arrow="right" className="text-center">
+                {button}
+              </Button>
             </div>
           </div>
         </div>

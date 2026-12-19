@@ -316,198 +316,11 @@
 }
 
 /* ===== Buttons =====
-   One system. Shape, weight, size and motion live in .btn; a variant only sets colours.
-   Motion (the signature): on hover a colour wipe slides in from the left, the icon nudges,
-   and a press squeezes the button. Hover motion is limited to devices that can hover, so a
-   tap on a phone never leaves a button stuck in its hover state. */
-@utility btn {
-  --btn-bg: var(--ink);
-  --btn-fg: var(--ink-foreground);
-  --btn-fill: var(--signal);
-  --btn-fg-hover: var(--signal-foreground);
-  --btn-border: transparent;
-  --btn-border-hover: var(--btn-fill);
-  --btn-shadow: none;
-  --btn-shadow-hover: none;
-  /* Border width. Only the outline variant draws a border; the filled variants set 0 so the
-     hover wipe can cover the whole pill (a border would ring the wipe in a different colour
-     until it arrives). The sizes add the missing pixel back, so every box stays the same size. */
-  --btn-bw: 1px;
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  overflow: hidden;
-  isolation: isolate;
-  cursor: pointer;
-  border: var(--btn-bw) solid var(--btn-border);
-  border-radius: 9999px;
-  background-color: var(--btn-bg);
-  color: var(--btn-fg);
-  box-shadow: var(--btn-shadow);
-  font-weight: 700;
-  text-decoration: none;
-  transition:
-    color var(--dur-base) var(--ease-out),
-    border-color var(--dur-base) var(--ease-out),
-    box-shadow var(--dur-base) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out),
-    background-color 0s linear;
-}
-/* The wipe: a pill of the hover colour that slides in behind the label. */
-.btn::before {
-  content: "";
-  position: absolute;
-  inset: calc(var(--btn-bw) * -1);
-  z-index: -1;
-  pointer-events: none;
-  border-radius: inherit;
-  background: var(--btn-fill);
-  transform: translateX(-102%);
-  transition: transform var(--dur-slow) var(--ease-out);
-}
-.btn:active {
-  transform: scale(0.97);
-}
-.btn:active::before,
-.btn:focus-visible::before {
-  transform: none;
-}
-.btn:focus-visible {
-  color: var(--btn-fg-hover);
-  border-color: var(--btn-border-hover);
-  /* Once the wipe has all but arrived (it is ~99% done at 300ms) the button's own colour is
-     swapped for the fill colour. Without this the dark base colour sits under the wipe, and
-     where the rounded edge is anti-aliased it shows through as a faint dark outline around the
-     lime pill. The swap is instant and happens under the wipe, so nothing visibly changes. The
-     last entry of transition-delay belongs to background-color (see the transition list). */
-  background-color: var(--btn-fill);
-  transition-delay: 0s, 0s, 0s, 0s, 300ms;
-  outline: 2px solid var(--ring);
-  outline-offset: 3px;
-}
-@media (hover: hover) {
-  .btn:hover {
-    color: var(--btn-fg-hover);
-    border-color: var(--btn-border-hover);
-    box-shadow: var(--btn-shadow-hover);
-    background-color: var(--btn-fill);
-    transition-delay: 0s, 0s, 0s, 0s, 300ms;
-  }
-  .btn:hover::before {
-    transform: none;
-  }
-}
-/* Loading: set data-loading="true" and put <span class="btn-spinner"> inside. */
-.btn[data-loading="true"] {
-  pointer-events: none;
-}
-.btn-spinner {
-  width: 1em;
-  height: 1em;
-  border-radius: 50%;
-  border: 2px solid currentColor;
-  border-right-color: transparent;
-  animation: btn-spin 800ms linear infinite;
-}
-@keyframes btn-spin {
-  to { transform: rotate(360deg); }
-}
+   The button is the `Button` component (components/ui/button.tsx): Tailwind utilities that read the `--btn-*` tokens of
+   styles/theme.css. Only the arrow of the underlined `link-arrow` link is still styled here. */
 
-/* Two sizes. Height comes from min-height so every button in a row lines up;
-   the compact size grows to a 44px touch target on touch screens.
-   Side padding: a pill needs more than its end radius (half the height) of air beside the label or the
-   text looks pinched against the curve; 28px on the 48px button is about 0.58 of the height. */
-.btn-lg {
-  min-height: 3rem;
-  padding: calc(1px - var(--btn-bw)) calc(1.75rem + 1px - var(--btn-bw));
-  font-size: 0.9375rem;
-  line-height: 1.25rem;
-}
-.btn-sm {
-  min-height: 2.5rem;
-  padding: calc(1px - var(--btn-bw)) calc(1.25rem + 1px - var(--btn-bw));
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-}
-@media (pointer: coarse) {
-  .btn-sm { min-height: 2.75rem; }
-}
-
-/* Variants set colours only. Primary: ink fills with lime on hover. In dark, the everyday
-   primary (btn-ink) is soft off-white and fills with lime; the one main CTA (btn-signal) is
-   lime and fills with off-white. Lime is the hover payoff, not resting decoration. */
-@utility btn-ink {
-  --btn-bw: 0px;
-  --btn-bg: var(--ink);
-  --btn-fg: var(--ink-foreground);
-  --btn-fill: var(--signal);
-  --btn-fg-hover: var(--signal-foreground);
-  --btn-shadow: 0 10px 24px -16px oklch(0.20 0.03 255 / 0.4);
-  --btn-shadow-hover: 0 16px 30px -16px color-mix(in oklab, var(--signal) 70%, transparent);
-}
-@utility btn-signal {
-  --btn-bw: 0px;
-  --btn-bg: var(--ink);
-  --btn-fg: var(--ink-foreground);
-  --btn-fill: var(--signal);
-  --btn-fg-hover: var(--signal-foreground);
-  --btn-shadow: 0 10px 24px -16px oklch(0.20 0.03 255 / 0.4);
-  --btn-shadow-hover: 0 16px 30px -16px color-mix(in oklab, var(--signal) 70%, transparent);
-}
-@utility btn-outline {
-  --btn-bg: var(--color-card);
-  --btn-fg: var(--color-foreground);
-  --btn-border: var(--btn-outline-line);
-  --btn-fill: var(--color-muted);
-  --btn-fg-hover: var(--color-foreground);
-  --btn-border-hover: var(--color-foreground);
-  --btn-shadow: none;
-  --btn-shadow-hover: 0 14px 28px -20px color-mix(in oklab, var(--ink) 55%, transparent);
-}
-:root.dark .btn-ink {
-  --btn-bg: oklch(0.94 0.008 120);
-  --btn-fg: oklch(0.18 0.012 160);
-  --btn-shadow: 0 12px 28px -18px oklch(0.02 0.01 160 / 0.8);
-  --btn-shadow-hover: 0 16px 34px -16px color-mix(in oklab, var(--signal) 55%, transparent);
-}
-:root.dark .btn-signal {
-  --btn-bg: var(--signal);
-  --btn-fg: var(--signal-foreground);
-  --btn-fill: oklch(0.96 0.006 95);
-  --btn-fg-hover: oklch(0.18 0.012 160);
-  --btn-shadow: 0 12px 28px -16px color-mix(in oklab, var(--signal) 70%, transparent);
-  --btn-shadow-hover: 0 16px 34px -16px oklch(0.96 0.006 95 / 0.4);
-}
-/* The CTA band is deep green in both themes: lime button, light fill on hover. */
-.cta-band-button {
-  --btn-bw: 0px;
-  --btn-bg: var(--signal);
-  --btn-fg: var(--signal-foreground);
-  --btn-fill: oklch(0.97 0.03 128);
-  --btn-fg-hover: var(--signal-foreground);
-  --btn-shadow: 0 12px 28px -16px color-mix(in oklab, var(--signal) 55%, transparent);
-  --btn-shadow-hover: 0 16px 34px -16px oklch(0.97 0.03 128 / 0.45);
-}
-
-/* Disabled sits after the variants (and outranks the dark overrides) so it always wins. */
-:root .btn:disabled,
-:root .btn[aria-disabled="true"] {
-  --btn-bw: 1px;
-  --btn-bg: var(--muted);
-  --btn-fg: var(--muted-foreground);
-  --btn-border: var(--border);
-  background-color: var(--btn-bg);
-  box-shadow: none;
-  cursor: not-allowed;
-  pointer-events: none;
-}
-:root .btn:disabled::before,
-:root .btn[aria-disabled="true"]::before {
-  display: none;
-}
-/* Icon nudge inside buttons and links: arrows travel along their own direction. */
+/* Icon nudge inside `link-arrow` links: arrows travel along their own direction. (The arrow of a Button is part of the
+   component.) */
 .btn-arrow,
 .btn-arrow-up {
   flex: none;
@@ -518,10 +331,6 @@
 }
 .link-arrow:hover .btn-arrow-up {
   transform: translate(2px, -2px);
-}
-@media (hover: hover) {
-  .btn:hover .btn-arrow { transform: translateX(3px); }
-  .btn:hover .btn-arrow-up { transform: translate(2px, -2px); }
 }
 
 /* Underlined call-to-action link */
@@ -630,20 +439,15 @@
   .faq-item::details-content {
     transition: none;
   }
-  .btn::before {
-    transition: none;
-  }
-  .btn:active,
   .chip:hover,
   .chip:active,
   .pill:hover,
   .btn-arrow,
   .btn-arrow-up,
-  .btn:hover .btn-arrow,
-  .btn:hover .btn-arrow-up {
+  .link-arrow:hover .btn-arrow,
+  .link-arrow:hover .btn-arrow-up {
     transform: none;
   }
-  .btn-spinner { animation-duration: 2400ms; }
 }
 
 
@@ -1184,7 +988,7 @@
    the arrows go first, so the label keeps its full size and the 28px of air beside it; only below 331px
    (not reached by the tablet layout, but possible with a large root font size) do the text and the padding
    shrink smoothly (down to 12px and 8px). So the pair never wraps, clips or overflows. The sizes never grow
-   past the rem sizes of .btn-lg, so a larger root font size cannot push the pair out of the row. */
+   past the rem sizes of the `lg` Button, so a larger root font size cannot push the pair out of the row. */
 @media (min-width: 768px) {
   .hero-copy > div {
     container-type: inline-size;

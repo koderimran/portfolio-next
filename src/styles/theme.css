@@ -74,12 +74,41 @@
   --amb-glow-2: oklch(0.9 0.06 215 / 0.42);
   --amb-glow-lime: oklch(0.9 0.15 128 / 0.26);
   --amb-grid: oklch(0.5 0.03 150 / 0.06);
+  /* Buttons (components/ui/button.tsx). A filled variant is six values: the resting background (-bg) and text (-fg), the colour
+     that wipes in on hover (-fill) with the text that goes with it (-fg-hover), and the resting and hover shadows. Dark
+     theme only lists what changes. `primary` is the one main call to action, `secondary` the everyday filled button,
+     `special` the lime brand button, `outline` adds its line. Ghost and link use roles directly (accent, foreground). */
   --btn-primary-bg: var(--ink);
   --btn-primary-fg: var(--ink-foreground);
-  --btn-primary-hover: oklch(0.29 0.035 255);
-  --btn-primary-shadow: 0 12px 26px -18px oklch(0.20 0.03 255 / 0.32);
-  --btn-primary-hover-shadow: 0 20px 38px -18px oklch(0.20 0.03 255 / 0.38);
+  --btn-primary-fill: var(--signal);
+  --btn-primary-fg-hover: var(--signal-foreground);
+  --btn-primary-shadow: 0 10px 24px -16px oklch(0.20 0.03 255 / 0.4);
+  --btn-primary-shadow-hover: 0 16px 30px -16px color-mix(in oklab, var(--signal) 70%, transparent);
+  --btn-secondary-bg: var(--ink);
+  --btn-secondary-fg: var(--ink-foreground);
+  --btn-secondary-fill: var(--signal);
+  --btn-secondary-fg-hover: var(--signal-foreground);
+  --btn-secondary-shadow: 0 10px 24px -16px oklch(0.20 0.03 255 / 0.4);
+  --btn-secondary-shadow-hover: 0 16px 30px -16px color-mix(in oklab, var(--signal) 70%, transparent);
+  --btn-outline-bg: var(--card);
+  --btn-outline-fg: var(--foreground);
   --btn-outline-line: oklch(0.74 0.02 145); /* ~2:1 on the card, so the button reads without hover */
+  --btn-outline-line-hover: var(--foreground);
+  --btn-outline-fill: var(--muted);
+  --btn-outline-fg-hover: var(--foreground);
+  --btn-outline-shadow-hover: 0 14px 28px -20px color-mix(in oklab, var(--ink) 55%, transparent);
+  --btn-special-bg: var(--signal);
+  --btn-special-fg: var(--signal-foreground);
+  --btn-special-fill: oklch(0.97 0.03 128);
+  --btn-special-fg-hover: var(--signal-foreground);
+  --btn-special-shadow: 0 12px 28px -16px color-mix(in oklab, var(--signal) 55%, transparent);
+  --btn-special-shadow-hover: 0 16px 34px -16px oklch(0.97 0.03 128 / 0.45);
+  --btn-destructive-bg: var(--destructive);
+  --btn-destructive-fg: var(--destructive-foreground);
+  --btn-destructive-fill: color-mix(in oklab, var(--destructive) 78%, var(--foreground));
+  --btn-destructive-fg-hover: var(--destructive-foreground);
+  --btn-destructive-shadow: 0 10px 24px -16px color-mix(in oklab, var(--destructive) 55%, transparent);
+  --btn-destructive-shadow-hover: 0 16px 30px -16px color-mix(in oklab, var(--destructive) 65%, transparent);
   --shadow-soft: 0 20px 50px -28px oklch(0.22 0.025 255 / 0.22);
   --grid-line: oklch(0.30 0.025 150 / 0.045);
   --outer: var(--background);
@@ -157,10 +186,21 @@
   --amb-grid: oklch(0.85 0.05 130 / 0.09);
   --btn-primary-bg: var(--signal);
   --btn-primary-fg: var(--signal-foreground);
-  --btn-primary-hover: color-mix(in oklab, var(--signal) 86%, var(--foreground));
+  --btn-primary-fill: oklch(0.96 0.006 95);
+  --btn-primary-fg-hover: oklch(0.18 0.012 160);
   --btn-primary-shadow: 0 12px 28px -16px color-mix(in oklab, var(--signal) 70%, transparent);
-  --btn-primary-hover-shadow: 0 22px 42px -16px color-mix(in oklab, var(--signal) 80%, transparent);
+  --btn-primary-shadow-hover: 0 16px 34px -16px oklch(0.96 0.006 95 / 0.4);
+  --btn-secondary-bg: oklch(0.94 0.008 120);
+  --btn-secondary-fg: oklch(0.18 0.012 160);
+  --btn-secondary-shadow: 0 12px 28px -18px oklch(0.02 0.01 160 / 0.8);
+  --btn-secondary-shadow-hover: 0 16px 34px -16px color-mix(in oklab, var(--signal) 55%, transparent);
   --btn-outline-line: oklch(0.50 0.02 160);
+  /* The lime button is lime in both themes; in the dark theme it hovers like `primary` (that is how the old
+     `cta-band-button` rendered there). Give these four their own values to change that. */
+  --btn-special-fill: var(--btn-primary-fill);
+  --btn-special-fg-hover: var(--btn-primary-fg-hover);
+  --btn-special-shadow: var(--btn-primary-shadow);
+  --btn-special-shadow-hover: var(--btn-primary-shadow-hover);
   --outer: var(--background);
   --gradient-page:
     radial-gradient(ellipse 82rem 54rem at 5% 0%, oklch(0.34 0.075 142 / 0.17) 0%, transparent 68%),

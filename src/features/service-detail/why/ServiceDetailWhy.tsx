@@ -1,10 +1,10 @@
-import Link from "next/link";
-import { ArrowRight, Clock, Globe, MapPin } from "lucide-react";
+import { Clock, Globe, MapPin } from "lucide-react";
 import { SERVICE_PAGE_COPY as copy, type ServicePage } from "@/data/pages/service-pages";
 import { WORK_WITH } from "@/data/shared/common";
 import { SITE } from "@/config/site";
 import { Reveal } from "@/components/ui/Reveal";
 import { Accent } from "@/components/ui/Accent";
+import { Button } from "@/components/ui/button";
 
 /** Why work with Imran: the short bio on the left and the numbered reasons on the right. */
 export function ServiceDetailWhy({ page }: { page: ServicePage }) {
@@ -26,9 +26,9 @@ export function ServiceDetailWhy({ page }: { page: ServicePage }) {
               <li className="flex items-center gap-3"><Clock className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />{WORK_WITH.replies}</li>
             </ul>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/about" className="btn btn-lg btn-outline w-full sm:w-auto">
-                {WORK_WITH.more} <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
-              </Link>
+              <Button href="/about" variant="outline" size="lg" arrow="right" className="w-full sm:w-auto">
+                {WORK_WITH.more}
+              </Button>
             </div>
           </Reveal>
           <div className="grid gap-5">

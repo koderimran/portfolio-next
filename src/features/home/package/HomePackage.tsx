@@ -1,9 +1,9 @@
-import Link from "next/link";
-import { ArrowRight, BadgePercent, BarChart3, LayoutTemplate, Megaphone } from "lucide-react";
+import { BadgePercent, BarChart3, LayoutTemplate, Megaphone } from "lucide-react";
 import { BUNDLE } from "@/data/shared/package";
 import { OFFER } from "@/data/shared/offer";
 import { Reveal } from "@/components/ui/Reveal";
 import { AmbientGlow } from "@/components/ui/Ambient";
+import { Button } from "@/components/ui/button";
 
 const PART_ICONS = { redesign: LayoutTemplate, tracking: BarChart3, ads: Megaphone } as const;
 
@@ -50,11 +50,10 @@ export function HomePackage() {
           <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground md:text-lg">{home.text}</p>
 
           <div className="mt-7 md:mt-8">
-            <Link href={BUNDLE.path} className="btn btn-lg btn-signal w-full text-center sm:w-auto">
+            <Button href={BUNDLE.path} variant="primary" size="lg" arrow="right" className="w-full text-center sm:w-auto">
               <span className="sm:hidden">{home.ctaShort}</span>
               <span className="hidden sm:inline">{home.cta}</span>
-              <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
-            </Link>
+            </Button>
           </div>
         </Reveal>
 

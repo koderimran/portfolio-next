@@ -1,9 +1,8 @@
-import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { HOME } from "@/data/pages/home";
 import { Accent } from "@/components/ui/Accent";
 import { AmbientGlow } from "@/components/ui/Ambient";
 import { Portrait } from "@/components/ui/Portrait";
+import { Button } from "@/components/ui/button";
 
 const { hero } = HOME;
 
@@ -34,8 +33,8 @@ export function HomeHero() {
               {hero.intro.map((part, i) => (typeof part === "string" ? part : <strong key={i} className="text-foreground">{part.strong}</strong>))}
             </p>
             <div className="animate-rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "270ms" }}>
-              <Link href={hero.primaryCta.href} className="btn btn-lg btn-signal">{hero.primaryCta.label} <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" /></Link>
-              <Link href={hero.secondaryCta.href} className="btn btn-lg btn-outline">{hero.secondaryCta.label} <ArrowRight className="btn-arrow size-4" aria-hidden="true" /></Link>
+              <Button href={hero.primaryCta.href} variant="primary" size="lg" arrow="up-right">{hero.primaryCta.label}</Button>
+              <Button href={hero.secondaryCta.href} variant="outline" size="lg" arrow="right">{hero.secondaryCta.label}</Button>
             </div>
             <p className="animate-rise mt-6 text-sm text-muted-foreground" style={{ animationDelay: "360ms" }}>{hero.trust}</p>
           </div>

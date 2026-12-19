@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
 import { SITE } from "@/config/site";
 import { CONTACT } from "@/data/pages/contact";
 import { fill } from "@/lib/utils";
 import { AmbientGlow } from "@/components/ui/Ambient";
+import { Button } from "@/components/ui/button";
 
 const { form, mail } = CONTACT;
 
@@ -48,7 +49,7 @@ export function ContactSection() {
           </div>
           <input name="website" placeholder={form.website} className={field} maxLength={255} />
           <textarea required name="message" rows={5} placeholder={form.message} className={field} maxLength={2000} />
-          <button type="submit" className="btn btn-lg btn-signal w-full">{form.submit} <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" /></button>
+          <Button type="submit" variant="primary" size="lg" arrow="up-right" className="w-full">{form.submit}</Button>
         </form>
       </div>
     </section>

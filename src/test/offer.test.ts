@@ -39,7 +39,8 @@ describe("Package offer", () => {
     const component = read("src/features/home/package/HomePackage.tsx");
     expect(component).toContain("href={BUNDLE.path}");
     // One primary button in the section.
-    expect(component.match(/btn-signal/g)?.length).toBe(1);
+    expect(component.match(/<Button\b/g)?.length).toBe(1);
+    expect(component.match(/variant="primary"/g)?.length).toBe(1);
     // A full-bleed section with the normal container inside (not a card), moving gradient from the ambient system.
     expect(component).toMatch(/<section[^>]*home-package-band/);
     expect(component).toContain("container-page");

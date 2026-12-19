@@ -1,10 +1,10 @@
-import Link from "next/link";
-import { ArrowUpRight, Check, Wallet } from "lucide-react";
+import { Check, Wallet } from "lucide-react";
 import { SERVICE_PAGE_COPY as copy } from "@/data/pages/service-pages";
 import { SERVICE_PACKAGES, type Service } from "@/data/shared/services";
 import { SectionIntro } from "@/components/sections/SectionIntro";
 import { Reveal } from "@/components/ui/Reveal";
 import { Accent } from "@/components/ui/Accent";
+import { Button } from "@/components/ui/button";
 
 /** The three packages of this service and the button to ask for a quote. */
 export function ServiceDetailPackages({ service }: { service: Service }) {
@@ -42,9 +42,9 @@ export function ServiceDetailPackages({ service }: { service: Service }) {
           ))}
         </div>
         <Reveal className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Link href="/contact" className="btn btn-lg btn-ink w-full sm:w-auto">
-            {copy.packages.request} <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
-          </Link>
+          <Button href="/contact" variant="secondary" size="lg" arrow="up-right" className="w-full sm:w-auto">
+            {copy.packages.request}
+          </Button>
         </Reveal>
       </div>
     </section>

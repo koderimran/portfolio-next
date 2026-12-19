@@ -1,0 +1,94 @@
+/* The motion of the filled variants of button.tsx (primary, secondary, outline, special, destructive).
+   Everything else about a button (shape, sizes, colours, tokens) is Tailwind in button.tsx. These rules are the part that
+   as utilities would cost about 1.5KB of class names on every button: a transition per property with its own timing, a hover
+   delay that swaps the background under the wipe, the wipe layer with its states, and the disabled look. They read the
+   private custom properties the variants set (--btn-bg, --btn-fg, --btn-fill, --btn-fg-hover, --btn-border(-hover),
+   --btn-shadow(-hover), --btn-bw). Rules here are unlayered, so they win over the utilities on the same element.
+
+   The motion (the signature of the site): on hover or keyboard focus a pill of the fill colour slides in from the left
+   behind the label, a press squeezes the button. Hover applies only to devices that can hover, so a tap on a phone never
+   leaves a button stuck in its hover state. */
+
+.filled {
+  transition:
+    color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    scale var(--dur-fast) var(--ease-out),
+    background-color 0s linear;
+}
+
+/* The wipe: a pill of the hover colour that sits behind the label, out of sight on the left. It reaches over the border,
+   because a filled variant has none (--btn-bw is 0) and the outline's border is covered by the fill when it arrives. */
+.filled::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--btn-bw) * -1);
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: var(--btn-fill);
+  translate: -102% 0;
+  transition-property: transform, translate, scale, rotate;
+  transition-duration: var(--dur-slow);
+  transition-timing-function: var(--ease-out);
+}
+
+.filled:active {
+  scale: 0.97;
+}
+.filled:active::before,
+.filled:focus-visible::before {
+  translate: 0;
+}
+
+/* Keyboard focus looks like hover, and has the site's focus ring (reset.css). Once the wipe has all but arrived (it is ~99%
+   done at 300ms) the button's own background is swapped for the fill colour: without that the dark base colour sits under the
+   wipe and, where the rounded edge is anti-aliased, shows through as a faint dark outline around the pill. The swap is
+   instant and happens under the wipe, so nothing visibly changes. The last entry of transition-delay belongs to
+   background-color, the last entry of the transition list. */
+.filled:focus-visible {
+  color: var(--btn-fg-hover);
+  border-color: var(--btn-border-hover);
+  background-color: var(--btn-fill);
+  transition-delay: 0s, 0s, 0s, 0s, 300ms;
+}
+@media (hover: hover) {
+  .filled:hover {
+    color: var(--btn-fg-hover);
+    border-color: var(--btn-border-hover);
+    box-shadow: var(--btn-shadow-hover);
+    background-color: var(--btn-fill);
+    transition-delay: 0s, 0s, 0s, 0s, 300ms;
+  }
+  .filled:hover::before {
+    translate: 0;
+  }
+}
+
+/* Disabled (a `disabled` button, or `aria-disabled` on a link): muted, flat, no wipe. It comes after the rules above and the
+   variants' utilities, so it wins whatever the variant. */
+.filled:disabled,
+.filled[aria-disabled="true"] {
+  --btn-bw: 1px;
+  --btn-bg: var(--muted);
+  --btn-fg: var(--muted-foreground);
+  --btn-border: var(--border);
+  color: var(--btn-fg);
+  border-color: var(--btn-border);
+  background-color: var(--btn-bg);
+  box-shadow: none;
+}
+.filled:disabled::before,
+.filled[aria-disabled="true"]::before {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filled::before {
+    transition: none;
+  }
+  .filled:active {
+    scale: none;
+  }
+}

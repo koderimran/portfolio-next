@@ -8,9 +8,9 @@ const all = (dir: string) => (readdirSync(join(ROOT, dir), { recursive: true }) 
 const modules = all("src/components").filter((f) => f.endsWith(".module.css"));
 
 describe("Components in Tailwind", () => {
-  it("has a CSS module only where utilities can't write the CSS: Header, Footer, CtaBand, Reviews, Ambient and Reveal", () => {
+  it("has a CSS module only where utilities can't write the CSS: Header, Footer, CtaBand, Reviews, Ambient, Reveal and the filled Button", () => {
     expect(modules.map((f) => f.split("/").pop()).sort()).toEqual(
-      ["Ambient.module.css", "CtaBand.module.css", "Footer.module.css", "Header.module.css", "Reveal.module.css", "Reviews.module.css"],
+      ["Ambient.module.css", "CtaBand.module.css", "Footer.module.css", "Header.module.css", "Reveal.module.css", "Reviews.module.css", "button.module.css"],
     );
   });
 

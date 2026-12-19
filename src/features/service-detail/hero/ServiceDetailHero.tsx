@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { ArrowRight, BarChart3, Check, ChevronRight } from "lucide-react";
+import { BarChart3, Check, ChevronRight } from "lucide-react";
 import { SERVICE_PAGE_COPY as copy, type ServicePage } from "@/data/pages/service-pages";
 import type { Service } from "@/data/shared/services";
 import { AmbientGlow } from "@/components/ui/Ambient";
 import { Accent } from "@/components/ui/Accent";
 import { SERVICE_ICONS } from "@/features/service-detail/service-visuals";
+import { Button } from "@/components/ui/button";
 
 /** Hero of a service page: breadcrumb, heading, the two buttons, the highlights and the "at a glance" card. */
 export function ServiceDetailHero({ service, page }: { service: Service; page: ServicePage }) {
@@ -36,10 +37,10 @@ export function ServiceDetailHero({ service, page }: { service: Service; page: S
           </h1>
           <p className="animate-rise mt-4 text-lg text-muted-foreground md:max-w-xl" style={{ animationDelay: "180ms" }}>{service.short}</p>
           <div className="page-hero-actions animate-rise mt-6 flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center" style={{ animationDelay: "270ms" }}>
-            <Link href="/contact" className="btn btn-lg btn-signal w-full md:w-auto">
-              {copy.hero.primary} <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
-            </Link>
-            <a href="#included" className="btn btn-lg btn-outline w-full md:w-auto">{copy.hero.secondary}</a>
+            <Button href="/contact" variant="primary" size="lg" arrow="right" className="w-full md:w-auto">
+              {copy.hero.primary}
+            </Button>
+            <Button href="#included" variant="outline" size="lg" className="w-full md:w-auto">{copy.hero.secondary}</Button>
           </div>
           <ul className="animate-rise mt-7 grid max-w-md grid-cols-2 gap-x-6 gap-y-2.5 text-sm font-medium" style={{ animationDelay: "360ms" }}>
             {page.highlights.map((item) => (

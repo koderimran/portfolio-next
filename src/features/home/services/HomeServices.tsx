@@ -1,9 +1,9 @@
-import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Sparkles, Wallet, ShieldCheck } from "lucide-react";
+import { Sparkles, Wallet, ShieldCheck } from "lucide-react";
 import { SERVICES } from "@/data/shared/services";
 import { HOME } from "@/data/pages/home";
 import { servicePage } from "@/data/pages/service-pages";
 import { Reveal } from "@/components/ui/Reveal";
+import { Button } from "@/components/ui/button";
 
 const { serviceCard } = HOME;
 
@@ -39,15 +39,14 @@ export function HomeServices() {
                 </div>
               </div>
 
-
               {/* mt-auto pins the buttons to the bottom of the card; pt-6 keeps the usual gap above them. */}
               <div className="service-cta-row mt-auto pt-6">
-                <Link href={`/services/${service.slug}`} className="btn btn-lg btn-ink">
-                  {serviceCard.explore} <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
-                </Link>
-                <Link href="/contact" className="btn btn-lg btn-outline">
-                  {serviceCard.discuss} <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
-                </Link>
+                <Button href={`/services/${service.slug}`} variant="secondary" size="lg" arrow="up-right">
+                  {serviceCard.explore}
+                </Button>
+                <Button href="/contact" variant="outline" size="lg" arrow="right">
+                  {serviceCard.discuss}
+                </Button>
               </div>
             </div>
           </Reveal>

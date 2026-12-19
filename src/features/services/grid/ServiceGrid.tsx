@@ -8,6 +8,7 @@ import { SERVICES, SERVICE_PACKAGES } from "@/data/shared/services";
 import { SERVICE_PANEL } from "@/data/pages/services";
 import { Reveal } from "@/components/ui/Reveal";
 import { fill } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 const ICONS = [BarChart3, Megaphone, ShoppingBag, LayoutTemplate];
 const { packages: pkgCopy, compare: cmpCopy } = SERVICE_PANEL;
@@ -150,10 +151,10 @@ function ServicePackagePanel({ service, index }: { service: (typeof SERVICES)[nu
             </ul>
           </div>
           <div className="mt-5 grid gap-2 pt-4">
-            <button ref={compareButtonRef} type="button" onClick={() => setCompareOpen(true)} aria-haspopup="dialog" aria-expanded={compareOpen} className="btn btn-lg btn-outline w-full">{pkgCopy.compare} <ListChecks className="size-4" aria-hidden="true" /></button>
-            <Link href="/contact" className="btn btn-lg btn-ink w-full">
-              {pkgCopy.request} <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
-            </Link>
+            <Button ref={compareButtonRef} type="button" onClick={() => setCompareOpen(true)} aria-haspopup="dialog" aria-expanded={compareOpen} variant="outline" size="lg" className="w-full">{pkgCopy.compare} <ListChecks className="size-4" aria-hidden="true" /></Button>
+            <Button href="/contact" variant="secondary" size="lg" arrow="up-right" className="w-full">
+              {pkgCopy.request}
+            </Button>
           </div>
         </aside>
       </div>
@@ -201,8 +202,8 @@ function ServicePackagePanel({ service, index }: { service: (typeof SERVICES)[nu
               <p id={`compare-description-${service.slug}`} className="mt-3 text-xs leading-relaxed text-muted-foreground">{cmpCopy.note}</p>
             </div>
             <div className="flex shrink-0 flex-col-reverse gap-2 border-t bg-card px-5 py-4 sm:flex-row sm:justify-end sm:px-7">
-              <button type="button" onClick={() => setCompareOpen(false)} className="btn btn-sm btn-outline">{cmpCopy.closeButton} <X className="size-4" aria-hidden="true" /></button>
-              <Link href="/contact" className="btn btn-sm btn-ink">{cmpCopy.request} <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" /></Link>
+              <Button type="button" onClick={() => setCompareOpen(false)} variant="outline" size="sm">{cmpCopy.closeButton} <X className="size-4" aria-hidden="true" /></Button>
+              <Button href="/contact" variant="secondary" size="sm" arrow="up-right">{cmpCopy.request}</Button>
             </div>
           </section>
         </div>,

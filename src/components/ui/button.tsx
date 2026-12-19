@@ -14,7 +14,7 @@ import styles from "./button.module.css";
  *   <Button variant="outline" onClick={close}>Close</Button>
  *   <Button variant="ghost" size="icon" aria-label="Menu"><Menu /></Button>
  *
- * Variants: `primary` (the one main call to action on a screen), `secondary` (the everyday filled button), `outline`,
+ * Variants: `primary` (the one main call to action on a screen), `secondary` (the soft everyday button), `outline`,
  * `ghost` (no box until hover), `special` (the lime brand button), `destructive` and `link` (text only).
  * Sizes: `xs`, `sm`, `md` (default), `lg`, `xl`, the square `icon-sm`, `icon`, `icon-lg`, and `none` for a button that
  * brings its own padding and height.
@@ -55,7 +55,8 @@ const buttonCva = cva(SHELL, {
         FILLED,
         "[--btn-bw:0px] [--btn-bg:var(--btn-primary-bg)] [--btn-fg:var(--btn-primary-fg)] [--btn-fill:var(--btn-primary-fill)] [--btn-fg-hover:var(--btn-primary-fg-hover)] [--btn-shadow:var(--btn-primary-shadow)] [--btn-shadow-hover:var(--btn-primary-shadow-hover)]",
       ],
-      /* The everyday filled button: ink in the light theme, soft off-white in the dark theme; fills with lime. */
+      /* The soft everyday button, so it reads as second to `primary`: the `secondary` role (pale sage) in the light theme, off-white
+         in the dark theme; fills with lime. */
       secondary: [
         FILLED,
         "[--btn-bw:0px] [--btn-bg:var(--btn-secondary-bg)] [--btn-fg:var(--btn-secondary-fg)] [--btn-fill:var(--btn-secondary-fill)] [--btn-fg-hover:var(--btn-secondary-fg-hover)] [--btn-shadow:var(--btn-secondary-shadow)] [--btn-shadow-hover:var(--btn-secondary-shadow-hover)]",

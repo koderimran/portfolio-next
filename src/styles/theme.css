@@ -76,7 +76,8 @@
   --amb-grid: oklch(0.5 0.03 150 / 0.06);
   /* Buttons (components/ui/button.tsx). A filled variant is six values: the resting background (-bg) and text (-fg), the colour
      that wipes in on hover (-fill) with the text that goes with it (-fg-hover), and the resting and hover shadows. Dark
-     theme only lists what changes. `primary` is the one main call to action, `secondary` the everyday filled button,
+     theme only lists what changes. `primary` is the one main call to action (ink, lime in the dark theme), `secondary` the soft everyday button (the
+     `secondary` role in the light theme, off-white in the dark theme),
      `special` the lime brand button, `outline` adds its line. Ghost and link use roles directly (accent, foreground). */
   --btn-primary-bg: var(--ink);
   --btn-primary-fg: var(--ink-foreground);
@@ -84,8 +85,8 @@
   --btn-primary-fg-hover: var(--signal-foreground);
   --btn-primary-shadow: 0 10px 24px -16px oklch(0.20 0.03 255 / 0.4);
   --btn-primary-shadow-hover: 0 16px 30px -16px color-mix(in oklab, var(--signal) 70%, transparent);
-  --btn-secondary-bg: var(--ink);
-  --btn-secondary-fg: var(--ink-foreground);
+  --btn-secondary-bg: var(--secondary); /* the soft, tonal button: the `secondary` role, so it reads as second to `primary` */
+  --btn-secondary-fg: var(--secondary-foreground);
   --btn-secondary-fill: var(--signal);
   --btn-secondary-fg-hover: var(--signal-foreground);
   --btn-secondary-shadow: 0 10px 24px -16px oklch(0.20 0.03 255 / 0.4);

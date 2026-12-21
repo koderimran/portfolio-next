@@ -1,10 +1,11 @@
 import { PROCESS_COPY, type ProcessStep } from "@/data/shared/process";
+import { StepNumber } from "@/components/ui/StepNumber";
 
 /**
  * The numbered list of process steps. One markup for every place a process is shown: the service pages and the
  * package page use it alone, and `Process` (the home and Services pages) puts the service tabs above it. The steps
  * themselves are in src/data/shared/process.ts. A vertical line runs behind the number badges (the `before:` layer).
- * The badge keeps the shared `process-journey-number` class because the service pages use it for their own lists too.
+ * The number badge is the shared `StepNumber` component (components/ui/StepNumber.tsx); the service pages use it for their own lists too.
  */
 export function ProcessSteps({
   steps,
@@ -27,7 +28,7 @@ export function ProcessSteps({
           key={keyPrefix ? `${keyPrefix}-${step.title}` : step.title}
           className="relative grid grid-cols-[2.65rem_minmax(0,1fr)] items-start gap-x-[0.9rem] border-b border-border/52 py-[1.2rem] last:[border-bottom:0] sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-x-[clamp(1rem,2.2vw,1.8rem)] sm:py-6 [&>*]:min-w-0"
         >
-          <span className="process-journey-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+          <StepNumber number={index + 1} />
           <div className="min-w-0 pt-[0.15rem]">
             <h3 className="animate-[text-reveal-load_var(--dur-slow)_var(--ease-out)_both] font-display text-[clamp(1.08rem,1.8vw,1.35rem)] leading-[1.2] font-[750] tracking-[-0.035em] motion-reduce:animate-none motion-reduce:transition-none">{step.title}</h3>
             <p className="mt-[0.55rem] max-w-3xl text-[0.9rem] leading-[1.7] text-muted-foreground">{step.text}</p>

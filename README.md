@@ -41,12 +41,12 @@ A route file (`page.tsx`) holds only the page's metadata and JSON-LD and renders
 
 ```
 src/
-  app/            routes (page.tsx = metadata + JSON-LD + one feature), layout, 404, error, globals.css (the shared classes and the styles of the features; it imports src/styles)
+  app/            routes (page.tsx = metadata + JSON-LD + one feature), layout, 404, error, globals.css (the shared interaction utilities and the title and reveal motion; it imports src/styles)
   features/       one folder per page: <page>-page.tsx (the sections in order) and one folder per section that only this page uses
     home/  about/  contact/  portfolio/  services/  service-detail/  woocommerce-store/
   styles/         token.css (palette, fonts, radius, layout, motion), theme.css (light and dark roles), reset.css, typography.css, utilities.css
   components/
-    ui/           building blocks: button, Reveal, Ambient, Portrait, JsonLd, Accent, BundleVisuals
+    ui/           building blocks: button, Reveal, Ambient, Portrait, JsonLd, Accent, BundleVisuals, ServiceCard, StepNumber
                   (Tailwind utilities with the theme tokens; CSS that utilities can't write is in a CSS module beside the component, e.g. Ambient.module.css; button.tsx has variants and sizes, its tokens are in styles/theme.css)
     layout/       Header, Footer, ThemeProvider
     sections/     sections that two or more pages use: CtaBand, SectionIntro, SectionHead, Reviews, Faq, process/ (Process with the tabs, ProcessSteps the list)

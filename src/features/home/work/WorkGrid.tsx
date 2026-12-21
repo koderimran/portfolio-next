@@ -23,7 +23,7 @@ export function WorkGrid({ limit, featured = false }: { limit?: number; featured
               </div>
               <div className="flex flex-col justify-center p-6 sm:p-9 lg:p-11">
                 <div className="flex flex-wrap gap-2">
-                  {lead.services.map((service) => <span key={service} className="work-tag rounded-full px-3 py-1.5 text-[11px] font-semibold">{service}</span>)}
+                  {lead.services.map((service) => <span key={service} className="rounded-full bg-accent px-3 py-1.5 text-[11px] font-semibold text-accent-foreground dark:bg-accent/70">{service}</span>)}
                 </div>
                 <p className="eyebrow mt-7">{WORK_GRID.featuredKicker}</p>
                 <h3 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">{lead.name}</h3>

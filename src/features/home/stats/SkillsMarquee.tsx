@@ -20,6 +20,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { MarqueeIcon, MarqueeItem } from "@/data/pages/home";
+import styles from "./SkillsMarquee.module.css";
 
 /**
  * The picture for each `MarqueeIcon` key of the data (HOME.marquee in src/data/pages/home.ts). They are the site's usual
@@ -67,7 +68,7 @@ const keyOf = (item: MarqueeItem) => ("name" in item ? item.name : `${item.k} ${
  * A row of the tools and platforms Imran works with, and the figures that back them (HOME.marquee in
  * src/data/pages/home.ts), each with a small picture, drifting across the full width of its container. Every word is the
  * same size and fully sharp all the way to the two ends, where the row is simply cut off by the edge of the container:
- * there is no fade and no blur, and no button (the styles are `.skills-marquee` in globals.css, so the script only has
+ * there is no fade and no blur, and no button (the styles are in SkillsMarquee.module.css, so the script only has
  * to move the row).
  *
  * Moving: the row eases to a stop while the mouse is over it and eases back up to speed when the mouse leaves. A mouse
@@ -238,27 +239,27 @@ export function SkillsMarquee({ items, label }: { items: readonly MarqueeItem[];
 
   const copies = mode === "live" ? liveCopies : 1;
   return (
-    <div ref={windowRef} className="skills-marquee" data-mode={mode}>
-      <ul ref={trackRef} className="skills-marquee-track" aria-label={label}>
+    <div ref={windowRef} className={styles.marquee} data-mode={mode}>
+      <ul ref={trackRef} className={styles.track} aria-label={label}>
         {Array.from({ length: copies }, (_, copy) =>
           items.map((item) => {
             const Icon = ICONS[item.icon];
             return (
               <li
                 key={`${copy}-${keyOf(item)}`}
-                className={"name" in item ? "skills-marquee-word" : "skills-marquee-word skills-marquee-stat"}
+                className={styles.word}
                 aria-hidden={copy > 0 ? true : undefined}
               >
-                <span className="skills-marquee-icon service-icon-tile">
+                <span className={styles.icon}>
                   <Icon strokeWidth={1.9} aria-hidden="true" />
                 </span>
-                <span className="skills-marquee-label">
+                <span className={styles.label}>
                   {"name" in item ? (
                     item.name
                   ) : (
                     <>
-                      <span className="skills-marquee-figure accent-text">{item.k}</span>{" "}
-                      <span className="skills-marquee-caption">{item.v}</span>
+                      <span className={styles.figure}>{item.k}</span>{" "}
+                      <span className={styles.caption}>{item.v}</span>
                     </>
                   )}
                 </span>

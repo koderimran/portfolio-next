@@ -3,31 +3,33 @@ import { Accent } from "@/components/ui/Accent";
 import { AmbientGlow } from "@/components/ui/Ambient";
 import { Portrait } from "@/components/ui/Portrait";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import styles from "./HomeHero.module.css";
 
 const { hero } = HOME;
 
 /** The top of the home page: the portrait as a background, the greeting, the title, the intro and the two buttons. */
 export function HomeHero() {
   return (
-    <div className="hero-backdrop">
+    <div className={styles.backdrop}>
       <AmbientGlow soft />
-      <div className="hero-photo-stage container-page" aria-hidden="true">
-        <Portrait alt={hero.portraitAlt} className="hero-background-photo" />
+      <div className={cn(styles.stage, "container-page")} aria-hidden="true">
+        <Portrait alt={hero.portraitAlt} className={styles.photo} />
       </div>
-      <div className="container-page hero-location-stage">
-        <p className="hero-location">
-          <span className="hero-location-dot" aria-hidden="true" />
+      <div className={cn("container-page", styles.locationStage)}>
+        <p className={styles.location}>
+          <span className={styles.dot} aria-hidden="true" />
           <span className="sr-only">{hero.location.srPrefix}</span>{hero.location.label}
         </p>
       </div>
-      <div className="hero-photo-blend" aria-hidden="true" />
-      <div className="container-page hero-content">
-        <div className="hero-row">
-          <div className="hero-copy">
-            <p className="animate-rise mt-5 font-display text-4xl font-semibold leading-none tracking-[-0.04em] text-foreground sm:text-[2.75rem]" style={{ animationDelay: "45ms" }}>{hero.greeting.lead}<span className="name-gradient font-extrabold">{hero.greeting.name}</span></p>
-            <h1 className="hero-title title-settle mt-5 text-4xl font-bold leading-[1.05] tracking-tight lg:text-6xl">
-              <span className="hero-title-line">{hero.title.line1}</span>
-              <span className="hero-title-line">{hero.title.line2.lead}<Accent>{hero.title.line2.accent}</Accent></span>
+      <div className={styles.blend} aria-hidden="true" />
+      <div className={cn("container-page", styles.content)}>
+        <div className={styles.row}>
+          <div className={styles.copy}>
+            <p className="animate-rise mt-5 font-display text-4xl font-semibold leading-none tracking-[-0.04em] text-foreground sm:text-[2.75rem]" style={{ animationDelay: "45ms" }}>{hero.greeting.lead}<span className={cn(styles.nameGradient, "font-extrabold")}>{hero.greeting.name}</span></p>
+            <h1 className={cn(styles.title, "title-settle mt-5 text-4xl font-bold leading-[1.05] tracking-tight lg:text-6xl")}>
+              <span className={styles.titleLine}>{hero.title.line1}</span>
+              <span className={styles.titleLine}>{hero.title.line2.lead}<Accent>{hero.title.line2.accent}</Accent></span>
             </h1>
             <p className="animate-rise mt-6 max-w-xl text-lg text-muted-foreground" style={{ animationDelay: "180ms" }}>
               {hero.intro.map((part, i) => (typeof part === "string" ? part : <strong key={i} className="text-foreground">{part.strong}</strong>))}

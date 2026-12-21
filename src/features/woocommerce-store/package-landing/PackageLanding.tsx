@@ -16,6 +16,7 @@ import { Portrait } from "@/components/ui/Portrait";
 import { AdsVisual, AuditVisual, BundleHeroVisual, RedesignVisual, TrackingVisual } from "@/components/ui/BundleVisuals";
 import { Accent } from "@/components/ui/Accent";
 import { Button } from "@/components/ui/button";
+import { StepNumber } from "@/components/ui/StepNumber";
 
 const PART_ICONS = { redesign: LayoutTemplate, tracking: BarChart3, ads: Megaphone } as const;
 const PART_VISUALS = { redesign: RedesignVisual, tracking: TrackingVisual, ads: AdsVisual } as const;
@@ -38,7 +39,7 @@ export function PackageLanding({ bundle, copy, steps, showOffer = true }: { bund
   return (
     <>
       {/* Hero */}
-      <section className="bg-grid rule-b ambient-host">
+      <section className="bg-grid rule-b relative isolate overflow-hidden">
         <AmbientGlow />
         <div className="container-page grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:py-20">
           <div>
@@ -47,7 +48,7 @@ export function PackageLanding({ bundle, copy, steps, showOffer = true }: { bund
               {copy.hero.title.lead}<Accent>{copy.hero.title.accent}</Accent>
             </h1>
             <p className="animate-rise mt-4 text-lg text-muted-foreground md:max-w-xl" style={{ animationDelay: "180ms" }}>{bundle.summary}</p>
-            <div className="page-hero-actions animate-rise mt-6 flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center" style={{ animationDelay: "270ms" }}>
+            <div className="animate-rise mt-6 flex flex-col flex-wrap gap-3 max-md:*:min-w-0 md:flex-row md:items-center" style={{ animationDelay: "270ms" }}>
               <Button href="/contact" variant="primary" size="lg" arrow="right" className="w-full md:w-auto">
                 {offer.cta}
               </Button>
@@ -105,7 +106,7 @@ export function PackageLanding({ bundle, copy, steps, showOffer = true }: { bund
             const Icon = PROBLEM_ICONS[problem.key];
             return (
               <Reveal key={problem.title} as="article" delay={index * 85} className="hover-lift rounded-3xl border bg-card p-6 sm:p-8">
-                <span className="service-icon-tile grid size-12 place-items-center rounded-2xl border" aria-hidden="true">
+                <span className="grid size-12 place-items-center rounded-2xl border text-(--tile-fg) bg-(--tile-bg) border-(--tile-border)" aria-hidden="true">
                   <Icon className="size-6" strokeWidth={1.7} />
                 </span>
                 <h3 className="mt-5 font-display text-xl font-bold leading-tight tracking-tight">{problem.title}</h3>
@@ -139,15 +140,15 @@ export function PackageLanding({ bundle, copy, steps, showOffer = true }: { bund
                 <Reveal key={part.key} as="article" className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
                   <div className={flipped ? "lg:order-2" : undefined}>
                     <div className="flex flex-wrap items-center gap-3">
-                      <span className="service-icon-tile grid size-12 place-items-center rounded-2xl border" aria-hidden="true">
+                      <span className="grid size-12 place-items-center rounded-2xl border text-(--tile-fg) bg-(--tile-bg) border-(--tile-border)" aria-hidden="true">
                         <Icon className="size-6" strokeWidth={1.7} />
                       </span>
-                      <span className="service-chip inline-flex rounded-full border px-3 py-1.5 text-xs font-semibold">
+                      <span className="inline-flex rounded-full border px-3 py-1.5 text-xs font-semibold text-(--tag-fg) bg-(--tag-bg) border-(--tag-border)">
                         {copy.parts.part} {index + 1} {copy.parts.of} {bundle.parts.length}
                       </span>
                     </div>
                     <h3 className="mt-5 font-display text-3xl font-bold leading-tight tracking-tight md:text-4xl">{part.title}</h3>
-                    <p className="accent-text mt-2 font-serif text-xl italic">{part.tagline}</p>
+                    <p className="mt-2 font-serif text-xl italic text-emphasis">{part.tagline}</p>
                     <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{part.summary}</p>
                     <ul className="mt-6 space-y-3">
                       {part.items.map((item) => (
@@ -185,7 +186,7 @@ export function PackageLanding({ bundle, copy, steps, showOffer = true }: { bund
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {bundle.reasons.map((reason, index) => (
             <Reveal key={reason.title} as="article" delay={index * 85} className="rounded-3xl border bg-card p-6 sm:p-8">
-              <span className="process-journey-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <StepNumber number={index + 1} />
               <h3 className="mt-5 font-display text-xl font-bold leading-tight tracking-tight">{reason.title}</h3>
               <p className="mt-3 leading-relaxed text-muted-foreground">{reason.text}</p>
             </Reveal>
@@ -221,7 +222,7 @@ export function PackageLanding({ bundle, copy, steps, showOffer = true }: { bund
       </section>
 
       {/* Process */}
-      <section className="ambient-grid-host container-page pb-16 md:pb-24">
+      <section className="relative isolate overflow-y-clip container-page pb-16 md:pb-24">
         <AmbientGrid />
         <SectionHead eyebrow={copy.process.eyebrow} title={copy.process.title} />
         <ProcessSteps steps={steps} />
@@ -251,7 +252,7 @@ export function PackageLanding({ bundle, copy, steps, showOffer = true }: { bund
                 ))}
               </ul>
               <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-                <Button href="/contact" variant="special" size="lg" arrow="right" className="cta-band-button w-full text-center sm:w-auto">
+                <Button href="/contact" variant="special" size="lg" arrow="right" className="w-full text-center max-md:min-w-0 max-md:justify-center max-md:whitespace-normal md:w-auto">
                   {offer.cta}
                 </Button>
                 <p className="flex items-center gap-2 text-sm text-[oklch(0.82_0.012_150)]">
@@ -278,7 +279,7 @@ export function PackageLanding({ bundle, copy, steps, showOffer = true }: { bund
               const Icon = AUDIENCE_ICONS[audience.key];
               return (
                 <Reveal key={audience.title} as="article" delay={index * 85} className="hover-lift rounded-3xl border bg-card p-6 sm:p-8">
-                  <span className="service-icon-tile grid size-12 place-items-center rounded-2xl border" aria-hidden="true">
+                  <span className="grid size-12 place-items-center rounded-2xl border text-(--tile-fg) bg-(--tile-bg) border-(--tile-border)" aria-hidden="true">
                     <Icon className="size-6" strokeWidth={1.7} />
                   </span>
                   <h3 className="mt-5 font-display text-xl font-bold leading-tight tracking-tight">{audience.title}</h3>

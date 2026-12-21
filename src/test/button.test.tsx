@@ -112,7 +112,8 @@ describe("Button", () => {
     const globals = read("src/app/globals.css");
     expect(globals).not.toMatch(/@utility btn\b/);
     expect(globals).not.toMatch(/^\s*\.btn(?:-(?:ink|signal|outline|lg|sm|spinner))?[\s,:{]/m);
-    // The nudging arrow of the text links (`link-arrow`) still uses the shared .btn-arrow rules.
-    expect(globals).toContain(".btn-arrow");
+    // The nudging arrow of the text links is part of the `link-arrow` utility itself: no separate .btn-arrow classes.
+    expect(globals).not.toContain(".btn-arrow");
+    expect(globals).toMatch(/@utility link-arrow \{[\s\S]*&:hover > svg \{[^}]*translate\(2px, -2px\)/);
   });
 });

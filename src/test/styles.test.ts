@@ -132,12 +132,9 @@ describe("Styles folder", () => {
 
     expect(globals).not.toMatch(/^@theme/m);
     expect(globals).not.toContain("@custom-variant");
-    // Only two feature-local groups of values stay next to their feature: the ambient glows and the hero portrait mask.
-    const rootBlocks = [...globals.matchAll(/^:root(?:\.dark|:not\(\.dark\))? \{([^}]*)\}/gm)].map((m) => m[1]);
-    expect(rootBlocks.length).toBeGreaterThan(0);
-    for (const body of rootBlocks) {
-      for (const [, name] of body.matchAll(/^\s{2}(--[a-z0-9-]+):/gm)) expect(name, name).toMatch(/^--(amb-|hero-portrait-mask$)/);
-    }
+    // No custom property of its own: the themed ones are in theme.css, and the hero portrait mask is in HomeHero.module.css.
+    expect([...globals.matchAll(/^:root(?:\.dark|:not\(\.dark\))? \{([^}]*)\}/gm)]).toEqual([]);
+    expect(read("src/features/home/hero/HomeHero.module.css")).toContain("--hero-portrait-mask");
     expect(globals).not.toMatch(/^\s*--(dur|ease)-[a-z]+:/m);
     expect(globals).not.toContain("--rule-width:");
     expect(globals).not.toContain("--page-gutter:");

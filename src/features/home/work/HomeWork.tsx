@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 /** The Selected work section of the home page: the heading, a link to all work and the three featured projects. */
 export function HomeWork() {
   return (
-    <section className="home-section-divider bg-secondary/50">
+    <section className="section-divider bg-secondary dark:bg-transparent">
       <div className="container-page py-20">
         <SectionIntro
           eyebrow={HOME.work.eyebrow}

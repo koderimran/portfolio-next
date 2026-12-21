@@ -69,7 +69,7 @@ function Tick({ className = "" }: { className?: string }) {
 
 /** Soft panel behind a visual: the page grid on a tinted sage surface. */
 function Panel({ className = "", children }: { className?: string; children: ReactNode }) {
-  return <div className={`bg-grid relative overflow-hidden rounded-[1.75rem] border bg-secondary/60 ${className}`}>{children}</div>;
+  return <div className={`bg-grid relative overflow-hidden rounded-[1.75rem] border dark:bg-secondary/60 ${className}`}>{children}</div>;
 }
 
 /** Hero: the redesigned store with the tracking and the ads cards floating over it. */
@@ -98,7 +98,7 @@ export function BundleHeroVisual() {
 
       <div className="animate-bundle-float motion-reduce:animate-none absolute right-0 top-0 z-10 w-[48%] rounded-2xl border bg-card p-3 shadow-soft sm:p-3.5">
         <div className="flex items-center gap-2 text-xs font-bold">
-          <span className="service-icon-tile grid size-6 place-items-center rounded-lg border">
+          <span className="grid size-6 place-items-center rounded-lg border text-(--tile-fg) bg-(--tile-bg) border-(--tile-border)">
             <BarChart3 className="size-3.5" strokeWidth={1.8} />
           </span>
           Tracking
@@ -115,7 +115,7 @@ export function BundleHeroVisual() {
 
       <div className="animate-bundle-float-late motion-reduce:animate-none absolute bottom-0 left-0 z-10 w-[52%] rounded-2xl border bg-card p-3 shadow-soft sm:p-3.5">
         <div className="flex items-center gap-2 text-xs font-bold">
-          <span className="service-icon-tile grid size-6 place-items-center rounded-lg border">
+          <span className="grid size-6 place-items-center rounded-lg border text-(--tile-fg) bg-(--tile-bg) border-(--tile-border)">
             <Megaphone className="size-3.5" strokeWidth={1.8} />
           </span>
           Google Ads
@@ -218,7 +218,7 @@ export function AdsVisual() {
         <div className="mt-3 grid grid-cols-3 gap-2 sm:gap-3">
           {["Search", "Shopping", "Performance Max"].map((campaign, index) => (
             <div key={campaign} className="rounded-xl border bg-card p-2.5 shadow-soft sm:p-3">
-              <span className="service-icon-tile grid size-7 place-items-center rounded-lg border">
+              <span className="grid size-7 place-items-center rounded-lg border text-(--tile-fg) bg-(--tile-bg) border-(--tile-border)">
                 <Megaphone className="size-3.5" strokeWidth={1.8} />
               </span>
               <p className="mt-2.5 text-[11px] font-bold leading-tight sm:text-xs">{campaign}</p>

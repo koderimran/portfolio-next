@@ -6,7 +6,7 @@ import { Process } from "@/components/sections/process/Process";
 /** The process section of the home page: the heading and the steps with their service tabs. */
 export function HomeProcess() {
   return (
-    <section className="home-section-divider ambient-grid-host container-page py-20">
+    <section className="section-divider relative isolate overflow-y-clip container-page py-20">
       <AmbientGrid />
       <SectionIntro
         eyebrow={HOME.process.eyebrow}

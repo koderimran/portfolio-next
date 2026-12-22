@@ -22,10 +22,10 @@ export function ServiceDetailIncluded({ service }: { service: Service }) {
       <Reveal className="mt-10 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
           <div className="flex flex-wrap items-center gap-3">
-            <span className="service-icon-tile grid size-12 place-items-center rounded-2xl border" aria-hidden="true">
+            <span className="grid size-12 place-items-center rounded-2xl border text-(--tile-fg) bg-(--tile-bg) border-(--tile-border)" aria-hidden="true">
               <Icon className="size-6" strokeWidth={1.7} />
             </span>
-            <span className="service-chip inline-flex rounded-full border px-3 py-1.5 text-xs font-semibold">{service.deliverables.length} {copy.included.deliverables}</span>
+            <span className="inline-flex rounded-full border px-3 py-1.5 text-xs font-semibold text-(--tag-fg) bg-(--tag-bg) border-(--tag-border)">{service.deliverables.length} {copy.included.deliverables}</span>
           </div>
           <h3 className="mt-5 font-display text-3xl font-bold leading-tight tracking-tight md:text-4xl">{service.title}</h3>
           <ul className="mt-6 space-y-3">

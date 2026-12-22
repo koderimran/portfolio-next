@@ -7,6 +7,8 @@ import { HomeWork } from "@/features/home/work/HomeWork";
 import { HomeProcess } from "@/features/home/process/HomeProcess";
 import { HomeReviews } from "@/features/home/reviews/HomeReviews";
 import { HomeFaq } from "@/features/home/faq/HomeFaq";
+import { cn } from "@/lib/utils";
+import styles from "./home-page.module.css";
 
 /**
  * The home page, top to bottom. Sections only this page uses are in this folder; the ones other pages use too
@@ -16,14 +18,14 @@ export function HomePage() {
   return (
     <>
       {/* The hero and the stats strip share one section, so the line at the bottom of the section is under the strip. */}
-      <section className="home-section-divider overflow-x-clip">
+      <section className="section-divider overflow-x-clip">
         <HomeHero />
         <StatsStrip />
       </section>
       <HomeServicesSection />
       <HomePackage />
       <HomeWork />
-      <div className="home-proof-atmosphere">
+      <div className={cn("relative isolate", styles.proof)}>
         <HomeProcess />
         <HomeReviews />
         <HomeFaq />

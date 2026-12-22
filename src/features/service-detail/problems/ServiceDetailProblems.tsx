@@ -20,7 +20,7 @@ export function ServiceDetailProblems({ page }: { page: ServicePage }) {
             const ProblemIcon = PROBLEM_ICONS[index % PROBLEM_ICONS.length] ?? Target;
             return (
               <Reveal key={problem.title} as="article" delay={index * 85} className="hover-lift rounded-3xl border bg-card p-6 sm:p-8">
-                <span className="service-icon-tile grid size-12 place-items-center rounded-2xl border" aria-hidden="true">
+                <span className="grid size-12 place-items-center rounded-2xl border text-(--tile-fg) bg-(--tile-bg) border-(--tile-border)" aria-hidden="true">
                   <ProblemIcon className="size-6" strokeWidth={1.7} />
                 </span>
                 <h3 className="mt-5 font-display text-xl font-bold leading-tight tracking-tight">{problem.title}</h3>

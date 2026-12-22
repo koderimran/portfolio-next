@@ -1,0 +1,602 @@
+/* The home hero (HomeHero.tsx). Everything here is CSS that Tailwind cannot write with utilities: the stacked layers
+   (grid texture, portrait, blend, copy), the portrait mask, the fluid sizes per breakpoint, the size-container fit of the
+   two buttons and the live dot. The text spacing, the greeting and the paragraph styles that do fit utilities stay in
+   HomeHero.tsx. Colours come from the theme tokens (--hero-*, --foreground, --signal); the dark theme is
+   `:global(:root.dark)`.
+   The rules run in the order the cascade needs (base, then one block per breakpoint, narrowest range last), so keep
+   that order when you add one. */
+
+/* ===== Layers, back to front: grid texture and wash, portrait stage, location badge, hero copy ===== */
+
+/* Original portrait is an unframed background layer: no filters or retouching. */
+.backdrop {
+  /* One transparent cut-out for both themes. One mask per theme, used at every breakpoint (phones, tablet and desktop
+     alike): there is no breakpoint-specific override, so the portrait blends the same way at every width.
+     The photo is a head-and-shoulders cut-out with a black suit. A black edge that fades through partial opacity
+     reads as grey smoke on a light canvas, so the blend is one smooth round fade that only starts below the
+     shoulders: the face, hair and shoulders stay fully clear and the suit dissolves downwards and rounds off from
+     the shoulder tips. Light keeps ~85% of the frame clear, dark ~80%. Only the mask changes; the photo is never
+     filtered. The second layer (intersected, see mask-composite on .photo) only softens the last 5% at each side,
+     where the cropped box would otherwise leave a short vertical edge at the shoulder tips. */
+  --hero-portrait-mask: radial-gradient(ellipse 80% 64% at 50% 36%,
+    #000 0%, #000 76.0%,
+    rgb(0 0 0 / 0.957) 79.0%,
+    rgb(0 0 0 / 0.844) 82.0%,
+    rgb(0 0 0 / 0.684) 85.0%,
+    rgb(0 0 0 / 0.500) 88.0%,
+    rgb(0 0 0 / 0.316) 91.0%,
+    rgb(0 0 0 / 0.156) 94.0%,
+    rgb(0 0 0 / 0.043) 97.0%,
+    transparent 100.0%),
+    linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* Subtle grid texture under the hero content (photo layers sit above it). */
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-color: transparent;
+}
+:global(:root.dark) .backdrop {
+  --hero-portrait-mask: radial-gradient(ellipse 80% 64% at 50% 36%,
+    #000 0%, #000 68.0%,
+    rgb(0 0 0 / 0.957) 72.0%,
+    rgb(0 0 0 / 0.844) 76.0%,
+    rgb(0 0 0 / 0.684) 80.0%,
+    rgb(0 0 0 / 0.500) 84.0%,
+    rgb(0 0 0 / 0.316) 88.0%,
+    rgb(0 0 0 / 0.156) 92.0%,
+    rgb(0 0 0 / 0.043) 96.0%,
+    transparent 100.0%),
+    linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+.backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--hero-gradient);
+  pointer-events: none;
+}
+/* Let the page canvas carry the atmosphere continuously from the hero into the stats strip: the wash fades out at its
+   lower edge instead of ending as a hard band. */
+:global(:root.dark) .backdrop::before {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.photo {
+  /* Flush with the hero top and the page container's right edge. */
+  position: absolute;
+  top: 0;
+  right: var(--page-gutter);
+  width: 13rem;
+  height: 13rem;
+  /* The mask itself (--hero-portrait-mask, at the top of this file) is set further down; this makes its two layers
+     intersect. */
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  /* Fades in slowly on load. Opacity only: the photo never moves, so a refresh cannot make it
+     shake (the old slide-in from the right did exactly that), and its pixels are never
+     filtered or altered. */
+  animation: photo-fade var(--dur-fade) var(--ease-soft) both;
+}
+@keyframes photo-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.blend {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 18.4rem;
+  background: var(--hero-mobile-overlay);
+  pointer-events: none;
+}
+.content {
+  position: relative;
+  padding-top: 20rem;
+  padding-bottom: 13rem;
+}
+.row { display: contents; }
+.row > * { min-width: 0; }
+.copy { max-width: 36rem; }
+.copy h1 { letter-spacing: 0; }
+.copy .title { font-size: 1.75rem; }
+.titleLine { display: block; white-space: nowrap; }
+@media (min-width: 400px) {
+  .copy .title { font-size: 2.25rem; }
+}
+@media (min-width: 768px) {
+  /* Fills the hero from top to bottom without changing the source photo. */
+  .photo {
+    height: 100%;
+    width: auto;
+    max-width: 46%;
+  }
+  .blend {
+    inset: 0;
+    height: auto;
+    background: var(--hero-photo-overlay);
+  }
+  .content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 36rem;
+    padding-block: 3.5rem 13rem;
+  }
+  .row {
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+    width: 100%;
+  }
+  .copy { width: 48%; }
+}
+@media (min-width: 1024px) {
+  .copy .title { font-size: 3rem; }
+}
+@media (min-width: 1024px) {
+  .content { min-height: 39rem; padding-block: 4rem; }
+  .copy { width: 50%; }
+}
+@media (min-width: 1200px) {
+  .copy .title { font-size: 3.25rem; }
+}
+
+/* Light theme only: stronger copy contrast over the hero photo. */
+:global(:root:not(.dark)) .copy :global(.text-muted-foreground) {
+  color: color-mix(in oklab, var(--foreground) 78%, var(--background));
+}
+:global(:root:not(.dark)) .title {
+  text-shadow: 0 1px 14px color-mix(in oklab, var(--background) 85%, transparent);
+}
+
+/* ===== Phones, first pass (767px and below) ===== */
+@media (width < 768px) {
+  /* Home hero: scale the portrait with the viewport instead of keeping it fixed. */
+  .photo {
+    top: 0;
+    right: 50%;
+    width: clamp(8.5rem, 39vw, 14rem);
+    height: auto;
+    max-height: none;
+    aspect-ratio: 4 / 5;
+    transform: translateX(50%);
+    object-fit: cover;
+  }
+  .blend {
+    height: clamp(16rem, 66vw, 20rem);
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      color-mix(in oklab, var(--background) 12%, transparent) 48%,
+      var(--background) 100%
+    );
+  }
+  .content {
+    padding-top: clamp(16.5rem, 67vw, 20rem);
+    padding-bottom: 5.5rem;
+  }
+  .copy {
+    width: 100%;
+    max-width: 42rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .copy > p:first-child { margin-inline: auto; }
+  /* Phones: the copy is one centred column under the photo and uses the whole width, so every text size
+     follows the viewport on a straight line from 320px to 767px (and is held below 320px), instead of
+     sitting at a fixed size. The sizes are rem + vw, so a larger root font size still scales them.
+       title     23px at 320 -> 52px at 767 (same as on a wide desktop; 28px at 390 as before)
+       "Hi, I'm" 34px at 320 -> 44px at 767 (36px at 390 as before)
+       paragraph 16.5px at 320 -> 21px at 767
+       note      14px -> 16px, button label 15px -> 17px */
+  .copy {
+    --hero-body-fluid: calc(100vw - 320px);
+  }
+  .copy .title {
+    font-size: clamp(1.45rem, calc(1.45rem + 0.0644 * var(--hero-body-fluid)), 3.25rem);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  .copy > p:first-child { font-size: clamp(2.15rem, calc(2.15rem + 0.0212 * var(--hero-body-fluid)), 2.75rem); }
+  .copy > p:nth-of-type(2) { font-size: clamp(1.03125rem, calc(1.03125rem + 0.01007 * var(--hero-body-fluid)), 1.3125rem); }
+  .copy > p:last-child { font-size: clamp(0.875rem, calc(0.875rem + 0.0045 * var(--hero-body-fluid)), 1rem); }
+  .titleLine { white-space: normal; }
+  .copy > p:not(:first-child) { margin-inline: auto; }
+  /* Phones (photo on its own line above the copy): the two buttons are stacked, one above the other. */
+  .copy > div { width: 100%; flex-direction: column; }
+  .copy > div > a { width: 100%; }
+}
+@media (max-width: 380px) {
+  .content { padding-top: clamp(15.5rem, 68vw, 17rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo { animation: none; scroll-behavior: auto; }
+}
+
+/* ===== Location badge ===== */
+/* "Dhaka" in the bottom right corner of the hero, with a live dot that beeps twice and rests (a sonar double beep).
+   Only transform and opacity move, on a 0.5rem dot. */
+.content { z-index: 2; }
+.photo { z-index: 2; }
+.locationStage {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.location {
+  --beep: var(--hero-beep);
+  position: absolute;
+  right: var(--page-gutter);
+  bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.95rem 0.5rem 0.85rem;
+  border: 1px solid var(--hero-badge-border);
+  border-radius: 999px;
+  background: var(--hero-badge-glass);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: var(--hero-badge-shadow);
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+:global(:root.dark) .location { --beep: var(--signal); }
+.dot {
+  position: relative;
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--beep);
+  animation: dot-beat 2.4s ease-in-out infinite;
+}
+.dot::before,
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--beep);
+  opacity: 0;
+  animation: dot-ring 2.4s ease-out infinite;
+}
+/* The second ring starts a beat after the first: beep, beep, rest. */
+.dot::after { animation-delay: 0.34s; }
+@keyframes dot-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  38%, 100% { transform: scale(2.8); opacity: 0; }
+}
+@keyframes dot-beat {
+  0%, 14%, 100% { transform: scale(1); }
+  5%, 19% { transform: scale(1.25); }
+}
+@media (min-width: 768px) {
+  /* Light theme: the pill sits over the solid dark suit, so it needs a clean, nearly opaque face. */
+  :global(:root:not(.dark)) .location {
+    background: color-mix(in oklab, var(--card) 92%, transparent);
+  }
+}
+@media (width < 768px) {
+  /* On phones the hero copy is centred, so the badge is centred under it. */
+  .location {
+    right: auto;
+    left: 50%;
+    bottom: 1.25rem;
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* No movement: the dot keeps a still halo so it still reads as "live". */
+  .dot { animation: none; box-shadow: 0 0 0 0.2rem color-mix(in oklab, var(--beep) 28%, transparent); }
+  .dot::before,
+  .dot::after { display: none; }
+}
+
+/* ===== Small screens ===== */
+@media (width < 768px) {
+  .copy,
+  .copy .title {
+    max-width: 100%;
+  }
+  .copy > div > a {
+    min-width: 0;
+  }
+}
+/* Very narrow phones: keep controls tappable without squeezing text. */
+@media (max-width: 380px) {
+  .content {
+    padding-inline: var(--page-gutter);
+  }
+  .copy > div {
+    gap: 0.65rem;
+  }
+  .copy > div > a {
+    justify-content: center;
+    padding-inline: 1.1rem;
+  }
+}
+
+/* ===== Phones: the portrait is a square with a soft lower edge, the copy sits under it ===== */
+@media (width < 768px) {
+  .backdrop {
+    /* Scale the portrait stage with viewport width so the copy follows it naturally. A square, so the whole bust shows
+       and the fade starts at the shoulders at every width. */
+    --hero-mobile-photo-height: min(100vw, 34rem);
+  }
+
+  .photo {
+    left: 50%;
+    right: auto;
+    width: 100vw;
+    max-width: none;
+    height: var(--hero-mobile-photo-height);
+    transform: translateX(-50%);
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  /* Keep the image-to-copy transition gradual and use the active theme canvas color. */
+  .blend {
+    height: var(--hero-mobile-photo-height);
+    background: none;
+  }
+
+  .content {
+    padding-top: var(--hero-mobile-photo-height);
+    /* The gradient starts before the photo ends, so no hard seam forms between the portrait and the content surface.
+       Uses the active theme canvas color. */
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      transparent calc(var(--hero-mobile-photo-height) * 0.66),
+      color-mix(in oklab, var(--background) 12%, transparent) calc(var(--hero-mobile-photo-height) * 0.76),
+      color-mix(in oklab, var(--background) 48%, transparent) calc(var(--hero-mobile-photo-height) * 0.89),
+      var(--background) var(--hero-mobile-photo-height),
+      var(--background) 100%
+    );
+  }
+
+  /* Keep both mobile hero CTAs at the same rendered height; their label follows the viewport like the other hero text
+     (15px at 320px up to 17px at 767px). */
+  .copy > div > a {
+    height: 3.5rem;
+    min-height: 3.5rem;
+    box-sizing: border-box;
+    padding-block: 0;
+    font-size: clamp(0.9375rem, calc(0.9375rem + 0.0045 * var(--hero-body-fluid)), 1.0625rem);
+  }
+}
+
+/* The mask: the one round fade of the portrait, per theme (--hero-portrait-mask above), the same at every width. */
+.photo {
+  -webkit-mask-image: var(--hero-portrait-mask);
+  mask-image: var(--hero-portrait-mask);
+}
+/* On phones the portrait is a square (the same width as its height) so the whole bust shows. */
+@media (width < 768px) {
+  .photo {
+    width: var(--hero-mobile-photo-height);
+  }
+}
+
+/* ===== Home hero buttons, 768px and up: one row =====
+   (Below 768px, where the photo sits on its own line above the copy, the two buttons are stacked instead: see the
+   phones rules above.)
+   The row is a size container and the buttons size themselves from the room the row has, not from the viewport. With
+   384px or more (the pair at desktop size is 379px) they keep the desktop look: 15px text, 28px side padding, arrows.
+   In the narrow end of the tablet range (the copy column is about 350px) the arrows go first, so the label keeps its
+   full size and the 28px of air beside it; only below 331px (not reached by the tablet layout, but possible with a
+   large root font size) do the text and the padding shrink smoothly (down to 12px and 8px). So the pair never wraps,
+   clips or overflows. The sizes never grow past the rem sizes of the `lg` Button, so a larger root font size cannot
+   push the pair out of the row. */
+@media (min-width: 768px) {
+  .copy > div {
+    container-type: inline-size;
+    flex-wrap: nowrap;
+    gap: min(0.75rem, 12px);
+  }
+  .copy > div > a {
+    min-width: 0;
+    white-space: nowrap;
+    gap: min(0.5rem, 8px);
+    font-size: min(0.9375rem, clamp(12px, calc(2.479cqi + 6.9px), 15px));
+    padding-inline: calc(min(1.75rem, clamp(8px, calc(16.53cqi - 26.72px), 28px)) + 1px - var(--btn-bw));
+  }
+  /* The 16px icon at 15px text, scaled with the text. */
+  .copy > div > a > svg {
+    width: calc(16em / 15);
+    height: calc(16em / 15);
+  }
+  @container (width < 24rem) {
+    .copy > div > a > svg { display: none; }
+  }
+}
+
+/* ===== Tablet (768-1023px) =====
+   The hero is one composition that scales with the viewport and is exactly the desktop hero at 1024px (portrait 46%
+   of the width and 53.1% as tall, copy about 480px, title 48px). Nothing jumps at 1024px, and the portrait is never
+   cropped harder as the window narrows: it only gets smaller. The portrait box is sized by its aspect ratio and sits on
+   the bottom edge. The hero is as tall as the portrait or the copy, whichever is taller. */
+@media (min-width: 768px) and (width < 1024px) {
+  .content {
+    min-height: clamp(30rem, 53.1vw, 34rem);
+    padding-block: clamp(2.75rem, calc(2.75rem + 0.078 * (100vw - 768px)), 4rem);
+  }
+
+  .row {
+    align-items: center;
+    gap: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  /* 400px at 768px up to 480px at 1023px. The copy box may reach under the portrait box's empty left margin (the head
+     starts about a quarter of the way into the box), never under the head. */
+  .copy {
+    width: calc(25rem + 0.3137 * (100vw - 768px));
+    max-width: none;
+  }
+
+  /* 40px at 768px up to 48px at 1024px; "Hi, I'm" keeps the desktop ratio to the title. */
+  .copy .title {
+    font-size: calc(1rem + 3.125vw);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  .titleLine { white-space: normal; }
+  /* No top margin on the first line: the copy box is centred in the hero, and that 20px would sit inside the box with
+     nothing to match it below, pushing the visible text about 20px low. */
+  .copy > p:first-child {
+    margin-top: 0;
+    font-size: calc(0.77rem + 2.4vw);
+  }
+  .copy > p:nth-of-type(2) { font-size: 1rem; }
+
+  .photo {
+    top: auto;
+    bottom: 0;
+    width: 46%;
+    height: auto;
+    aspect-ratio: 471 / 544;
+    max-width: none;
+    max-height: none;
+  }
+}
+
+/* ===== Compact tablet (768-903px) =====
+   From 904px up the portrait fills the hero: 30rem tall, head about 33px below the top edge. Below 904px the hero used
+   to stay 30rem while the portrait kept shrinking with the width, so the head sank (33px to 99px at 768px) and got 16%
+   smaller, with an empty strip above it. Here the portrait is frozen at its 904px size and position, so the head never
+   moves, and the copy gives way instead: the column narrows (350px at 768px up to the 443px it has at 904px, always
+   clear of the head), the title scales down with the screen (36px up to 44px), the two buttons stay on one row (they
+   shrink to fit, see the buttons above), and the vertical rhythm is tightened so the copy still fits the 30rem hero
+   (taller copy would push the hero past the portrait and bring the empty strip back). */
+@media (min-width: 768px) and (width < 904px) {
+  .content {
+    min-height: 30rem;
+    padding-block: 2.25rem;
+  }
+
+  /* 30rem x 471/544: the exact box the portrait has at 904px. */
+  .photo {
+    width: calc(30rem * 471 / 544);
+    height: 30rem;
+  }
+
+  .copy {
+    width: calc(21.875rem + 0.683 * (100vw - 768px));
+    --hero-title-size: calc(2.25rem + 0.0607 * (100vw - 768px));
+  }
+  .copy .title {
+    font-size: var(--hero-title-size);
+    margin-top: 0.875rem;
+  }
+  /* "Hi, I'm" keeps the same ratio to the title as everywhere else (0.77). */
+  .copy > p:first-child { font-size: calc(var(--hero-title-size) * 0.77); }
+  .copy > p:nth-of-type(2) { margin-top: 1rem; }
+
+  /* The row stops 0.75rem short of the copy column, so at the narrow end the right button does not touch the left
+     shoulder tip (it only matters up to about 800px; wider, the buttons are narrower than the column). */
+  .copy > div { margin-top: 1.25rem; max-width: calc(100% - 0.75rem); }
+  .copy > p:last-child { margin-top: 1rem; }
+}
+
+/* ===== Desktop (1024px and up) ===== */
+@media (min-width: 1024px) {
+  .content {
+    min-height: clamp(34rem, calc(8.93vw + 28.29rem), 39rem);
+    padding-block: 4rem;
+  }
+
+  .backdrop { --hero-photo-max-h: 39rem; --hero-photo-max-w: 46%; }
+  .photo {
+    height: 100%;
+    max-height: var(--hero-photo-max-h);
+    max-width: var(--hero-photo-max-w);
+  }
+
+  .copy .title {
+    font-size: clamp(3rem, 4.34vw, 3.25rem);
+  }
+
+  /* No top margin on the first line (same as the tablet rule): the copy box is centred in the hero, so a 20px margin
+     inside it would push the visible text about 20px low. */
+  .copy > p:first-child {
+    margin-top: 0;
+    font-size: clamp(2.25rem, 3.6vw, 2.75rem);
+  }
+
+  .copy > p:nth-of-type(2) {
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
+  }
+}
+
+/* Dark theme: the blend between photo and canvas lives in the backdrop, so the portrait pixels stay untouched. */
+:global(:root.dark) .blend {
+  background: none;
+}
+
+/* ===== Dark theme: a soft green light behind the head =====
+   It separates black hair and suit from the dark canvas. It is CSS behind the photo, not an effect on it. */
+:global(:root.dark) .stage::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: var(--page-gutter);
+  width: 46%;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 55% at 50% 38%, var(--hero-portrait-glow), transparent 70%);
+}
+@media (width < 768px) {
+  :global(:root.dark) .stage::before {
+    top: 0;
+    bottom: auto;
+    right: auto;
+    left: 50%;
+    width: var(--hero-mobile-photo-height);
+    height: var(--hero-mobile-photo-height);
+    transform: translateX(-50%);
+  }
+}
+/* Tablet: the glow follows the portrait box (same width, same aspect ratio, same bottom edge). */
+@media (min-width: 768px) and (width < 1024px) {
+  :global(:root.dark) .stage::before {
+    top: auto;
+    bottom: 0;
+    width: 46%;
+    height: auto;
+    aspect-ratio: 471 / 544;
+  }
+}
+/* Compact tablet: the portrait box is frozen (see the rules above), so the glow is too. */
+@media (min-width: 768px) and (width < 904px) {
+  :global(:root.dark) .stage::before {
+    width: calc(30rem * 471 / 544);
+    height: 30rem;
+  }
+}
+
+/* ===== The name in the greeting: the brand's green gradient on the letters ===== */
+.nameGradient {
+  background-image: var(--name-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

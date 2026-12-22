@@ -50,9 +50,9 @@
 }
 /* The light surface needs a little more colour than the hero glows for the band to read as a gradient at all. */
 :global(:root:not(.dark)) .package {
-  --amb-glow-1: oklch(0.85 0.115 140 / 0.62);
-  --amb-glow-2: oklch(0.87 0.085 200 / 0.55);
-  --amb-glow-lime: oklch(0.9 0.16 128 / 0.42);
+  --amb-glow-1: var(--amb-package-glow-1);
+  --amb-glow-2: var(--amb-package-glow-2);
+  --amb-glow-lime: var(--amb-package-glow-lime);
 }
 .package .a {
   width: 64%; height: 150%; left: -10%; top: -25%;

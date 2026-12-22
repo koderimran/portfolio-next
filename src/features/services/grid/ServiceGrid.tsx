@@ -7,8 +7,10 @@ import { ArrowUpRight, BarChart3, Megaphone, ShoppingBag, LayoutTemplate, Check,
 import { SERVICES, SERVICE_PACKAGES } from "@/data/shared/services";
 import { SERVICE_PANEL } from "@/data/pages/services";
 import { Reveal } from "@/components/ui/Reveal";
-import { fill } from "@/lib/utils";
+import { ServiceCard } from "@/components/ui/ServiceCard";
+import { cn, fill } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import styles from "./ServiceGrid.module.css";
 
 const ICONS = [BarChart3, Megaphone, ShoppingBag, LayoutTemplate];
 const { packages: pkgCopy, compare: cmpCopy } = SERVICE_PANEL;
@@ -65,17 +67,17 @@ function ServicePackagePanel({ service, index }: { service: (typeof SERVICES)[nu
   }, [compareOpen]);
 
   return (
-    <Reveal id={`service-${service.slug}`} as="article" delay={index * 80} className={`home-service-card home-service-card--${index + 1} service-detail-section group relative isolate pt-8 scroll-mt-28 overflow-hidden bg-card`}>
+    <ServiceCard id={`service-${service.slug}`} delay={index * 80} className={cn(styles.panel, "group relative isolate pt-8 scroll-mt-28 overflow-hidden bg-card")}>
       <span className="pointer-events-none absolute right-6 top-5 z-0 select-none font-display text-[4.5rem] font-black leading-none tracking-[-0.09em] text-foreground/[0.055] sm:hidden" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-      <div className="service-detail-header px-6 pt-6 pb-3 md:px-9 md:pt-7 md:pb-4">
+      <div className="px-6 pt-6 pb-3 md:px-9 md:pt-7 md:pb-4">
         <div className="relative flex items-center gap-4 md:gap-5">
           <span className="pointer-events-none absolute right-0 top-1/2 z-0 hidden -translate-y-1/2 select-none font-display text-[4.5rem] font-black leading-none tracking-[-0.09em] text-foreground/[0.055] sm:block sm:text-[5.5rem]" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-          <div className="service-icon-tile hidden size-14 shrink-0 items-center justify-center rounded-2xl border shadow-sm sm:flex sm:size-16" aria-hidden="true">
+          <div className="hidden size-14 shrink-0 items-center justify-center rounded-2xl border shadow-sm sm:flex sm:size-16 text-(--tile-fg) bg-(--tile-bg) border-(--tile-border)" aria-hidden="true">
             <ServiceIcon className="size-7 sm:size-8" strokeWidth={1.7} />
           </div>
           <div className="min-w-0 flex-1">
             <p className="mb-1.5 text-xs font-medium text-muted-foreground">{SERVICE_PANEL.tagline}</p>
-            <h2 className="home-service-title text-reveal relative z-10 max-w-4xl font-display text-3xl font-bold leading-tight tracking-tight sm:pr-28 sm:text-4xl">{service.title}</h2>
+            <h2 className="text-reveal relative z-10 text-foreground max-w-4xl font-display text-3xl font-bold leading-tight tracking-tight sm:pr-28 sm:text-4xl">{service.title}</h2>
           </div>
         </div>
       </div>
@@ -85,7 +87,7 @@ function ServicePackagePanel({ service, index }: { service: (typeof SERVICES)[nu
           <h3 className="text-reveal text-2xl font-bold leading-tight md:max-w-2xl">{service.short}</h3>
           <p className="mt-4 leading-relaxed text-muted-foreground md:max-w-2xl">{service.answer}</p>
           <Link href={`/services/${service.slug}`} className="link-arrow mt-5 inline-flex font-semibold text-foreground underline underline-offset-4">
-            {SERVICE_PANEL.fullPage} <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
+            {SERVICE_PANEL.fullPage} <ArrowUpRight className="size-4" aria-hidden="true" />
           </Link>
 
           <div className="mt-7 space-y-6">
@@ -209,13 +211,13 @@ function ServicePackagePanel({ service, index }: { service: (typeof SERVICES)[nu
         </div>,
         document.body,
       )}
-    </Reveal>
+    </ServiceCard>
   );
 }
 
 export function ServiceGrid({ detailed = false }: { detailed?: boolean }) {
   if (detailed) {
-    return <div className="service-detail-list">{SERVICES.map((service, index) => <ServicePackagePanel key={service.slug} service={service} index={index} />)}</div>;
+    return <div className="grid grid-cols-[minmax(0,1fr)] gap-0">{SERVICES.map((service, index) => <ServicePackagePanel key={service.slug} service={service} index={index} />)}</div>;
   }
 
   return (
@@ -233,7 +235,7 @@ export function ServiceGrid({ detailed = false }: { detailed?: boolean }) {
             <ul className="mt-5 flex flex-wrap gap-2">
               {s.outcomes.map((outcome) => <li key={outcome} className="pill rounded-full px-3 py-1 text-xs font-semibold">{outcome}</li>)}
             </ul>
-            <Link href={`/services/${s.slug}`} className="link-arrow mt-6">{SERVICE_PANEL.card.explore} <ArrowUpRight className="btn-arrow-up size-4" /></Link>
+            <Link href={`/services/${s.slug}`} className="link-arrow mt-6">{SERVICE_PANEL.card.explore} <ArrowUpRight className="size-4" /></Link>
           </Reveal>
         );
       })}

@@ -24,25 +24,25 @@ export function ServiceDetailRelated({ service }: { service: Service }) {
           const OtherIcon = SERVICE_ICONS[other.slug] ?? BarChart3;
           return (
             <Reveal key={other.slug} as="article" delay={index * 85} className="hover-lift flex flex-col rounded-3xl border bg-card p-6">
-              <span className="service-icon-tile grid size-11 place-items-center rounded-2xl border" aria-hidden="true">
+              <span className="grid size-11 place-items-center rounded-2xl border text-(--tile-fg) bg-(--tile-bg) border-(--tile-border)" aria-hidden="true">
                 <OtherIcon className="size-5" strokeWidth={1.7} />
               </span>
               <h3 className="mt-4 font-display text-lg font-bold leading-tight tracking-tight">{other.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{other.short}</p>
               <Link href={`/services/${other.slug}`} className="link-arrow mt-auto pt-5 font-semibold text-foreground">
-                {copy.others.view} <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
+                {copy.others.view} <ArrowUpRight className="size-4" aria-hidden="true" />
               </Link>
             </Reveal>
           );
         })}
         <Reveal as="article" delay={others.length * 85} className="hover-lift flex flex-col rounded-3xl border bg-card p-6">
-          <span className="service-icon-tile grid size-11 place-items-center rounded-2xl border" aria-hidden="true">
+          <span className="grid size-11 place-items-center rounded-2xl border text-(--tile-fg) bg-(--tile-bg) border-(--tile-border)" aria-hidden="true">
             <ShoppingBag className="size-5" strokeWidth={1.7} />
           </span>
           <h3 className="mt-4 font-display text-lg font-bold leading-tight tracking-tight">{BUNDLE.name}</h3>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{copy.others.packageText}</p>
           <Link href={BUNDLE.path} className="link-arrow mt-auto pt-5 font-semibold text-foreground">
-            {copy.others.viewPackage} <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
+            {copy.others.viewPackage} <ArrowUpRight className="size-4" aria-hidden="true" />
           </Link>
         </Reveal>
       </div>

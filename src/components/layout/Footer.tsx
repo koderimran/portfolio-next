@@ -87,7 +87,7 @@ function BrandWords() {
 
 export function Footer() {
   return (
-    <footer className="ambient-host relative isolate overflow-hidden max-md:[overflow-wrap:anywhere]">
+    <footer className="relative isolate overflow-hidden max-md:[overflow-wrap:anywhere]">
       <AmbientGlow variant="package" />
 
       <div className="container-page pt-14 md:pt-16">

@@ -15,7 +15,7 @@ export function Faq({ items = FAQS }: { items?: readonly { q: string; a: string 
         <details key={f.q} className="group rule-b last:[border-bottom:0]">
           <summary className="group/q grid min-h-[4.9rem] cursor-pointer list-none grid-cols-[1.5rem_minmax(0,1fr)_2rem] items-center gap-[0.55rem] px-1 py-[1.15rem] min-[380px]:grid-cols-[1.8rem_minmax(0,1fr)_2.25rem] min-[380px]:gap-[0.65rem] sm:min-h-[5.5rem] sm:gap-4 md:grid-cols-[3.25rem_minmax(0,1fr)_2.5rem] [&::-webkit-details-marker]:hidden">
             <span
-              className="font-display text-[0.9rem] font-extrabold tracking-[-0.025em] text-muted-foreground transition-[color] motion-fast motion-reduce:transition-none not-group-open:group-hover/q:text-[color-mix(in_oklab,var(--signal)_72%,var(--foreground))] group-open:text-[oklch(0.42_0.07_145)] dark:group-open:text-[color-mix(in_oklab,var(--signal)_72%,var(--foreground))]"
+              className="font-display text-[0.9rem] font-extrabold tracking-[-0.025em] text-muted-foreground transition-[color] motion-fast motion-reduce:transition-none not-group-open:group-hover/q:text-[color-mix(in_oklab,var(--signal)_72%,var(--foreground))] group-open:text-(--pick-text) dark:group-open:text-[color-mix(in_oklab,var(--signal)_72%,var(--foreground))]"
               aria-hidden="true"
             >
               {String(index + 1).padStart(2, "0")}
@@ -24,7 +24,7 @@ export function Faq({ items = FAQS }: { items?: readonly { q: string; a: string 
               {f.q}
             </span>
             <span
-              className="grid size-8 place-items-center min-[380px]:size-9 justify-self-end rounded-full border border-border text-[1.35rem] leading-none text-muted-foreground transition-[rotate,color,background-color,border-color] motion-fast motion-reduce:transition-none group-open:rotate-45 group-open:border-[oklch(0.82_0.055_140)] group-open:bg-accent group-open:text-[oklch(0.29_0.045_150)] dark:group-open:border-signal dark:group-open:bg-signal dark:group-open:text-signal-foreground"
+              className="grid size-8 place-items-center min-[380px]:size-9 justify-self-end rounded-full border border-border text-[1.35rem] leading-none text-muted-foreground transition-[rotate,color,background-color,border-color] motion-fast motion-reduce:transition-none group-open:rotate-45 group-open:border-(--pick-border) group-open:bg-accent group-open:text-(--pick-fg) dark:group-open:border-signal dark:group-open:bg-signal dark:group-open:text-signal-foreground"
               aria-hidden="true"
             >
               +

@@ -1,0 +1,23 @@
+/* The home service cards (HomeServices.tsx): what utilities cannot say. The card surface itself is
+   components/ui/ServiceCard. */
+
+/* Service card actions: the two buttons share one row (two equal halves) for as long as both labels fit on one
+   line. As soon as one of them would have to wrap, the second button drops below the first and both go full
+   width (stacked). There are no breakpoints: the browser decides from the real label widths, so it stays right
+   whatever the card width, the font size or the wording.
+   How: each button may not be narrower than its own label (min-width: max-content), so the flex line breaks
+   exactly when the two labels no longer fit side by side; flex: 1 1 0 makes them equal halves while they do.
+   The row is a size container so that a card narrower than 16rem (a label wider than the card, only possible
+   with a huge root font size) falls back to plain stacked full-width buttons whose label may wrap. */
+.cta { display: flex; flex-wrap: wrap; gap: 0.75rem; container-type: inline-size; }
+.cta > a { flex: 1 1 100%; }
+@container (width >= 16rem) {
+  .cta > a { flex: 1 1 0; min-width: max-content; max-width: 100%; }
+}
+
+/* "Who it's for": a pale sage box in the light theme, the lime tint in the dark theme. */
+.audience {
+  background: var(--audience-bg);
+  border-color: var(--audience-border);
+}
+.audienceLabel { color: var(--audience-label); }

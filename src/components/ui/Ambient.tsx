@@ -5,8 +5,9 @@ const LAYER = "pointer-events-none absolute inset-0 -z-1";
 
 /**
  * Slow, decorative background motion. The layers are aria-hidden and ignore pointer events.
- * Put them inside a host that has `ambient-host` (or an element that already isolates); the glow and grid
- * rules, the phone limits and the reduced-motion limits are in Ambient.module.css.
+ * Put them inside a host that is `relative isolate` and clips its overflow (`overflow-hidden`, or `overflow-y-clip` for
+ * the full-bleed grid), so the layer can sit behind the content. The glow and grid rules, the phone limits and the
+ * reduced-motion limits are in Ambient.module.css.
  */
 
 /**

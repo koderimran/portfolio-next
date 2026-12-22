@@ -8,9 +8,9 @@ const all = (dir: string) => (readdirSync(join(ROOT, dir), { recursive: true }) 
 const modules = all("src/components").filter((f) => f.endsWith(".module.css"));
 
 describe("Components in Tailwind", () => {
-  it("has a CSS module only where utilities can't write the CSS: Header, Footer, CtaBand, Reviews, Ambient, Reveal and the filled Button", () => {
+  it("has a CSS module only where utilities can't write the CSS: Header, Footer, CtaBand, Reviews, Ambient, Reveal, the filled Button, the service card and the step number", () => {
     expect(modules.map((f) => f.split("/").pop()).sort()).toEqual(
-      ["Ambient.module.css", "CtaBand.module.css", "Footer.module.css", "Header.module.css", "Reveal.module.css", "Reviews.module.css", "button.module.css"],
+      ["Ambient.module.css", "CtaBand.module.css", "Footer.module.css", "Header.module.css", "Reveal.module.css", "Reviews.module.css", "ServiceCard.module.css", "StepNumber.module.css", "button.module.css"],
     );
   });
 
@@ -47,12 +47,10 @@ describe("Components in Tailwind", () => {
       "faq-numbered", "section-intro", "process-showcase", "process-service-tab", "process-step-title", "testimonial-marquee",
       "review-avatar", "review-stars", "accent-text-soft", "site-header", "nav-link", "menu-item", "theme-toggle", "theme-icon",
       "brand-logo", "header-book-call", "hero-audit-icon", "footer-brand", "footer-link", "footer-row", "footer-icon",
-      "ambient-glow", "bundle-float",
+      "ambient-glow", "bundle-float", "ambient-host", "ambient-grid-host", "process-journey-number", "service-icon-tile",
     ];
     for (const name of gone) expect(globals, name).not.toContain(`.${name}`);
-    // The hosts of the ambient layers and the reveal markers stay: features use them.
-    expect(globals).toContain(".ambient-host");
-    expect(globals).toContain(".ambient-grid-host");
+    // The host of an ambient layer is plain Tailwind (`relative isolate overflow-hidden`), not a global class.
   });
 
   it("sets the hidden state of Reveal only under `.js`, and stops it with reduced motion", () => {

@@ -1,5 +1,6 @@
 /* Themes: which token plays which role, in the light theme (`:root`) and the dark theme (`:root.dark`).
-   The colours come from the palette in token.css, so a colour is changed once, there. The `dark` class on <html> is set by
+   The colours come from the palette in token.css, so a colour is changed once, there: no colour number is written in
+   this file, a colour is a swatch (`var(--lime-300)`) or a swatch with another opacity (`oklch(from var(--lime-300) l c h / 0.16)`). The `dark` class on <html> is set by
    layout/ThemeProvider. A new theme is one more block here that sets the same names.
    Components never use the palette directly: they use the roles (`bg-card`, `text-muted-foreground`, `var(--rule)`, ...). */
 
@@ -70,10 +71,22 @@
   /* Ambient background motion (components/ui/Ambient): how far the glows travel (light surfaces move less, so white never
      looks dirty), the three glow colours and the grid line. */
   --amb-k: 0.75;
-  --amb-glow-1: oklch(0.88 0.09 140 / 0.5);
-  --amb-glow-2: oklch(0.9 0.06 215 / 0.42);
-  --amb-glow-lime: oklch(0.9 0.15 128 / 0.26);
-  --amb-grid: oklch(0.5 0.03 150 / 0.06);
+  --amb-glow-1: oklch(from var(--sage-88) l c h / 0.5);
+  --amb-glow-2: oklch(from var(--sky-90) l c h / 0.42);
+  --amb-glow-lime: oklch(from var(--lime-90) l c h / 0.26);
+  --amb-grid: oklch(from var(--forest-50b) l c h / 0.06);
+  /* Sage accent surfaces of the pages, each as text, fill and outline: the icon tile (`text-(--tile-fg) bg-(--tile-bg)
+     border-(--tile-border)`), the small service tag (`--tag-*`) and the step number (`--step-*`, components/ui/StepNumber).
+     Their colours are swatches of token.css; the dark theme only lists what changes. */
+  --tile-fg: var(--forest-48);
+  --tile-bg: oklch(from var(--lime-78b) l c h / 0.1);
+  --tile-border: var(--sage-86);
+  --tag-fg: var(--forest-34b);
+  --tag-bg: var(--sage-95b);
+  --tag-border: var(--sage-86);
+  --step-fg: var(--forest-34b);
+  --step-bg: var(--card);
+  --step-border: var(--sage-85);
   /* Buttons (components/ui/button.tsx). A filled variant is six values: the resting background (-bg) and text (-fg), the colour
      that wipes in on hover (-fill) with the text that goes with it (-fg-hover), and the resting and hover shadows. Dark
      theme only lists what changes. `primary` is the one main call to action (ink, lime in the dark theme), `secondary` the soft everyday button (the
@@ -83,63 +96,63 @@
   --btn-primary-fg: var(--ink-foreground);
   --btn-primary-fill: var(--signal);
   --btn-primary-fg-hover: var(--signal-foreground);
-  --btn-primary-shadow: 0 10px 24px -16px oklch(0.20 0.03 255 / 0.4);
+  --btn-primary-shadow: 0 10px 24px -16px oklch(from var(--ink-900) l c h / 0.4);
   --btn-primary-shadow-hover: 0 16px 30px -16px color-mix(in oklab, var(--signal) 70%, transparent);
   --btn-secondary-bg: var(--secondary); /* the soft, tonal button: the `secondary` role, so it reads as second to `primary` */
   --btn-secondary-fg: var(--secondary-foreground);
   --btn-secondary-fill: var(--signal);
   --btn-secondary-fg-hover: var(--signal-foreground);
-  --btn-secondary-shadow: 0 10px 24px -16px oklch(0.20 0.03 255 / 0.4);
+  --btn-secondary-shadow: 0 10px 24px -16px oklch(from var(--ink-900) l c h / 0.4);
   --btn-secondary-shadow-hover: 0 16px 30px -16px color-mix(in oklab, var(--signal) 70%, transparent);
   --btn-outline-bg: var(--card);
   --btn-outline-fg: var(--foreground);
-  --btn-outline-line: oklch(0.74 0.02 145); /* ~2:1 on the card, so the button reads without hover */
+  --btn-outline-line: var(--moss-74); /* ~2:1 on the card, so the button reads without hover */
   --btn-outline-line-hover: var(--foreground);
   --btn-outline-fill: var(--muted);
   --btn-outline-fg-hover: var(--foreground);
   --btn-outline-shadow-hover: 0 14px 28px -20px color-mix(in oklab, var(--ink) 55%, transparent);
   --btn-special-bg: var(--signal);
   --btn-special-fg: var(--signal-foreground);
-  --btn-special-fill: oklch(0.97 0.03 128);
+  --btn-special-fill: var(--sage-97d);
   --btn-special-fg-hover: var(--signal-foreground);
   --btn-special-shadow: 0 12px 28px -16px color-mix(in oklab, var(--signal) 55%, transparent);
-  --btn-special-shadow-hover: 0 16px 34px -16px oklch(0.97 0.03 128 / 0.45);
+  --btn-special-shadow-hover: 0 16px 34px -16px oklch(from var(--sage-97d) l c h / 0.45);
   --btn-destructive-bg: var(--destructive);
   --btn-destructive-fg: var(--destructive-foreground);
   --btn-destructive-fill: color-mix(in oklab, var(--destructive) 78%, var(--foreground));
   --btn-destructive-fg-hover: var(--destructive-foreground);
   --btn-destructive-shadow: 0 10px 24px -16px color-mix(in oklab, var(--destructive) 55%, transparent);
   --btn-destructive-shadow-hover: 0 16px 30px -16px color-mix(in oklab, var(--destructive) 65%, transparent);
-  --shadow-soft: 0 20px 50px -28px oklch(0.22 0.025 255 / 0.22);
-  --grid-line: oklch(0.30 0.025 150 / 0.045);
+  --shadow-soft: 0 20px 50px -28px oklch(from var(--ink-850) l c h / 0.22);
+  --grid-line: oklch(from var(--night-30) l c h / 0.045);
   --outer: var(--background);
   --gradient-page: linear-gradient(160deg,
-    oklch(0.99 0.008 130) 0%,
-    oklch(0.985 0.006 130) 52%,
-    oklch(0.978 0.009 155) 100%);
+    var(--sage-99) 0%,
+    var(--sage-100) 52%,
+    var(--sage-98b) 100%);
   /* Light theme: the sticky header is fully opaque. At 88-91% it let whatever scrolled under it (the dark
      portrait, black buttons, dark headings) show through as a faint grey smudge over the menu. */
   --header-background: var(--background);
   --header-scrolled-background: var(--background);
   --header-scrolled-border: var(--rule);
-  --shadow-header: 0 8px 24px -14px oklch(0.22 0.025 255 / 0.22);
+  --shadow-header: 0 8px 24px -14px oklch(from var(--ink-850) l c h / 0.22);
   /* Hero uses the same neutral canvas; only a quiet sage wash supports the portrait. */
   --hero-surface: var(--background);
   --hero-gradient:
     radial-gradient(ellipse 64% 78% at 58% 45%,
-      oklch(0.955 0.018 155 / 0.55) 0%,
-      oklch(0.972 0.012 155 / 0.22) 48%,
+      oklch(from var(--sage-96c) l c h / 0.55) 0%,
+      oklch(from var(--sage-97) l c h / 0.22) 48%,
       transparent 100%),
     radial-gradient(ellipse 68% 82% at 100% 0%,
-      oklch(0.975 0.018 135 / 0.58) 0%,
+      oklch(from var(--sage-98f) l c h / 0.58) 0%,
       transparent 75%),
     linear-gradient(110deg,
-      oklch(0.99 0.008 130) 0%,
-      oklch(0.985 0.006 140) 52%,
-      oklch(0.975 0.01 175) 100%);
+      var(--sage-99) 0%,
+      var(--sage-98) 52%,
+      var(--sage-98e) 100%);
   /* Signal-colour glow in the top-left corner, deep enough to read as a tint. */
   --hero-corner-glow: radial-gradient(ellipse 60% 75% at 0% 0%,
-    oklch(0.90 0.17 128 / 0.12) 0%,
+    oklch(from var(--lime-300) l c h / 0.12) 0%,
     transparent 100%);
   /* Light theme: a wash from the copy side keeps the heading and buttons readable over the photo. */
   --hero-photo-overlay:
@@ -152,6 +165,94 @@
   --hero-badge-glass: color-mix(in oklab, var(--card) 48%, transparent);
   --hero-badge-border: color-mix(in oklab, var(--card) 75%, var(--border));
   --hero-badge-shadow: 0 8px 24px -12px color-mix(in oklab, var(--foreground) 28%, transparent);
+
+  /* ===== Component colours =====
+     Every colour a component used to write as numbers has a name here, and each number is a swatch of token.css
+     (`oklch(from var(--lime-300) l c h / 0.16)` is that swatch with a different opacity). A component reads the name
+     (`text-(--deep-fg)`, `var(--cta-accent)`), never a number. The dark theme only lists what changes. */
+
+  /* Brand colours that are the same in both themes: the lime of the offer band, the pills and the quote marks with the ink
+     on it, and the deep green card (the package offer card; the closing band wears it in the dark theme). */
+  --brand-lime: var(--lime-300);
+  --brand-lime-ink: var(--ink-910);
+  --brand-lime-note: var(--forest-30b);
+  --deep-bg: var(--night-24b);
+  --deep-border: oklch(from var(--night-34) l c h / 0.45);
+  --deep-shadow: 0 24px 60px -38px oklch(from var(--night-18c) l c h / 0.55);
+  --deep-glow-lime: oklch(from var(--lime-300) l c h / 0.16);
+  --deep-glow-sky: oklch(from var(--sky-62) l c h / 0.12);
+  --deep-glows:
+    radial-gradient(ellipse 75% 120% at 0% 0%, var(--deep-glow-lime), transparent 68%),
+    radial-gradient(ellipse 65% 100% at 100% 100%, var(--deep-glow-sky), transparent 72%);
+  --deep-background: var(--deep-glows), var(--deep-bg);
+  --deep-fg: var(--cream-100);
+  --deep-fg-soft: var(--cream-94);
+  --deep-fg-muted: var(--sage-82);
+  /* The sage "selected" look of the process tabs and the FAQ (the dark theme uses the signal lime there). */
+  --pick-fg: var(--forest-29);
+  --pick-text: var(--forest-42);
+  --pick-border: var(--sage-82b);
+  --pick-border-hover: var(--sage-80b);
+  --pick-bg-hover: var(--sage-97c);
+  --pick-shadow: oklch(from var(--forest-35) l c h / 0.35);
+  --pick-line: var(--moss-78);
+  /* Review cards: stars, the coloured word in the heading, the letter in the avatar, the card shadow. */
+  --review-stars: var(--forest-43);
+  --review-accent: var(--forest-48b);
+  --review-avatar-fg: var(--forest-30c);
+  --review-shadow: oklch(from var(--forest-25) l c h / 0.25);
+  --paper-shadow: 0 14px 38px -30px oklch(from var(--ink-850) l c h / 0.28);
+  /* Selected work cards: the shadow they grow on hover. */
+  --work-shadow: oklch(from var(--black-00) l c h / 0.28);
+  --work-shadow-lg: oklch(from var(--black-00) l c h / 0.32);
+  /* The little phone-style card in the package visuals (BundleVisuals): a light card in both themes. */
+  --mock-bg: var(--cream-98);
+  --mock-fg: var(--ink-850);
+  --mock-shadow: oklch(from var(--night-10) l c h / 0.7);
+  --mock-line: var(--sage-90);
+  --mock-tile-bg: var(--lime-100);
+  --mock-tile-fg: var(--forest-800);
+  --mock-skeleton: var(--sage-92);
+  /* Home page: the sage box "Who it is for" on a service card, the soft wash behind Process, Reviews and FAQ, the service card
+     surface, the name in the hero greeting, the live dot and the portrait glow of the hero, and the stronger glows of the
+     package band. */
+  --audience-bg: var(--sage-96);
+  --audience-border: var(--sage-89);
+  --audience-label: var(--forest-39);
+  --proof-wash: linear-gradient(180deg, var(--sage-98c) 0%, var(--background) 46%, var(--sage-98d) 100%);
+  --service-card-background: linear-gradient(145deg, color-mix(in oklab, var(--card) 96%, var(--secondary)) 0%, var(--card) 72%);
+  --service-card-border: var(--border);
+  --service-card-shadow: var(--paper-shadow);
+  --name-gradient: linear-gradient(to right, var(--forest-46), var(--lime-54), var(--forest-42c));
+  --hero-beep: var(--lime-60);
+  --hero-portrait-glow: oklch(from var(--forest-45b) l c h / 0.5);
+  --amb-package-glow-1: oklch(from var(--sage-85c) l c h / 0.62);
+  --amb-package-glow-2: oklch(from var(--sky-87) l c h / 0.55);
+  --amb-package-glow-lime: oklch(from var(--lime-90b) l c h / 0.42);
+  /* Closing call-to-action band (CtaBand): text, accent, rings, the line along the top, the divider, the halo of the button
+     and the card itself. */
+  --cta-fg: var(--foreground);
+  --cta-strong: var(--foreground);
+  --cta-muted: var(--muted-foreground);
+  --cta-accent: var(--forest-650);
+  --cta-ring: oklch(from var(--forest-45) l c h / 0.16);
+  --cta-edge: oklch(from var(--lime-80) l c h / 0.85);
+  --cta-divider: oklch(from var(--forest-50c) l c h / 0.24);
+  --cta-halo: oklch(from var(--forest-42b) l c h / 0.5);
+  --cta-border: var(--sage-87);
+  --cta-background:
+    radial-gradient(ellipse 75% 120% at 0% 0%, oklch(from var(--lime-300) l c h / 0.22), transparent 68%),
+    radial-gradient(ellipse 65% 100% at 100% 100%, oklch(from var(--sky-82) l c h / 0.2), transparent 72%),
+    linear-gradient(135deg, var(--card), var(--sage-95));
+  --cta-shadow: var(--shadow-soft);
+  /* The footer's brand name (Footer): the two words, each as a bottom, a middle and a top (transparent) stop, and the ruler. */
+  --fb-a-bottom: var(--night-17b);
+  --fb-a-mid: var(--forest-36);
+  --fb-a-top: oklch(from var(--moss-55) l c h / 0.14);
+  --fb-b-bottom: var(--forest-48c);
+  --fb-b-mid: var(--lime-76);
+  --fb-b-top: oklch(from var(--lime-86) l c h / 0.14);
+  --fb-axis: oklch(from var(--forest-30) l c h / 0.3);
 }
 
 :root.dark {
@@ -181,21 +282,28 @@
   --signal-foreground: var(--ink-920);
   --emphasis: var(--signal);
   --amb-k: 1;
-  --amb-glow-1: oklch(0.34 0.075 142 / 0.55);
-  --amb-glow-2: oklch(0.36 0.08 220 / 0.6);
-  --amb-glow-lime: oklch(0.88 0.19 128 / 0.22);
-  --amb-grid: oklch(0.85 0.05 130 / 0.09);
+  --amb-glow-1: oklch(from var(--forest-34c) l c h / 0.55);
+  --amb-glow-2: oklch(from var(--sky-36) l c h / 0.6);
+  --amb-glow-lime: oklch(from var(--lime-400) l c h / 0.22);
+  --amb-grid: oklch(from var(--sage-85b) l c h / 0.09);
+  --tile-fg: var(--lime-84);
+  --tile-border: oklch(from var(--lime-78b) l c h / 0.35);
+  --tag-fg: var(--foreground);
+  --tag-bg: oklch(from var(--lime-78b) l c h / 0.1);
+  --tag-border: oklch(from var(--lime-78b) l c h / 0.35);
+  --step-fg: var(--foreground);
+  --step-border: color-mix(in oklab, var(--signal) 42%, var(--border));
   --btn-primary-bg: var(--signal);
   --btn-primary-fg: var(--signal-foreground);
-  --btn-primary-fill: oklch(0.96 0.006 95);
-  --btn-primary-fg-hover: oklch(0.18 0.012 160);
+  --btn-primary-fill: var(--cream-96);
+  --btn-primary-fg-hover: var(--night-18b);
   --btn-primary-shadow: 0 12px 28px -16px color-mix(in oklab, var(--signal) 70%, transparent);
-  --btn-primary-shadow-hover: 0 16px 34px -16px oklch(0.96 0.006 95 / 0.4);
-  --btn-secondary-bg: oklch(0.94 0.008 120);
-  --btn-secondary-fg: oklch(0.18 0.012 160);
-  --btn-secondary-shadow: 0 12px 28px -18px oklch(0.02 0.01 160 / 0.8);
+  --btn-primary-shadow-hover: 0 16px 34px -16px oklch(from var(--cream-96) l c h / 0.4);
+  --btn-secondary-bg: var(--sage-94);
+  --btn-secondary-fg: var(--night-18b);
+  --btn-secondary-shadow: 0 12px 28px -18px oklch(from var(--night-02) l c h / 0.8);
   --btn-secondary-shadow-hover: 0 16px 34px -16px color-mix(in oklab, var(--signal) 55%, transparent);
-  --btn-outline-line: oklch(0.50 0.02 160);
+  --btn-outline-line: var(--forest-50);
   /* The lime button is lime in both themes; in the dark theme it hovers like `primary` (that is how the old
      `cta-band-button` rendered there). Give these four their own values to change that. */
   --btn-special-fill: var(--btn-primary-fill);
@@ -204,21 +312,21 @@
   --btn-special-shadow-hover: var(--btn-primary-shadow-hover);
   --outer: var(--background);
   --gradient-page:
-    radial-gradient(ellipse 82rem 54rem at 5% 0%, oklch(0.34 0.075 142 / 0.17) 0%, transparent 68%),
-    radial-gradient(ellipse 76rem 58rem at 100% 18%, oklch(0.31 0.065 220 / 0.16) 0%, transparent 70%),
-    radial-gradient(ellipse 90rem 60rem at 48% 72%, oklch(0.28 0.045 175 / 0.12) 0%, transparent 72%),
-    linear-gradient(155deg, oklch(0.205 0.026 155) 0%, oklch(0.17 0.012 165) 38%, oklch(0.185 0.022 210) 72%, oklch(0.205 0.03 160) 100%);
-  --grid-line: oklch(0.9 0.015 150 / 0.045);
-  --shadow-soft: 0 20px 50px -25px oklch(0.05 0 0 / 0.7);
+    radial-gradient(ellipse 82rem 54rem at 5% 0%, oklch(from var(--forest-34c) l c h / 0.17) 0%, transparent 68%),
+    radial-gradient(ellipse 76rem 58rem at 100% 18%, oklch(from var(--sky-31) l c h / 0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 90rem 60rem at 48% 72%, oklch(from var(--forest-28) l c h / 0.12) 0%, transparent 72%),
+    linear-gradient(155deg, var(--night-20) 0%, var(--night-17) 38%, var(--sky-18) 72%, var(--night-20b) 100%);
+  --grid-line: oklch(from var(--sage-90b) l c h / 0.045);
+  --shadow-soft: 0 20px 50px -25px oklch(from var(--black-05) l c h / 0.7);
   --header-background: color-mix(in oklab, var(--background) 92%, transparent);
   --header-scrolled-background: color-mix(in oklab, var(--background) 68%, transparent);
   --header-scrolled-border: var(--rule);
-  --shadow-header: 0 8px 24px -12px oklch(0.05 0 0 / 0.8);
+  --shadow-header: 0 8px 24px -12px oklch(from var(--black-05) l c h / 0.8);
   --hero-gradient:
-    radial-gradient(ellipse 68% 78% at 2% 0%, oklch(0.88 0.19 128 / 0.13) 0%, transparent 72%),
-    radial-gradient(ellipse 66% 82% at 57% 48%, oklch(0.235 0.035 172 / 0.72) 0%, oklch(0.205 0.03 180 / 0.34) 46%, transparent 100%),
-    radial-gradient(ellipse 62% 76% at 100% 6%, oklch(0.62 0.13 225 / 0.14) 0%, transparent 74%),
-    linear-gradient(112deg, oklch(0.185 0.032 150) 0%, oklch(0.175 0.024 170) 48%, oklch(0.205 0.035 215) 100%);
+    radial-gradient(ellipse 68% 78% at 2% 0%, oklch(from var(--lime-400) l c h / 0.13) 0%, transparent 72%),
+    radial-gradient(ellipse 66% 82% at 57% 48%, oklch(from var(--night-24c) l c h / 0.72) 0%, oklch(from var(--night-20c) l c h / 0.34) 46%, transparent 100%),
+    radial-gradient(ellipse 62% 76% at 100% 6%, oklch(from var(--sky-62b) l c h / 0.14) 0%, transparent 74%),
+    linear-gradient(112deg, var(--night-18) 0%, var(--night-18d) 48%, var(--sky-20) 100%);
   --hero-photo-overlay: none;
   --hero-mobile-overlay: none;
   --hero-badge-glass: color-mix(in oklab, var(--card) 54%, transparent);
@@ -227,6 +335,44 @@
   /* Pinned dark values for tokens the light system now redefines. */
   --hero-surface: var(--background);
   --hero-corner-glow: radial-gradient(ellipse 60% 75% at 0% 0%, color-mix(in oklab, var(--signal) 28%, transparent) 0%, color-mix(in oklab, var(--signal) 12%, transparent) 42%, transparent 100%);
+
+  /* Component colours that change in the dark theme (see "Component colours" above). */
+  --review-stars: var(--brand-lime);
+  --review-accent: var(--brand-lime);
+  --review-avatar-fg: var(--forest-23);
+  --review-shadow: oklch(from var(--black-00) l c h / 0.7);
+  --audience-bg: oklch(from var(--lime-78b) l c h / 0.07);
+  --audience-border: oklch(from var(--lime-78b) l c h / 0.25);
+  --audience-label: var(--lime-82);
+  --proof-wash:
+    radial-gradient(ellipse 78% 48% at 8% 2%, oklch(from var(--forest-34) l c h / 0.18) 0%, transparent 72%),
+    radial-gradient(ellipse 72% 54% at 94% 48%, oklch(from var(--sky-29) l c h / 0.16) 0%, transparent 74%),
+    radial-gradient(ellipse 80% 46% at 48% 100%, oklch(from var(--forest-31) l c h / 0.14) 0%, transparent 76%),
+    linear-gradient(115deg, color-mix(in oklab, var(--night-20d) 62%, transparent) 0%, transparent 48%, color-mix(in oklab, var(--sky-19) 60%, transparent) 100%);
+  --service-card-background: linear-gradient(135deg, oklch(from var(--night-26) l c h / 0.55), oklch(from var(--night-24) l c h / 0.82) 62%, var(--card));
+  --service-card-border: color-mix(in oklab, var(--border) 82%, transparent);
+  --service-card-shadow:
+    0 18px 46px -34px oklch(from var(--night-04) l c h / 0.88),
+    inset 0 1px 0 color-mix(in oklab, var(--foreground) 4%, transparent);
+  --name-gradient: linear-gradient(to right, var(--signal), var(--lime-82b), var(--lime-70b));
+  --cta-fg: var(--deep-fg);
+  --cta-strong: var(--cream-98b);
+  --cta-muted: var(--deep-fg-muted);
+  --cta-accent: var(--brand-lime);
+  --cta-ring: oklch(from var(--white-100) l c h / 0.07);
+  --cta-edge: oklch(from var(--lime-300) l c h / 0.5);
+  --cta-divider: oklch(from var(--white-100) l c h / 0.12);
+  --cta-halo: oklch(from var(--lime-300) l c h / 0.55);
+  --cta-border: var(--deep-border);
+  --cta-background: var(--deep-background);
+  --cta-shadow: var(--deep-shadow);
+  --fb-a-bottom: var(--cream-98b);
+  --fb-a-mid: var(--sage-80);
+  --fb-a-top: oklch(from var(--moss-70) l c h / 0.12);
+  --fb-b-bottom: var(--lime-92);
+  --fb-b-mid: var(--lime-78);
+  --fb-b-top: oklch(from var(--lime-70) l c h / 0.12);
+  --fb-axis: oklch(from var(--sage-92b) l c h / 0.3);
 }
 
 /* Light theme desktop: align the portrait wash with the photo's focal area
@@ -236,16 +382,16 @@
   :root:not(.dark) {
     --hero-gradient:
       radial-gradient(ellipse 58% 68% at 78% 40%,
-        oklch(0.955 0.016 175 / 0.58) 0%,
-        oklch(0.97 0.012 175 / 0.28) 48%,
+        oklch(from var(--sage-96b) l c h / 0.58) 0%,
+        oklch(from var(--sage-97b) l c h / 0.28) 48%,
         transparent 100%),
       radial-gradient(ellipse 70% 85% at 100% 0%,
-        oklch(0.975 0.018 135 / 0.55) 0%,
+        oklch(from var(--sage-98f) l c h / 0.55) 0%,
         transparent 75%),
       var(--hero-corner-glow),
       linear-gradient(110deg,
-        oklch(0.99 0.008 130) 0%,
-        oklch(0.985 0.006 140) 52%,
-        oklch(0.975 0.01 175) 100%);
+        var(--sage-99) 0%,
+        var(--sage-98) 52%,
+        var(--sage-98e) 100%);
   }
 }

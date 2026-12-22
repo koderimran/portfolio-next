@@ -1,0 +1,16 @@
+/* The service card surface (ServiceCard.tsx). It is a module because the background is a themed gradient and the
+   transition has to beat the base transition of `Reveal` (that one is written with `:where()` so a card that brings its
+   own always wins). Light: a faint sage into the card colour. Dark: one shared sage tint.
+   The colours are the --service-card-* tokens of styles/theme.css (the root in the selector keeps them above the
+   `border: 0` of the other modules). */
+.card {
+  transition: border-color var(--dur-base) ease, box-shadow var(--dur-base) ease;
+}
+:global(:root) .card {
+  background: var(--service-card-background);
+  border-color: var(--service-card-border);
+  box-shadow: var(--service-card-shadow);
+}
+@media (width < 768px) {
+  .card { min-width: 0; }
+}

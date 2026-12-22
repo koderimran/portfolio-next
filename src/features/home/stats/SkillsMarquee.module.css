@@ -1,0 +1,95 @@
+/* Skills and figures marquee under the hero (SkillsMarquee.tsx). Every word is the same size and fully sharp across the
+   whole width, with a small icon tile in front of it. The row runs the full width of its container and is simply cut
+   off by the container's two edges: there is no fade, no blur and no button. The script only moves the row
+   (`translate3d` on `.track`); the states it sets are `data-mode` ("server", "live", "static") and `data-dragging` on
+   `.marquee`. Colours are theme tokens (--tile-* for the icon tile, --emphasis, --muted-foreground, --foreground). */
+.marquee {
+  /* The air above and below the row, the same on both sides. It grows with the viewport together with the row's own size
+     (the tile is 1.5em of 1.25rem to 1.875rem), so the strip keeps its proportions: the two paddings add up to about two
+     tile heights on every screen (64px around a 30px tile on a phone, 88px around a 45px tile on a desktop). The strip
+     has no fixed height, it is the row plus this air. */
+  --marquee-pad: clamp(2rem, 3.6vw, 2.75rem);
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-block: var(--marquee-pad);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.track {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  width: max-content;
+  /* The first word starts in line with the page content (container-page is `--page-max` wide), so the still row the server
+     sends, the first moving frame and every loop start on the same line as the text above and below. */
+  margin: 0 0 0 max(var(--page-gutter), calc((100% - var(--page-max)) / 2 + var(--page-gutter)));
+  padding: 0;
+  list-style: none;
+}
+/* One item: the icon tile and the text as one lockup. Everything is sized in em of the item's font size, so the tile,
+   the icon and the gap grow and shrink with the text. The tile is a little taller than the capital letters and
+   centred on them; the icon sits at 55% of the tile. */
+.word {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  margin-inline-end: clamp(2rem, 4.2vw, 3.5rem);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2.5vw, 1.875rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: var(--foreground);
+}
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  border: 1px solid var(--tile-border);
+  border-radius: 0.42em;
+  color: var(--tile-fg);
+  background: var(--tile-bg);
+}
+.icon svg {
+  width: 0.82em;
+  height: 0.82em;
+}
+.label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+}
+/* A figure is an item too (same size as the tool names): the number is the bold part, in the accent colour, and what
+   it counts follows it on the same baseline in the quiet text colour. */
+.figure { color: var(--emphasis); }
+.caption {
+  font-family: var(--font-sans);
+  font-size: clamp(0.8rem, 1.1vw, 0.9375rem);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--muted-foreground);
+}
+.marquee[data-mode="live"] .track { will-change: transform; }
+.marquee[data-dragging] { cursor: grabbing; }
+/* Less motion: a still, wrapped list. */
+.marquee[data-mode="static"] {
+  cursor: auto;
+}
+.marquee[data-mode="static"] .track {
+  width: auto;
+  margin: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.875rem 1.75rem;
+  padding-inline: 1.5rem;
+}
+.marquee[data-mode="static"] .word { margin: 0; font-size: clamp(1.0625rem, 3vw, 1.375rem); }

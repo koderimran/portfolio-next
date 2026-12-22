@@ -23,7 +23,7 @@ export function ServiceDetailPackages({ service }: { service: Service }) {
             <Reveal key={item.name} as="article" delay={index * 85} className="flex flex-col rounded-3xl border bg-card p-6 sm:p-8">
               <div className="flex items-center justify-between gap-3">
                 <h3 className="font-display text-2xl font-bold tracking-tight">{item.name}</h3>
-                <span className="service-chip inline-flex rounded-full border px-3 py-1.5 text-xs font-semibold">{copy.packages.package} {index + 1}</span>
+                <span className="inline-flex rounded-full border px-3 py-1.5 text-xs font-semibold text-(--tag-fg) bg-(--tag-bg) border-(--tag-border)">{copy.packages.package} {index + 1}</span>
               </div>
               <p className="mt-3 leading-relaxed text-muted-foreground">{item.summary}</p>
               <ul className="mt-5 space-y-3">

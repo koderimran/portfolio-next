@@ -1,6 +1,8 @@
 @import "tailwindcss" source(none);
 /* The tokens, the themes, the reset, the typography and the utilities are in src/styles; this file imports them (the
-   order matters) and holds the styles of the components and sections. */
+   order matters). The rest of this file is what no single component owns: the theme-switch transition, the page title
+   sizes, the text reveal, the phone guards and the four small interaction utilities (hover-lift, link-arrow, chip, pill).
+   Component styles are Tailwind classes in the component itself, or a .module.css next to it when Tailwind cannot say it. */
 @import "../styles/token.css";
 @import "../styles/theme.css";
 @import "../styles/reset.css";
@@ -22,318 +24,30 @@
 ::view-transition-new(root) { z-index: 2; }
 
 
-/* The header is sticky and in flow: give back the height it loses when compact so the page
-   below does not jump while scrolling (4.5rem -> 3rem on desktop, -> 3.75rem on phones). */
+/* ===== Interaction utilities =====
+   Each one is a `@utility`, so the hover, theme and reduced-motion rules sit inside the utility they belong to. */
 
-
- .home-section-divider {
-  position: relative;
-}
-.home-section-divider.home-section-divider--no-bottom-rule::after {
-  content: none;
-}
-.home-section-divider::after {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  right: 50%;
-  bottom: 0;
-  width: 100vw;
-  transform: translateX(50%);
-  border-bottom: var(--rule-width) solid var(--rule);
-  pointer-events: none;
-}
-
-/* Home "Complete solution" band (HomePackage.tsx): it has no colour of its own. It is transparent, so the page
-   gradient carries on through it from the Services section above, and (light theme only) it ramps into the flat
-   `--secondary` of the Selected work section below. The moving gradient is <AmbientGlow variant="package" /> (see
-   the ambient block). In the dark theme the Selected work section is transparent too, so the band stays fully
-   transparent. It is bounded by the same full-width hairlines as every other home section: the Services section
-   above draws the line on its top edge (its `home-section-divider` rule), and the band draws the line on its
-   bottom edge through its own `home-section-divider` class. The band itself sets no border. */
-.home-package-band {
-  background: linear-gradient(to bottom, transparent 0%, transparent 40%, var(--secondary) 100%);
-}
-:root.dark .home-package-band { background: none; }
-.home-section-top-rule {
-  border-top: var(--rule-width) solid var(--rule);
-}
-
-/* Skills and figures marquee under the hero (features/home/stats/SkillsMarquee.tsx). Every word is the same size and
-   fully sharp across the whole width, with a small icon tile in front of it. The row runs the full width of its container
-   and is simply cut off by the container's two edges: there is no fade, no blur and no button. */
-.skills-marquee {
-  /* The air above and below the row, the same on both sides. It grows with the viewport together with the row's own size
-     (the tile is 1.5em of 1.25rem to 1.875rem), so the strip keeps its proportions: the two paddings add up to about two
-     tile heights on every screen (64px around a 30px tile on a phone, 88px around a 45px tile on a desktop). The strip
-     has no fixed height, it is the row plus this air. */
-  --marquee-pad: clamp(2rem, 3.6vw, 2.75rem);
-  position: relative;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  padding-block: var(--marquee-pad);
-  cursor: grab;
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.skills-marquee-track {
-  position: relative;
-  display: flex;
-  flex: none;
-  align-items: center;
-  width: max-content;
-  /* The first word starts in line with the page content (container-page is `--page-max` wide), so the still row the server
-     sends, the first moving frame and every loop start on the same line as the text above and below. */
-  margin: 0 0 0 max(var(--page-gutter), calc((100% - var(--page-max)) / 2 + var(--page-gutter)));
-  padding: 0;
-  list-style: none;
-}
-/* One item: the icon tile and the text as one lockup. Everything is sized in em of the item's font size, so the tile,
-   the icon and the gap grow and shrink with the text. The tile is a little taller than the capital letters and
-   centred on them; the icon sits at 55% of the tile. */
-.skills-marquee-word {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 0.55em;
-  margin-inline-end: clamp(2rem, 4.2vw, 3.5rem);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.25rem, 2.5vw, 1.875rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-  color: var(--foreground);
-}
-.skills-marquee-icon {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 1.5em;
-  height: 1.5em;
-  border: 1px solid;
-  border-radius: 0.42em;
-}
-.skills-marquee-icon svg {
-  width: 0.82em;
-  height: 0.82em;
-}
-.skills-marquee-label {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5em;
-}
-/* A figure is an item too (same size as the tool names): the number is the bold part, in the accent colour, and what
-   it counts follows it on the same baseline in the quiet text colour. */
-.skills-marquee-caption {
-  font-family: var(--font-sans);
-  font-size: clamp(0.8rem, 1.1vw, 0.9375rem);
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--muted-foreground);
-}
-.skills-marquee[data-mode="live"] .skills-marquee-track { will-change: transform; }
-.skills-marquee[data-dragging] { cursor: grabbing; }
-/* Less motion: a still, wrapped list. */
-.skills-marquee[data-mode="static"] {
-  cursor: auto;
-}
-.skills-marquee[data-mode="static"] .skills-marquee-track {
-  width: auto;
-  margin: 0;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.875rem 1.75rem;
-  padding-inline: 1.5rem;
-}
-.skills-marquee[data-mode="static"] .skills-marquee-word { margin: 0; font-size: clamp(1.0625rem, 3vw, 1.375rem); }
-
-
-/* Original portrait is an unframed background layer: no filters or retouching. */
-.hero-backdrop {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  /* Subtle grid texture under the hero content (photo layers sit above it). */
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 44px 44px;
-  background-color: transparent;
-}
-.hero-backdrop::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--hero-gradient);
-  pointer-events: none;
-}
-.hero-photo-stage {
-  position: absolute;
-  inset: 0;
-}
-.hero-background-photo {
-  /* Flush with the hero top and the page container's right edge. */
-  position: absolute;
-  top: 0;
-  right: var(--page-gutter);
-  width: 13rem;
-  height: 13rem;
-  /* Soft edge fade only — the photo's own pixels are untouched. */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 88%, transparent), linear-gradient(180deg, #000 76%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 88%, transparent), linear-gradient(180deg, #000 76%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-  /* Fades in slowly on load. Opacity only: the photo never moves, so a refresh cannot make it
-     shake (the old slide-in from the right did exactly that), and its pixels are never
-     filtered or altered. */
-  animation: hero-photo-fade var(--dur-fade) var(--ease-soft) both;
-}
-@keyframes hero-photo-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-.hero-photo-blend {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 18.4rem;
-  background: var(--hero-mobile-overlay);
-  pointer-events: none;
-}
-.hero-content {
-  position: relative;
-  padding-top: 20rem;
-  padding-bottom: 13rem;
-}
-.hero-row { display: contents; }
-.hero-copy { max-width: 36rem; }
-.hero-copy h1 { letter-spacing: 0; }
-.hero-copy .hero-title { font-size: 1.75rem; }
-.hero-title-line { display: block; white-space: nowrap; }
-@media (min-width: 400px) {
-  .hero-copy .hero-title { font-size: 2.25rem; }
-}
-@media (min-width: 768px) {
-  /* Fills the hero from top to bottom without changing the source photo. */
-  .hero-background-photo {
-    height: 100%;
-    width: auto;
-    max-width: 46%;
-  }
-  .hero-photo-blend {
-    inset: 0;
-    height: auto;
-    background: var(--hero-photo-overlay);
-  }
-  .hero-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    min-height: 36rem;
-    padding-block: 3.5rem 13rem;
-  }
-  .hero-row {
-    display: flex;
-    align-items: flex-end;
-    gap: 1rem;
-    width: 100%;
-  }
-  .hero-copy { width: 48%; }
-}
-.hero-specialism {
-  position: absolute;
-  bottom: 20px;
-  right: var(--page-gutter);
-  z-index: 2;
-  display: inline-flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: 0.6rem 0.7rem;
-  max-width: calc(100% - 2 * var(--page-gutter));
-  border: 1px solid var(--hero-badge-border);
-  border-radius: 0.5rem;
-  background: var(--hero-badge-glass);
-  backdrop-filter: blur(18px) saturate(140%);
-  box-shadow: var(--hero-badge-shadow);
-}
-.hero-specialism-label {
-  font-size: 0.625rem;
-  font-weight: 700;
-  letter-spacing: 0;
-  color: var(--foreground);
-}
-.hero-specialism-list { display: flex; flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 0.35rem; }
-.hero-specialism-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  border: 1px solid color-mix(in oklab, var(--signal) 45%, var(--border));
-  background: color-mix(in oklab, var(--signal) 14%, transparent);
-  color: var(--foreground);
-  font-size: 0.7rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-@media (min-width: 768px) {
-  /* Badge sits in the flex row so its bottom lines up with the trusted-by line. */
-  .hero-specialism {
-    position: static;
-    flex-shrink: 0;
-    margin-left: auto;
-    margin-right: 0;
-    max-width: none;
-  }
-}
-@media (min-width: 1024px) {
-  .hero-copy .hero-title { font-size: 3rem; }
-}
-@media (min-width: 1024px) {
-  .hero-content { min-height: 39rem; padding-block: 4rem; }
-  .hero-copy { width: 50%; }
-}
-@media (min-width: 1200px) {
-  .hero-copy .hero-title { font-size: 3.25rem; }
-}
-
-/* Section eyebrows use a clean text-only treatment without a leading marker. */
-
-/* ===== Animations ===== */
-
-/* Card / button hover lift */
+/* Card lift on hover */
 @utility hover-lift {
   transition:
     transform var(--dur-base) var(--ease-out),
     box-shadow var(--dur-base) var(--ease-out);
-}
-.hover-lift:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-soft);
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-soft);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &:hover {
+      transform: none;
+      transition: none;
+    }
+  }
 }
 
-/* ===== Buttons =====
-   The button is the `Button` component (components/ui/button.tsx): Tailwind utilities that read the `--btn-*` tokens of
-   styles/theme.css. Only the arrow of the underlined `link-arrow` link is still styled here. */
-
-/* Icon nudge inside `link-arrow` links: arrows travel along their own direction. (The arrow of a Button is part of the
-   component.) */
-.btn-arrow,
-.btn-arrow-up {
-  flex: none;
-  transition: transform var(--dur-base) var(--ease-out);
-}
-.link-arrow:hover .btn-arrow {
-  transform: translateX(3px);
-}
-.link-arrow:hover .btn-arrow-up {
-  transform: translate(2px, -2px);
-}
-
-/* Underlined call-to-action link */
+/* Underlined call-to-action link. A direct child icon (the arrow) travels along its own direction on hover. */
 @utility link-arrow {
   display: inline-flex;
   align-items: center;
@@ -343,13 +57,29 @@
   transition:
     text-underline-offset var(--dur-fast) ease,
     color var(--dur-fast) ease;
-}
-.link-arrow:hover {
-  text-underline-offset: 7px;
-  color: color-mix(in oklab, var(--foreground) 70%, var(--ring));
+
+  & > svg {
+    flex: none;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  &:hover {
+    text-underline-offset: 7px;
+    color: color-mix(in oklab, var(--foreground) 70%, var(--ring));
+  }
+
+  &:hover > svg {
+    transform: translate(2px, -2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:hover > svg {
+      transform: none;
+    }
+  }
 }
 
-/* Selectable chips (service picker) */
+/* Selectable chips (service picker). Dark theme: unselected chips lift off the card, the chosen one fills signal lime. */
 @utility chip {
   border: 1px solid var(--color-border);
   background-color: var(--color-background);
@@ -359,41 +89,49 @@
     background-color var(--dur-fast) ease,
     border-color var(--dur-fast) ease,
     color var(--dur-fast) ease;
-}
-.chip:hover {
-  transform: translateY(-1px);
-  background-color: var(--color-muted);
-  border-color: color-mix(in oklab, var(--border) 50%, var(--ring));
-  color: var(--color-foreground);
-}
-.chip:active {
-  transform: translateY(0) scale(0.97);
-}
-.chip[aria-pressed="true"] {
-  background-color: var(--color-ink);
-  border-color: var(--color-ink);
-  color: var(--color-ink-foreground);
-}
 
-/* Dark theme: the picker must read clearly on a dark card —
-   unselected chips lift off the card, the chosen one fills signal lime. */
-.dark .chip {
-  background-color: color-mix(in oklab, var(--card) 55%, var(--muted));
-  border-color: color-mix(in oklab, var(--border) 80%, var(--ring));
-  color: color-mix(in oklab, var(--muted-foreground) 55%, var(--foreground));
-}
+  &:hover {
+    transform: translateY(-1px);
+    background-color: var(--color-muted);
+    border-color: color-mix(in oklab, var(--border) 50%, var(--ring));
+    color: var(--color-foreground);
+  }
 
-.dark .chip:hover {
-  background-color: var(--muted);
-  color: var(--color-foreground);
-}
-.dark .chip[aria-pressed="true"] {
-  background-color: var(--color-signal);
-  border-color: var(--color-signal);
-  color: var(--color-signal-foreground);
-  box-shadow: 0 8px 22px -10px color-mix(in oklab, var(--signal) 70%, transparent);
-}
+  &:active {
+    transform: translateY(0) scale(0.97);
+  }
 
+  &[aria-pressed="true"] {
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-ink-foreground);
+  }
+
+  .dark & {
+    background-color: color-mix(in oklab, var(--card) 55%, var(--muted));
+    border-color: color-mix(in oklab, var(--border) 80%, var(--ring));
+    color: color-mix(in oklab, var(--muted-foreground) 55%, var(--foreground));
+  }
+
+  .dark &:hover {
+    background-color: var(--muted);
+    color: var(--color-foreground);
+  }
+
+  .dark &[aria-pressed="true"] {
+    background-color: var(--color-signal);
+    border-color: var(--color-signal);
+    color: var(--color-signal-foreground);
+    box-shadow: 0 8px 22px -10px color-mix(in oklab, var(--signal) 70%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:hover,
+    &:active {
+      transform: none;
+    }
+  }
+}
 
 /* Skill / tag pills */
 @utility pill {
@@ -403,186 +141,33 @@
     transform var(--dur-fast) ease,
     border-color var(--dur-fast) ease,
     background-color var(--dur-fast) ease;
-}
-.pill:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in oklab, var(--border) 45%, var(--ring));
-  background-color: var(--color-muted);
-}
 
+  &:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--border) 45%, var(--ring));
+    background-color: var(--color-muted);
+  }
 
-/* FAQ smooth open/close */
-@utility faq-item {
-  overflow: hidden;
+  @media (prefers-reduced-motion: reduce) {
+    &:hover {
+      transform: none;
+    }
+  }
 }
-.faq-item::details-content {
-  transition:
-    height var(--dur-base) var(--ease-out),
-    content-visibility var(--dur-base) allow-discrete;
-  height: 0;
-}
-.faq-item[open]::details-content {
-  height: auto;
-}
-
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-rise,
-  .hero-background-photo {
+  .animate-rise {
     animation: none;
   }
-  .hover-lift,
-  .hover-lift:hover {
-    transform: none;
-    transition: none;
-  }
-  .faq-item::details-content {
-    transition: none;
-  }
-  .chip:hover,
-  .chip:active,
-  .pill:hover,
-  .btn-arrow,
-  .btn-arrow-up,
-  .link-arrow:hover .btn-arrow,
-  .link-arrow:hover .btn-arrow-up {
-    transform: none;
-  }
 }
 
 
-/* Light theme only: stronger copy contrast over the hero photo. */
-:root:not(.dark) .hero-copy .text-muted-foreground {
-  color: color-mix(in oklab, var(--foreground) 78%, var(--background));
-}
-:root:not(.dark) .hero-title {
-  text-shadow: 0 1px 14px color-mix(in oklab, var(--background) 85%, transparent);
-}
-
-
-/* ===== Responsive refinements ===== */
-@media (width < 768px) {
-  html, body { max-width: 100%; overflow-x: clip; }
-  img, video, svg { max-width: 100%; }
-
-  /* Home hero: scale the portrait with the viewport instead of keeping it fixed. */
-  .hero-background-photo {
-    top: 0;
-    right: 50%;
-    width: clamp(8.5rem, 39vw, 14rem);
-    height: auto;
-    max-height: none;
-    aspect-ratio: 4 / 5;
-    transform: translateX(50%);
-    object-fit: cover;
-  }
-  .hero-photo-blend {
-    height: clamp(16rem, 66vw, 20rem);
-    background: linear-gradient(
-      180deg,
-      transparent 0%,
-      color-mix(in oklab, var(--background) 12%, transparent) 48%,
-      var(--background) 100%
-    );
-  }
-  .hero-content {
-    padding-top: clamp(16.5rem, 67vw, 20rem);
-    padding-bottom: 5.5rem;
-  }
-  .hero-copy {
-    width: 100%;
-    max-width: 42rem;
-    margin-inline: auto;
-    text-align: center;
-  }
-  .hero-copy > p:first-child { margin-inline: auto; }
-  /* Phones: the copy is one centred column under the photo and uses the whole width, so every text size
-     follows the viewport on a straight line from 320px to 767px (and is held below 320px), instead of
-     sitting at a fixed size. The sizes are rem + vw, so a larger root font size still scales them.
-       title     23px at 320 -> 52px at 767 (same as on a wide desktop; 28px at 390 as before)
-       "Hi, I'm" 34px at 320 -> 44px at 767 (36px at 390 as before)
-       paragraph 16.5px at 320 -> 21px at 767
-       note      14px -> 16px, button label 15px -> 17px */
-  .hero-copy {
-    --hero-body-fluid: calc(100vw - 320px);
-  }
-  .hero-copy .hero-title {
-    font-size: clamp(1.45rem, calc(1.45rem + 0.0644 * var(--hero-body-fluid)), 3.25rem);
-    line-height: 1.08;
-    text-wrap: balance;
-  }
-  .hero-copy > p:first-child { font-size: clamp(2.15rem, calc(2.15rem + 0.0212 * var(--hero-body-fluid)), 2.75rem); }
-  .hero-copy > p:nth-of-type(2) { font-size: clamp(1.03125rem, calc(1.03125rem + 0.01007 * var(--hero-body-fluid)), 1.3125rem); }
-  .hero-copy > p:last-child { font-size: clamp(0.875rem, calc(0.875rem + 0.0045 * var(--hero-body-fluid)), 1rem); }
-  .hero-title-line { white-space: normal; }
-  .hero-copy > p:not(:first-child) { margin-inline: auto; }
-  /* Phones (photo on its own line above the copy): the two buttons are stacked, one above the other. */
-  .hero-copy > div { width: 100%; flex-direction: column; }
-  .hero-copy > div > a { width: 100%; }
-  .hero-specialism {
-    right: 50%;
-    bottom: 1rem;
-    transform: translateX(50%);
-    align-items: center;
-    width: max-content;
-    max-width: calc(100% - 2 * var(--page-gutter));
-  }
-  .hero-specialism-list {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  /* Page-level intro sections and their actions remain balanced on phones. */
-  .page-hero-content,
-  .portfolio-hero-content {
-    text-align: center;
-  }
-  .page-hero-content > *,
-  .portfolio-hero-content > * { margin-left: auto; margin-right: auto; }
-  .page-hero-content .page-hero-actions,
-  .portfolio-hero-content .page-hero-actions {
-    display: flex;
-    width: 100%;
-    flex-direction: column;
-  }
-  .page-hero-content .page-hero-actions a,
-  .portfolio-hero-content .page-hero-actions a { width: 100%; }
-
-  /* Comfortable mobile spacing and prevent long content from forcing overflow. */
-  .container-page { min-width: 0; }
-  .container-page > * { min-width: 0; }
-  
-  
-  
-  
-  
-  
-  .page-frame { overflow-x: clip; }
-  .faq-item { padding: 1.125rem; }
-  .faq-item summary { gap: 0.75rem; }
-  .faq-item summary > span { flex-shrink: 0; }
-  form.rounded-3xl { padding: 1.25rem; }
-  .hero-specialism-chip { font-size: 0.65rem; }
-  
-}
-
-@media (max-width: 380px) {
-  .hero-content { padding-top: clamp(15.5rem, 68vw, 17rem); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-background-photo { scroll-behavior: auto; }
-}
-
-@media (width < 768px) {
-  .page-hero-content > .page-hero-cta { display: flex; width: 100%; }
-}
-
-/* Inner-page hero title: same responsive sizes as the home hero title. */
+/* ===== Page title =====
+   The inner-page hero title (PageHero, AboutHero, ContactSection, PortfolioHero, ServiceDetailHero, PackageLanding):
+   the same responsive sizes as the home hero title. The sizes are fluid, so they stay here until the font-size map is set. */
 .page-hero-title { font-size: 2.25rem; line-height: 1.05; letter-spacing: 0; }
 @media (width < 768px) {
-  .page-hero-title { font-size: clamp(1.65rem, 7.1vw, 2.25rem); line-height: 1.08; }
+  .page-hero-title { font-size: clamp(1.65rem, 7.1vw, 2.25rem); line-height: 1.08; max-width: 100%; }
 }
 @media (max-width: 380px) {
   .page-hero-title { font-size: clamp(1.5rem, 7vw, 1.75rem); }
@@ -594,211 +179,11 @@
 @media (min-width: 1200px) { .page-hero-title { font-size: 3.25rem; } }
 
 
-/* Home service cards: four distinct, restrained gradients in both themes. */
-.home-service-card {
-  transition: border-color var(--dur-base) ease, box-shadow var(--dur-base) ease;
-}
-.home-service-card--1 {
-  background: linear-gradient(135deg, color-mix(in oklab, oklch(0.9 0.17 128) 10%, var(--card)), color-mix(in oklab, oklch(0.82 0.09 165) 6%, var(--card)) 58%, var(--card)) !important;
-}
-.home-service-card--2 {
-  background: linear-gradient(135deg, color-mix(in oklab, oklch(0.82 0.09 225) 9%, var(--card)), color-mix(in oklab, oklch(0.86 0.07 250) 5%, var(--card)) 58%, var(--card)) !important;
-}
-.home-service-card--3 {
-  background: linear-gradient(135deg, color-mix(in oklab, oklch(0.84 0.11 75) 9%, var(--card)), color-mix(in oklab, oklch(0.86 0.08 45) 5%, var(--card)) 58%, var(--card)) !important;
-}
-.home-service-card--4 {
-  background: linear-gradient(135deg, color-mix(in oklab, oklch(0.82 0.09 300) 8%, var(--card)), color-mix(in oklab, oklch(0.84 0.08 220) 5%, var(--card)) 58%, var(--card)) !important;
-}
-/* One shared sage tint for every card (the four-hue set clashed with the light theme). */
-.dark .home-service-card--1,
-.dark .home-service-card--2,
-.dark .home-service-card--3,
-.dark .home-service-card--4 {
-  background: linear-gradient(135deg, oklch(0.26 0.025 145 / 0.55), oklch(0.235 0.012 160 / 0.82) 62%, var(--card)) !important;
-}
-/* Plain title in both themes, on the same --foreground as every other heading.
-   Hierarchy against the description comes from --muted-foreground, size and weight,
-   not from a separate hue; the lime accent stays for the one main CTA. */
-.home-service-title { color: var(--foreground); }
-@keyframes service-card-arrive {
-  from { opacity: 0.55; transform: translate3d(0, 28px, -50px) scale(0.975); }
-  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-}
-
-
-/* Services page: stacked service cards reuse the homepage service-card visual system. */
-.service-detail-list {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0;
-}
-.service-detail-section {
-  width: 100%;
-  min-width: 0;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-
-/* Light theme: one continuous, restrained atmosphere across Process, Reviews and FAQ. */
-:root:not(.dark) .home-proof-atmosphere {
-  position: relative;
-  isolation: isolate;
-  background:
-    radial-gradient(ellipse 78% 48% at 8% 2%, oklch(0.91 0.035 132 / 0.34) 0%, transparent 72%),
-    radial-gradient(ellipse 72% 54% at 94% 48%, oklch(0.91 0.025 215 / 0.28) 0%, transparent 74%),
-    radial-gradient(ellipse 80% 46% at 48% 100%, oklch(0.93 0.025 155 / 0.25) 0%, transparent 76%),
-    linear-gradient(115deg, oklch(0.985 0.008 120) 0%, oklch(0.982 0.006 95) 48%, oklch(0.98 0.009 205) 100%);
-}
-:root:not(.dark) .home-proof-atmosphere .testimonial-section {
-  background: transparent;
-}
-
-/* Dark theme: keep Process, Reviews and FAQ on one continuous surface. */
-.dark .home-proof-atmosphere {
-  position: relative;
-  isolation: isolate;
-  background:
-    radial-gradient(ellipse 78% 48% at 8% 2%, oklch(0.34 0.055 135 / 0.24) 0%, transparent 72%),
-    radial-gradient(ellipse 72% 54% at 94% 48%, oklch(0.29 0.035 220 / 0.22) 0%, transparent 74%),
-    radial-gradient(ellipse 80% 46% at 48% 100%, oklch(0.31 0.04 160 / 0.2) 0%, transparent 76%),
-    linear-gradient(115deg, oklch(0.195 0.018 150) 0%, oklch(0.18 0.008 160) 48%, oklch(0.19 0.018 205) 100%);
-}
-.dark .home-proof-atmosphere .testimonial-section {
-  background: transparent;
-}
-
-
-/* Hero layers, back to front: photo stage, location badge, hero copy. */
-.hero-photo-stage { z-index: 1; }
-.hero-background-photo { z-index: 2; }
-.hero-content { z-index: 2; }
-
-/* Hero location badge: "Dhaka" in the bottom right corner of the hero, with a live dot that
-   beeps twice and rests (a sonar double beep). Only transform and opacity move, on a 0.5rem dot. */
-.hero-location-stage {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-}
-.hero-location {
-  --beep: oklch(0.6 0.18 148);
-  position: absolute;
-  right: var(--page-gutter);
-  bottom: 1rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.5rem 0.95rem 0.5rem 0.85rem;
-  border: 1px solid var(--hero-badge-border);
-  border-radius: 999px;
-  background: var(--hero-badge-glass);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  backdrop-filter: blur(14px) saturate(140%);
-  box-shadow: var(--hero-badge-shadow);
-  color: var(--foreground);
-  font-family: var(--font-display);
-  font-size: 0.78rem;
-  font-weight: 650;
-  letter-spacing: 0.12em;
-  line-height: 1;
-  text-transform: uppercase;
-}
-:root.dark .hero-location { --beep: var(--signal); }
-.hero-location-dot {
-  position: relative;
-  flex: none;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--beep);
-  animation: hero-location-dot 2.4s ease-in-out infinite;
-}
-.hero-location-dot::before,
-.hero-location-dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--beep);
-  opacity: 0;
-  animation: hero-location-ring 2.4s ease-out infinite;
-}
-/* The second ring starts a beat after the first: beep, beep, rest. */
-.hero-location-dot::after { animation-delay: 0.34s; }
-@keyframes hero-location-ring {
-  0% { transform: scale(1); opacity: 0.55; }
-  38%, 100% { transform: scale(2.8); opacity: 0; }
-}
-@keyframes hero-location-dot {
-  0%, 14%, 100% { transform: scale(1); }
-  5%, 19% { transform: scale(1.25); }
-}
-@media (min-width: 768px) {
-  /* Light theme: the pill sits over the solid dark suit, so it needs a clean, nearly opaque face. */
-  :root:not(.dark) .hero-location {
-    background: color-mix(in oklab, var(--card) 92%, transparent);
-  }
-}
-@media (width < 768px) {
-  /* On phones the hero copy is centred, so the badge is centred under it. */
-  .hero-location {
-    right: auto;
-    left: 50%;
-    bottom: 1.25rem;
-    transform: translateX(-50%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  /* No movement: the dot keeps a still halo so it still reads as "live". */
-  .hero-location-dot { animation: none; box-shadow: 0 0 0 0.2rem color-mix(in oklab, var(--beep) 28%, transparent); }
-  .hero-location-dot::before,
-  .hero-location-dot::after { display: none; }
-}
-
-
-/* Service-specific vertical journey: one shared design language, tailored steps. */
-
-
- 
-
-
-.process-journey-number {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  width: 3rem;
-  height: 3rem;
-  place-items: center;
-  border: 1px solid color-mix(in oklab, var(--signal) 42%, var(--border));
-  border-radius: 1rem;
-  background: var(--card);
-  color: var(--foreground);
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  box-shadow: 0 5px 18px -14px color-mix(in oklab, var(--foreground) 38%, transparent);
-}
-
-
-@media (max-width: 640px) {
-  
-  
-  
-  
-  
-  .process-journey-number { width: 2.65rem; height: 2.65rem; border-radius: 0.85rem; }
-  
-}
-
-
-/* Purposeful text reveals: reserve the stronger motion for meaningful copy. */
-/* Resting clip leaves room for descenders and italic overhang (tight line-heights would
-   otherwise cut g/y/p and serif italics for good). Hidden only before reveal, and only with JS. */
+/* ===== Text reveal =====
+   Purposeful text reveals: reserve the stronger motion for meaningful copy.
+   Resting clip leaves room for descenders and italic overhang (tight line-heights would
+   otherwise cut g/y/p and serif italics for good). Hidden only before reveal, and only with JS.
+   (The `reveal` and `is-visible` marker classes come from components/ui/Reveal.tsx.) */
 .text-reveal {
   clip-path: inset(-0.2em -0.12em -0.35em -0.12em);
   transition:
@@ -820,20 +205,16 @@
   from { transform: translateY(0.16em); }
   to { transform: none; }
 }
-.text-reveal-load {
-  animation: text-reveal-load var(--dur-enter) var(--ease-out) both;
-}
+/* Used as `animate-[text-reveal-load_…]` by the process steps and the FAQ answers. */
 @keyframes text-reveal-load {
   from { clip-path: inset(0 0 100% 0); opacity: 0; transform: translateY(0.16em); }
   to { clip-path: inset(-0.2em -0.12em -0.35em -0.12em); opacity: 1; transform: translateY(0); }
 }
 
-
 @media (prefers-reduced-motion: reduce) {
   .text-reveal,
   .js .reveal:not(.is-visible) .text-reveal,
-  .text-reveal-load,
-  .title-settle{
+  .title-settle {
     animation: none !important;
     clip-path: none !important;
     opacity: 1 !important;
@@ -843,292 +224,7 @@
 }
 
 
-/* Full-width variant (mobile menu): label and icon sit side by side, centred.
-   The icon carries its own badge colour, and on hover the fill spreads across
-   the whole pill instead of growing from the right edge. */
-
-
-.container-page > *,
-.page-frame > *,
-.hero-row > *{
-  min-width: 0;
-}
-.page-hero-actions,
-.page-hero-content > .page-hero-cta {
-  flex-wrap: wrap;
-}
-.contact-link,
-.contact-details a {
-  overflow-wrap: anywhere;
-}
-
-/* Small screens: use the available width instead of fixed desktop gutters. */
-@media (width < 768px) {
-  .container-page {
-    padding-inline: var(--page-gutter);
-  }
-  .hero-copy,
-  .hero-copy .hero-title,
-  .page-hero-title {
-    max-width: 100%;
-  }
-  .hero-copy > div > a,
-  .page-hero-actions > a,
-  .page-hero-content > .page-hero-cta {
-    min-width: 0;
-  }
-  .hero-specialism {
-    max-width: calc(100% - 2 * var(--page-gutter));
-  }
-  .home-service-card,
-  .cta-band-button {
-    min-width: 0;
-  }
-  .cta-band-button {
-    width: 100%;
-    justify-content: center;
-    white-space: normal;
-  }
-  
-  
-  
-}
-
-/* Very narrow phones: keep controls tappable without squeezing text. */
-@media (max-width: 380px) {
-  .hero-content {
-    padding-inline: var(--page-gutter);
-  }
-  .hero-copy > div {
-    gap: 0.65rem;
-  }
-  .hero-copy > div > a {
-    justify-content: center;
-    padding-inline: 1.1rem;
-  }
-  .home-service-card > .relative.z-10 {
-    padding: 1.1rem;
-  }
-  
-  
-}
-
-
-/* Mobile hero portrait: feather every image edge into the hero canvas in both themes. */
-@media (width < 768px) {
-  :root {
-    /* Scale the portrait stage with viewport width so the copy follows it naturally. */
-    --hero-mobile-photo-height: 24rem;
-  }
-
-  .hero-background-photo {
-    left: 50%;
-    right: auto;
-    width: 100vw;
-    max-width: none;
-    height: var(--hero-mobile-photo-height);
-    transform: translateX(-50%);
-    object-fit: cover;
-    object-position: center top;
-    /* A broad radial feather removes the visible side boundary and softens the lower edge. */
-    -webkit-mask-image: radial-gradient(
-      ellipse 92% 82% at 50% 36%,
-      #000 0%,
-      #000 34%,
-      rgb(0 0 0 / 0.88) 49%,
-      rgb(0 0 0 / 0.58) 67%,
-      rgb(0 0 0 / 0.24) 85%,
-      transparent 100%
-    );
-    mask-image: radial-gradient(
-      ellipse 92% 82% at 50% 36%,
-      #000 0%,
-      #000 34%,
-      rgb(0 0 0 / 0.88) 49%,
-      rgb(0 0 0 / 0.58) 67%,
-      rgb(0 0 0 / 0.24) 85%,
-      transparent 100%
-    );
-  }
-
-  /* Keep the image-to-copy transition gradual and use the active theme canvas color. */
-  .hero-photo-blend {
-    height: var(--hero-mobile-photo-height);
-    background: none;
-  }
-
-  .hero-content {
-    padding-top: var(--hero-mobile-photo-height);
-    background: linear-gradient(
-      180deg,
-      transparent 0%,
-      transparent calc(var(--hero-mobile-photo-height) * 0.70),
-      color-mix(in oklab, var(--background) 18%, transparent) calc(var(--hero-mobile-photo-height) * 0.80),
-      color-mix(in oklab, var(--background) 52%, transparent) calc(var(--hero-mobile-photo-height) * 0.91),
-      var(--background) var(--hero-mobile-photo-height),
-      var(--background) 100%
-    );
-  }
-
-  /* Keep both mobile hero CTAs at the same rendered height; their label follows the viewport like the
-     other hero text (15px at 320px up to 17px at 767px). */
-  .hero-copy > div > a {
-    height: 3.5rem;
-    min-height: 3.5rem;
-    box-sizing: border-box;
-    padding-block: 0;
-    font-size: clamp(0.9375rem, calc(0.9375rem + 0.0045 * var(--hero-body-fluid)), 1.0625rem);
-  }
-}
-/* Home hero buttons, 768px and up: one row. (Below 768px, where the photo sits on its own line above the
-   copy, the two buttons are stacked instead: see the width < 768px rules.)
-   The row is a size container and the buttons size themselves from the room the row has, not from the
-   viewport. With 384px or more (the pair at desktop size is 379px) they keep the desktop look: 15px
-   text, 28px side padding, arrows. In the narrow end of the tablet range (the copy column is about 350px)
-   the arrows go first, so the label keeps its full size and the 28px of air beside it; only below 331px
-   (not reached by the tablet layout, but possible with a large root font size) do the text and the padding
-   shrink smoothly (down to 12px and 8px). So the pair never wraps, clips or overflows. The sizes never grow
-   past the rem sizes of the `lg` Button, so a larger root font size cannot push the pair out of the row. */
-@media (min-width: 768px) {
-  .hero-copy > div {
-    container-type: inline-size;
-    flex-wrap: nowrap;
-    gap: min(0.75rem, 12px);
-  }
-  .hero-copy > div > a {
-    min-width: 0;
-    white-space: nowrap;
-    gap: min(0.5rem, 8px);
-    font-size: min(0.9375rem, clamp(12px, calc(2.479cqi + 6.9px), 15px));
-    padding-inline: calc(min(1.75rem, clamp(8px, calc(16.53cqi - 26.72px), 28px)) + 1px - var(--btn-bw));
-  }
-  /* The 16px icon at 15px text, scaled with the text. */
-  .hero-copy > div > a > svg {
-    width: calc(16em / 15);
-    height: calc(16em / 15);
-  }
-  @container (width < 24rem) {
-    .hero-copy > div > a > svg { display: none; }
-  }
-}
-
-/* Home hero, tablet (768-1023px).
-   The hero is one composition that scales with the viewport and is exactly the desktop hero at
-   1024px (portrait 46% of the width and 53.1% as tall, copy about 480px, title 48px). Nothing jumps
-   at 1024px, and the portrait is never cropped harder as the window narrows: it only gets smaller.
-   The portrait box is sized by its aspect ratio and sits on the bottom edge. The hero is as tall as
-   the portrait or the copy, whichever is taller. */
-@media (min-width: 768px) and (width < 1024px) {
-  .hero-content {
-    min-height: clamp(30rem, 53.1vw, 34rem);
-    padding-block: clamp(2.75rem, calc(2.75rem + 0.078 * (100vw - 768px)), 4rem);
-  }
-
-  .hero-row {
-    align-items: center;
-    gap: clamp(1.25rem, 3vw, 2rem);
-  }
-
-  /* 400px at 768px up to 480px at 1023px. The copy box may reach under the portrait box's empty left
-     margin (the head starts about a quarter of the way into the box), never under the head. */
-  .hero-copy {
-    width: calc(25rem + 0.3137 * (100vw - 768px));
-    max-width: none;
-  }
-
-  /* 40px at 768px up to 48px at 1024px; "Hi, I'm" keeps the desktop ratio to the title. */
-  .hero-copy .hero-title {
-    font-size: calc(1rem + 3.125vw);
-    line-height: 1.08;
-    text-wrap: balance;
-  }
-  .hero-title-line { white-space: normal; }
-  /* No top margin on the first line: the copy box is centred in the hero, and that 20px would sit
-     inside the box with nothing to match it below, pushing the visible text about 20px low. */
-  .hero-copy > p:first-child {
-    margin-top: 0;
-    font-size: calc(0.77rem + 2.4vw);
-  }
-  .hero-copy > p:nth-of-type(2) { font-size: 1rem; }
-
-  .hero-background-photo {
-    top: auto;
-    bottom: 0;
-    width: 46%;
-    height: auto;
-    aspect-ratio: 471 / 544;
-    max-width: none;
-    max-height: none;
-  }
-}
-
-/* Home hero, compact tablet (768-903px).
-   From 904px up the portrait fills the hero: 30rem tall, head about 33px below the top edge. Below
-   904px the hero used to stay 30rem while the portrait kept shrinking with the width, so the head sank
-   (33px to 99px at 768px) and got 16% smaller, with an empty strip above it. Here the portrait is
-   frozen at its 904px size and position, so the head never moves, and the copy gives way instead:
-   the column narrows (350px at 768px up to the 443px it has at 904px, always clear of the head), the
-   title scales down with the screen (36px up to 44px), the two buttons stay on one row (they shrink to
-   fit, see "Home hero buttons"), and the vertical rhythm is tightened so the copy still fits the 30rem
-   hero (taller copy would push the hero past the portrait and bring the empty strip back). */
-@media (min-width: 768px) and (width < 904px) {
-  .hero-content {
-    min-height: 30rem;
-    padding-block: 2.25rem;
-  }
-
-  /* 30rem x 471/544: the exact box the portrait has at 904px. */
-  .hero-background-photo {
-    width: calc(30rem * 471 / 544);
-    height: 30rem;
-  }
-
-  .hero-copy {
-    width: calc(21.875rem + 0.683 * (100vw - 768px));
-    --hero-title-size: calc(2.25rem + 0.0607 * (100vw - 768px));
-  }
-  .hero-copy .hero-title {
-    font-size: var(--hero-title-size);
-    margin-top: 0.875rem;
-  }
-  /* "Hi, I'm" keeps the same ratio to the title as everywhere else (0.77). */
-  .hero-copy > p:first-child { font-size: calc(var(--hero-title-size) * 0.77); }
-  .hero-copy > p:nth-of-type(2) { margin-top: 1rem; }
-
-  /* The row stops 0.75rem short of the copy column, so at the narrow end the right button does not touch the
-     left shoulder tip (it only matters up to about 800px; wider, the buttons are narrower than the column). */
-  .hero-copy > div { margin-top: 1.25rem; max-width: calc(100% - 0.75rem); }
-  .hero-copy > p:last-child { margin-top: 1rem; }
-}
-
-@media (min-width: 1024px) {
-  .hero-content {
-    min-height: clamp(34rem, calc(8.93vw + 28.29rem), 39rem);
-    padding-block: 4rem;
-  }
-
-  :root { --hero-photo-max-h: 39rem; --hero-photo-max-w: 46%; }
-  .hero-background-photo {
-    height: 100%;
-    max-height: var(--hero-photo-max-h);
-    max-width: var(--hero-photo-max-w);
-  }
-
-  .hero-copy .hero-title {
-    font-size: clamp(3rem, 4.34vw, 3.25rem);
-  }
-
-  /* No top margin on the first line (same as the tablet rule): the copy box is centred in the hero, so
-     a 20px margin inside it would push the visible text about 20px low. */
-  .hero-copy > p:first-child {
-    margin-top: 0;
-    font-size: clamp(2.25rem, 3.6vw, 2.75rem);
-  }
-
-  .hero-copy > p:nth-of-type(2) {
-    font-size: clamp(1rem, 1.25vw, 1.125rem);
-  }
-}
+/* ===== Page frame and phone guards ===== */
 
 /* Dark theme atmosphere: a restrained, continuous gradient across every viewport. */
 :root.dark .page-frame {
@@ -1138,387 +234,19 @@
   background-size: cover;
 }
 
-/* Dark theme: keep the facial focal area clear while extending the feather
-   across the wide, illuminated side-background so no vertical photo edge remains. */
-:root.dark .hero-background-photo {
-  -webkit-mask-image: radial-gradient(ellipse 59% 78% at 55% 39%,
-    #000 0%, #000 30%, rgb(0 0 0 / 0.88) 43%, rgb(0 0 0 / 0.52) 62%, rgb(0 0 0 / 0.18) 82%, transparent 100%);
-  mask-image: radial-gradient(ellipse 59% 78% at 55% 39%,
-    #000 0%, #000 30%, rgb(0 0 0 / 0.88) 43%, rgb(0 0 0 / 0.52) 62%, rgb(0 0 0 / 0.18) 82%, transparent 100%);
+/* Long content must never force a grid or flex child wider than its container. */
+.container-page > *,
+.page-frame > * {
+  min-width: 0;
 }
 
-/* On phones the portrait is cropped differently, so use a broader vertical
-   feather while retaining a stronger fade on both horizontal edges. */
+/* Small screens: use the available width instead of fixed desktop gutters, and prevent long content from forcing overflow. */
 @media (width < 768px) {
-  :root.dark .hero-background-photo {
-    -webkit-mask-image: radial-gradient(ellipse 76% 69% at 50% 34%,
-      #000 0%, #000 29%, rgb(0 0 0 / 0.86) 44%, rgb(0 0 0 / 0.48) 65%, rgb(0 0 0 / 0.16) 84%, transparent 100%);
-    mask-image: radial-gradient(ellipse 76% 69% at 50% 34%,
-      #000 0%, #000 29%, rgb(0 0 0 / 0.86) 44%, rgb(0 0 0 / 0.48) 65%, rgb(0 0 0 / 0.16) 84%, transparent 100%);
+  html, body { max-width: 100%; overflow-x: clip; }
+  img, video, svg { max-width: 100%; }
+  .page-frame { overflow-x: clip; }
+  .container-page {
+    min-width: 0;
+    padding-inline: var(--page-gutter);
   }
 }
-:root.dark .hero-photo-blend {
-  /* Keep the portrait pixels untouched; the transition lives in the hero backdrop. */
-  background: none;
-}
-
-/* Let the page canvas carry the atmosphere continuously from Hero into Stats.
-   The Hero wash fades out at its lower edge instead of ending as a hard band. */
-:root.dark .hero-backdrop::before {
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
-}
-
-:root.dark .home-stats-section {
-  background: transparent;
-  border-top: 0;
-}
-
-:root.dark .home-services-section {
-  /* Let the page-level gradient remain continuous through the Services section. */
-  background: transparent;
-  border-top: 0;
-}
-
-:root.dark .home-section-divider.bg-secondary\/50 {
-  background-color: transparent;
-}
-
-/* Preserve card separation while keeping the surrounding canvas atmospheric. */
-:root.dark .home-service-card {
-  border-color: color-mix(in oklab, var(--border) 82%, transparent);
-  box-shadow:
-    0 18px 46px -34px oklch(0.04 0.01 170 / 0.88),
-    inset 0 1px 0 color-mix(in oklab, var(--foreground) 4%, transparent);
-}
-
-:root.dark .home-proof-atmosphere {
-  background:
-    radial-gradient(ellipse 78% 48% at 8% 2%, oklch(0.34 0.055 135 / 0.18) 0%, transparent 72%),
-    radial-gradient(ellipse 72% 54% at 94% 48%, oklch(0.29 0.035 220 / 0.16) 0%, transparent 74%),
-    radial-gradient(ellipse 80% 46% at 48% 100%, oklch(0.31 0.04 160 / 0.14) 0%, transparent 76%),
-    linear-gradient(115deg, color-mix(in oklab, oklch(0.195 0.018 150) 62%, transparent) 0%, transparent 48%, color-mix(in oklab, oklch(0.19 0.018 205) 60%, transparent) 100%);
-}
-
-
-/* Dark theme desktop: bias the radial feather slightly left so the right photo edge
-   dissolves further into the hero backdrop without changing the face or mobile mask. */
-@media (min-width: 1024px) {
-  :root.dark .hero-background-photo {
-    -webkit-mask-image: radial-gradient(
-      ellipse 59% 78% at 51% 39%,
-      #000 0%,
-      #000 30%,
-      rgb(0 0 0 / 0.88) 43%,
-      rgb(0 0 0 / 0.52) 62%,
-      rgb(0 0 0 / 0.18) 82%,
-      transparent 100%
-    );
-    mask-image: radial-gradient(
-      ellipse 59% 78% at 51% 39%,
-      #000 0%,
-      #000 30%,
-      rgb(0 0 0 / 0.88) 43%,
-      rgb(0 0 0 / 0.52) 62%,
-      rgb(0 0 0 / 0.18) 82%,
-      transparent 100%
-    );
-  }
-}
-
-/* Mobile hero: responsive portrait height and seamless image-to-canvas blending
-   shared by light and dark themes. */
-@media (width < 768px) {
-  :root {
-    --hero-mobile-photo-height: clamp(22rem, 75vw, 34rem);
-  }
-
-  .hero-background-photo,
-  :root.dark .hero-background-photo,
-  :root:not(.dark) .hero-background-photo {
-    left: 50%;
-    right: auto;
-    width: 100vw;
-    max-width: none;
-    height: var(--hero-mobile-photo-height);
-    transform: translateX(-50%);
-    object-fit: cover;
-    object-position: center top;
-    /* Wider feather at the perimeter dissolves the photo boundary into the hero canvas. */
-    -webkit-mask-image: radial-gradient(
-      ellipse 74% 84% at 50% 34%,
-      #000 0%,
-      #000 30%,
-      rgb(0 0 0 / 0.90) 44%,
-      rgb(0 0 0 / 0.62) 62%,
-      rgb(0 0 0 / 0.28) 82%,
-      transparent 100%
-    );
-    mask-image: radial-gradient(
-      ellipse 74% 84% at 50% 34%,
-      #000 0%,
-      #000 30%,
-      rgb(0 0 0 / 0.90) 44%,
-      rgb(0 0 0 / 0.62) 62%,
-      rgb(0 0 0 / 0.28) 82%,
-      transparent 100%
-    );
-  }
-
-  /* Keep the photo layer clean; blend its lower edge into the content canvas below. */
-  .hero-photo-blend {
-    height: var(--hero-mobile-photo-height);
-    background: none;
-  }
-
-  .hero-content {
-    padding-top: var(--hero-mobile-photo-height);
-    /* The gradient starts before the photo ends, so no hard seam forms between
-       the portrait and the content surface. Uses the active theme canvas color. */
-    background: linear-gradient(
-      180deg,
-      transparent 0%,
-      transparent calc(var(--hero-mobile-photo-height) * 0.66),
-      color-mix(in oklab, var(--background) 12%, transparent) calc(var(--hero-mobile-photo-height) * 0.76),
-      color-mix(in oklab, var(--background) 48%, transparent) calc(var(--hero-mobile-photo-height) * 0.89),
-      var(--background) var(--hero-mobile-photo-height),
-      var(--background) 100%
-    );
-  }
-}
-
-
-/* ==========================================================================
-   LIGHT THEME COLOR SYSTEM — unified neutral / sage / brand-lime hierarchy
-   60% primary canvas · 30% secondary surfaces · 10% controlled brand accent
-   Dark theme declarations and component geometry remain intentionally intact.
-   ========================================================================== */
-
-
-/* Nothing shows through the light header, so there is nothing to blur (and no filter to repaint while scrolling). */
-
-:root:not(.dark) .home-section-divider.bg-secondary\/50 { background-color: var(--secondary); }
-:root:not(.dark) .bg-grid { background-color: transparent; }
-
-/* Services: remove the unrelated blue, amber and purple card tints. */
-:root:not(.dark) .home-service-card,
-:root:not(.dark) .home-service-card--1,
-:root:not(.dark) .home-service-card--2,
-:root:not(.dark) .home-service-card--3,
-:root:not(.dark) .home-service-card--4 {
-  background: linear-gradient(145deg,
-    color-mix(in oklab, var(--card) 96%, var(--secondary)) 0%,
-    var(--card) 72%) !important;
-  border-color: var(--border);
-  box-shadow: 0 14px 38px -30px oklch(0.22 0.025 255 / 0.28);
-}
-
-/* ==========================================================================
-   Accent surfaces — named components instead of utility-class selectors.
-   Light: soft sage (never saturated lime). Dark: the original lime tints.
-   ========================================================================== */
-.service-chip {
-  color: oklch(0.34 0.055 145);
-  background: oklch(0.95 0.025 135);
-  border-color: oklch(0.86 0.035 140);
-}
-.dark .service-chip {
-  color: var(--foreground);
-  background: oklch(0.78 0.18 130 / 0.1);
-  border-color: oklch(0.78 0.18 130 / 0.35);
-}
-.service-audience {
-  background: oklch(0.965 0.018 140);
-  border-color: oklch(0.89 0.025 140);
-}
-.service-audience-label { color: oklch(0.39 0.075 145); }
-.dark .service-audience {
-  background: oklch(0.78 0.18 130 / 0.07);
-  border-color: oklch(0.78 0.18 130 / 0.25);
-}
-.dark .service-audience-label { color: oklch(0.82 0.16 130); }
-.service-icon-tile {
-  color: oklch(0.48 0.14 135);
-  background: oklch(0.78 0.18 130 / 0.1);
-  border-color: oklch(0.86 0.035 140);
-}
-.dark .service-icon-tile {
-  color: oklch(0.84 0.17 130);
-  border-color: oklch(0.78 0.18 130 / 0.35);
-}
-.work-tag {
-  background: var(--accent);
-  color: var(--accent-foreground);
-}
-.dark .work-tag { background: color-mix(in oklab, var(--accent) 70%, transparent); }
-
-
-/* Accent text and brand gradient: one named class per role, both themes in one place. */
-.accent-text { color: var(--emphasis); }
-
-
-.name-gradient {
-  background-image: linear-gradient(to right, oklch(0.46 0.16 137), oklch(0.54 0.19 132), oklch(0.42 0.16 148));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.dark .name-gradient {
-  background-image: linear-gradient(to right, var(--signal), oklch(0.82 0.2 132), oklch(0.7 0.19 145));
-}
-
-
-/* Service card actions: the two buttons share one row (two equal halves) for as long as both labels fit on one
-   line. As soon as one of them would have to wrap, the second button drops below the first and both go full
-   width (stacked). There are no breakpoints: the browser decides from the real label widths, so it stays right
-   whatever the card width, the font size or the wording.
-   How: each button may not be narrower than its own label (min-width: max-content), so the flex line breaks
-   exactly when the two labels no longer fit side by side; flex: 1 1 0 makes them equal halves while they do.
-   The row is a size container so that a card narrower than 16rem (a label wider than the card, only possible
-   with a huge root font size) falls back to plain stacked full-width buttons whose label may wrap. */
-.service-cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; container-type: inline-size; }
-.service-cta-row > a { flex: 1 1 100%; }
-@container (width >= 16rem) {
-  .service-cta-row > a { flex: 1 1 0; min-width: max-content; max-width: 100%; }
-}
-
-/* Service detail icons and package labels: soft sage, never high-saturation lime. */
-:root:not(.dark) .service-detail-section .bg-accent,
-:root:not(.dark) .contact-details .bg-accent,
-:root:not(.dark) .contact-link .bg-accent {
-  background: var(--accent);
-  color: var(--accent-foreground);
-}
-:root:not(.dark) .service-detail-section .bg-accent\/50,
-:root:not(.dark) .service-detail-section .bg-accent\/20 {
-  background-color: color-mix(in oklab, var(--accent) 58%, var(--card));
-}
-
-/* Portfolio and case-study surfaces share the same card, border and badge system. */
-:root:not(.dark) .home-proof-atmosphere {
-  background: linear-gradient(180deg,
-    oklch(0.978 0.012 140) 0%,
-    var(--background) 46%,
-    oklch(0.975 0.01 150) 100%);
-}
-:root:not(.dark) .home-proof-atmosphere .testimonial-section { background: transparent; }
-
-
-:root:not(.dark) .process-journey-number {
-  border-color: oklch(0.85 0.035 140);
-  background: var(--card);
-  color: oklch(0.34 0.055 145);
-}
-
-
-/* Brand accents remain visible in small, intentional roles. */
-
-:root:not(.dark) .portfolio-project-card,
-:root:not(.dark) .service-detail-section { border-color: var(--border); }
-:root:not(.dark) .contact-details a:hover { color: oklch(0.34 0.07 145); }
-
-
-/* ===== Ambient hosts =====
-   The element that holds an ambient layer (components/ui/Ambient.tsx; the layers' own rules are in Ambient.module.css):
-   it makes its own stacking context so the layer can sit behind the content (z-index -1) and clips it (`ambient-host`
-   clips both axes, `ambient-grid-host` only vertically, because the grid is full-bleed). */
-.ambient-host,
-.ambient-grid-host {
-  position: relative;
-  isolation: isolate;
-}
-.ambient-host { overflow: hidden; }
-.ambient-grid-host { overflow-y: clip; }
-
-
-/* ===== Hero portrait: one transparent cut-out for both themes =====
-   One mask per theme, used at every breakpoint (phones, tablet and desktop alike): there is no
-   breakpoint-specific override, so the portrait blends the same way at every width.
-   The photo is a head-and-shoulders cut-out with a black suit. A black edge that fades through partial
-   opacity reads as grey smoke on a light canvas, so the blend is one smooth round fade that only starts
-   below the shoulders: the face, hair and shoulders stay fully clear and the suit dissolves downwards
-   and rounds off from the shoulder tips. Light keeps ~85% of the frame clear, dark ~80%. Only the mask
-   changes; the photo is never filtered. The mask is in element coordinates, so every breakpoint shares it.
-   The second layer (intersected, see mask-composite on .hero-background-photo) only softens the last 5% at
-   each side, where the cropped box would otherwise leave a short vertical edge at the shoulder tips. */
-:root:not(.dark) {
-  --hero-portrait-mask: radial-gradient(ellipse 80% 64% at 50% 36%,
-    #000 0%, #000 76.0%,
-    rgb(0 0 0 / 0.957) 79.0%,
-    rgb(0 0 0 / 0.844) 82.0%,
-    rgb(0 0 0 / 0.684) 85.0%,
-    rgb(0 0 0 / 0.500) 88.0%,
-    rgb(0 0 0 / 0.316) 91.0%,
-    rgb(0 0 0 / 0.156) 94.0%,
-    rgb(0 0 0 / 0.043) 97.0%,
-    transparent 100.0%),
-    linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
-}
-:root.dark {
-  --hero-portrait-mask: radial-gradient(ellipse 80% 64% at 50% 36%,
-    #000 0%, #000 68.0%,
-    rgb(0 0 0 / 0.957) 72.0%,
-    rgb(0 0 0 / 0.844) 76.0%,
-    rgb(0 0 0 / 0.684) 80.0%,
-    rgb(0 0 0 / 0.500) 84.0%,
-    rgb(0 0 0 / 0.316) 88.0%,
-    rgb(0 0 0 / 0.156) 92.0%,
-    rgb(0 0 0 / 0.043) 96.0%,
-    transparent 100.0%),
-    linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
-}
-:root:not(.dark) .hero-background-photo,
-:root.dark .hero-background-photo {
-  -webkit-mask-image: var(--hero-portrait-mask);
-  mask-image: var(--hero-portrait-mask);
-}
-/* On phones the portrait is a square so the whole bust shows and the fade starts at the shoulders at every width. */
-@media (width < 768px) {
-  :root { --hero-mobile-photo-height: min(100vw, 34rem); }
-  .hero-background-photo,
-  :root.dark .hero-background-photo,
-  :root:not(.dark) .hero-background-photo {
-    width: var(--hero-mobile-photo-height);
-  }
-}
-/* Dark theme: a soft green light behind the head separates black hair and suit from the dark canvas.
-   It is CSS behind the photo, not an effect on it. */
-:root.dark .hero-photo-stage::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: var(--page-gutter);
-  width: 46%;
-  pointer-events: none;
-  background: radial-gradient(ellipse 60% 55% at 50% 38%, oklch(0.45 0.09 150 / 0.5), transparent 70%);
-}
-@media (width < 768px) {
-  :root.dark .hero-photo-stage::before {
-    top: 0;
-    bottom: auto;
-    right: auto;
-    left: 50%;
-    width: var(--hero-mobile-photo-height);
-    height: var(--hero-mobile-photo-height);
-    transform: translateX(-50%);
-  }
-}
-/* Tablet: the glow follows the portrait box (same width, same aspect ratio, same bottom edge). */
-@media (min-width: 768px) and (width < 1024px) {
-  :root.dark .hero-photo-stage::before {
-    top: auto;
-    bottom: 0;
-    width: 46%;
-    height: auto;
-    aspect-ratio: 471 / 544;
-  }
-}
-/* Compact tablet: the portrait box is frozen (see the hero rules above), so the glow is too. */
-@media (min-width: 768px) and (width < 904px) {
-  :root.dark .hero-photo-stage::before {
-    width: calc(30rem * 471 / 544);
-    height: 30rem;
-  }
-}
-

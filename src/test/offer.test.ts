@@ -42,24 +42,21 @@ describe("Package offer", () => {
     expect(component.match(/<Button\b/g)?.length).toBe(1);
     expect(component.match(/variant="primary"/g)?.length).toBe(1);
     // A full-bleed section with the normal container inside (not a card), moving gradient from the ambient system.
-    expect(component).toMatch(/<section[^>]*home-package-band/);
+    expect(component).toMatch(/<section[^>]*bg-\[linear-gradient\(to_bottom,transparent_0%,transparent_40%,var\(--secondary\)_100%\)\] dark:bg-none/);
     expect(component).toContain("container-page");
     expect(component).toContain('<AmbientGlow variant="package" />');
     expect(component).not.toContain("rounded-[2rem]");
 
     // It has no colour of its own: transparent over the page gradient, so it merges with the sections around it.
-    const css = read("src/app/globals.css");
-    const start = css.indexOf(".home-package-band {");
-    const rule = css.slice(start, css.indexOf("}", start));
-    expect(rule).not.toContain("oklch(");
-    expect(rule).not.toContain("border");
-    expect(css).toContain(":root.dark .home-package-band { background: none; }");
+    // The gradient is a Tailwind class (transparent to the flat `--secondary` below, light theme only: `dark:bg-none`),
+    // and the section sets no border and no fixed colour.
+    expect(component).not.toMatch(/<section[^>]*(oklch\(|\bborder\b)/);
+    expect(read("src/app/globals.css")).not.toContain("home-package-band");
     // Like every other home section, the band is bounded by full-width hairlines: the Services section above keeps
-    // its bottom rule (the band's top line), and the band has its own `home-section-divider` rule (its bottom line).
+    // its bottom rule (the band's top line), and the band has its own `section-divider` rule (its bottom line).
     const servicesSection = read("src/features/home/services/HomeServicesSection.tsx");
-    expect(servicesSection).toMatch(/home-section-divider home-services-section/);
-    expect(servicesSection).not.toMatch(/home-section-divider--no-bottom-rule home-services-section/);
-    expect(component).toMatch(/<section[^>]*home-package-band home-section-divider/);
+    expect(servicesSection).toMatch(/<section className="section-divider /);
+    expect(component).toMatch(/<section[^>]*className="section-divider /);
 
     // The ambient variant fades out at the band's top and bottom, and stands still on phones and with reduced motion.
     const ambient = read("src/components/ui/Ambient.module.css");

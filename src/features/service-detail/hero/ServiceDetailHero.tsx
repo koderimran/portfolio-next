@@ -18,7 +18,7 @@ export function ServiceDetailHero({ service, page }: { service: Service; page: S
   ];
 
   return (
-    <section className="bg-grid rule-b ambient-host">
+    <section className="bg-grid rule-b relative isolate overflow-hidden">
       <AmbientGlow />
       <div className="container-page grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:py-20">
         <div>
@@ -36,7 +36,7 @@ export function ServiceDetailHero({ service, page }: { service: Service; page: S
             {page.heading} <Accent inlineBlock>{page.headingAccent}</Accent>
           </h1>
           <p className="animate-rise mt-4 text-lg text-muted-foreground md:max-w-xl" style={{ animationDelay: "180ms" }}>{service.short}</p>
-          <div className="page-hero-actions animate-rise mt-6 flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center" style={{ animationDelay: "270ms" }}>
+          <div className="animate-rise mt-6 flex flex-col flex-wrap gap-3 max-md:*:min-w-0 md:flex-row md:items-center" style={{ animationDelay: "270ms" }}>
             <Button href="/contact" variant="primary" size="lg" arrow="right" className="w-full md:w-auto">
               {copy.hero.primary}
             </Button>
@@ -54,7 +54,7 @@ export function ServiceDetailHero({ service, page }: { service: Service; page: S
 
         <aside className="animate-rise rounded-[1.75rem] border bg-card p-5 shadow-soft sm:p-7" style={{ animationDelay: "240ms" }}>
           <div className="flex items-center gap-3.5">
-            <span className="service-icon-tile grid size-12 shrink-0 place-items-center rounded-2xl border" aria-hidden="true">
+            <span className="grid size-12 shrink-0 place-items-center rounded-2xl border text-(--tile-fg) bg-(--tile-bg) border-(--tile-border)" aria-hidden="true">
               <Icon className="size-6" strokeWidth={1.7} />
             </span>
             <div className="min-w-0">

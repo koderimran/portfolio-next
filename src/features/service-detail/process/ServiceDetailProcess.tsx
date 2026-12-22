@@ -10,7 +10,7 @@ export function ServiceDetailProcess({ service }: { service: Service }) {
   const steps = SERVICE_PROCESSES[service.slug] ?? [];
 
   return (
-    <section className="ambient-grid-host container-page pb-16 md:pb-24">
+    <section className="relative isolate overflow-y-clip container-page pb-16 md:pb-24">
       <AmbientGrid />
       <SectionHead eyebrow={copy.process.eyebrow} title={copy.process.title} />
       <ProcessSteps steps={steps} />

@@ -20,7 +20,7 @@ export function ContactSection() {
   }
   const field = "w-full rounded-xl border border-input bg-background px-4 py-3 outline-none focus:ring-2 focus:ring-ring";
   return (
-    <section className="bg-grid ambient-host">
+    <section className="bg-grid relative isolate overflow-hidden">
       <AmbientGlow />
       <div className="container-page grid gap-8 py-12 sm:gap-10 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-12 lg:py-20">
         <div>
@@ -33,7 +33,7 @@ export function ContactSection() {
             <li className="flex items-center gap-4 font-semibold"><span className="grid size-11 place-items-center rounded-xl bg-accent"><MapPin className="size-5" /></span>{SITE.location}</li>
           </ul>
         </div>
-        <form onSubmit={submit} className="animate-rise min-w-0 space-y-4 rounded-3xl border bg-card p-5 shadow-soft sm:p-7 lg:p-8" style={{ animationDelay: "180ms" }}>
+        <form onSubmit={submit} className="animate-rise min-w-0 space-y-4 rounded-3xl border bg-card p-5 shadow-soft md:p-7 lg:p-8" style={{ animationDelay: "180ms" }}>
           <div>
             <p className="mb-3 text-sm font-semibold">{form.needLabel}</p>
             <div className="flex flex-wrap gap-2">

@@ -5,6 +5,7 @@ import { SITE } from "@/config/site";
 import { Reveal } from "@/components/ui/Reveal";
 import { Accent } from "@/components/ui/Accent";
 import { Button } from "@/components/ui/button";
+import { StepNumber } from "@/components/ui/StepNumber";
 
 /** Why work with Imran: the short bio on the left and the numbered reasons on the right. */
 export function ServiceDetailWhy({ page }: { page: ServicePage }) {
@@ -34,7 +35,7 @@ export function ServiceDetailWhy({ page }: { page: ServicePage }) {
           <div className="grid gap-5">
             {page.reasons.map((reason, index) => (
               <Reveal key={reason.title} as="article" delay={index * 85} className="flex gap-5 rounded-3xl border bg-card p-6 sm:p-7">
-                <span className="process-journey-number shrink-0" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <StepNumber number={index + 1} className="shrink-0" />
                 <div className="min-w-0">
                   <h3 className="font-display text-xl font-bold leading-tight tracking-tight">{reason.title}</h3>
                   <p className="mt-2 leading-relaxed text-muted-foreground">{reason.text}</p>

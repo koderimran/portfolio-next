@@ -2,6 +2,7 @@ import { SERVICE_PAGE_COPY as copy, type ServicePage } from "@/data/pages/servic
 import { SectionIntro } from "@/components/sections/SectionIntro";
 import { Reveal } from "@/components/ui/Reveal";
 import { Accent } from "@/components/ui/Accent";
+import { StepNumber } from "@/components/ui/StepNumber";
 
 /** Who the service is for (three cards). */
 export function ServiceDetailAudience({ page }: { page: ServicePage }) {
@@ -15,7 +16,7 @@ export function ServiceDetailAudience({ page }: { page: ServicePage }) {
       <div className="mt-8 grid gap-5 md:grid-cols-3">
         {page.audiences.map((audience, index) => (
           <Reveal key={audience.title} as="article" delay={index * 85} className="hover-lift rounded-3xl border bg-card p-6 sm:p-8">
-            <span className="process-journey-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            <StepNumber number={index + 1} />
             <h3 className="mt-5 font-display text-xl font-bold leading-tight tracking-tight">{audience.title}</h3>
             <p className="mt-3 leading-relaxed text-muted-foreground">{audience.text}</p>
           </Reveal>

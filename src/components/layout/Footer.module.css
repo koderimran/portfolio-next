@@ -13,27 +13,12 @@
    Under the baseline sits a fine ruler (.axis, a chart axis: the site is about measuring). Do not outline the
    letters with a CSS text stroke (the variable font has overlapping contours and the stroke draws them inside the
    letters). The name itself stands still (the glows behind it move).
-   The gradient text, the per-theme colour sets and the ruler can't be written with utilities, so they live here;
+   The gradient text and the ruler can't be written with utilities, so they live here (their colours are the
+   --fb-* tokens of styles/theme.css, one set for each theme);
    the box (grid, container, no selection) and the line's type are utilities in Footer.tsx. */
 .brand {
   --fb-ratio: 4.976;
   --fb-size: calc(100cqw / var(--fb-ratio));
-  --fb-a-bottom: oklch(0.17 0.035 160);
-  --fb-a-mid: oklch(0.36 0.055 158);
-  --fb-a-top: oklch(0.55 0.09 152 / 0.14);
-  --fb-b-bottom: oklch(0.48 0.16 143);
-  --fb-b-mid: oklch(0.76 0.22 130);
-  --fb-b-top: oklch(0.86 0.2 128 / 0.14);
-  --fb-axis: oklch(0.3 0.04 155 / 0.3);
-}
-:global(:root.dark) .brand {
-  --fb-a-bottom: oklch(0.98 0.006 95);
-  --fb-a-mid: oklch(0.8 0.02 150);
-  --fb-a-top: oklch(0.7 0.05 150 / 0.12);
-  --fb-b-bottom: oklch(0.92 0.2 130);
-  --fb-b-mid: oklch(0.78 0.18 140);
-  --fb-b-top: oklch(0.7 0.12 165 / 0.12);
-  --fb-axis: oklch(0.92 0.02 150 / 0.3);
 }
 
 /* The optical size is pinned (see above); font-variation-settings needs quotes, which a utility can't carry. */

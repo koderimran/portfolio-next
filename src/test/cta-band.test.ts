@@ -9,6 +9,9 @@ describe("Closing call-to-action band", () => {
   const band = read("src/components/sections/CtaBand.tsx");
   // The card, its colours per theme, the signal rings and the halo are in the CSS module beside the component.
   const css = read("src/components/sections/CtaBand.module.css");
+  // The colours of the card, one set per theme, are tokens in theme.css.
+  const theme = read("src/styles/theme.css");
+  const themeRule = (selector: string) => theme.slice(theme.indexOf(selector), theme.indexOf("\n}", theme.indexOf(selector)));
   const globals = read("src/app/globals.css");
 
   it("keeps its wording and one primary button", () => {
@@ -31,12 +34,21 @@ describe("Closing call-to-action band", () => {
   });
 
   it("is a light card in the light theme and the deep green card only in the dark theme", () => {
-    const base = css.slice(css.indexOf(".band {"), css.indexOf("}", css.indexOf(".band {")));
-    const dark = css.slice(css.indexOf(":global(:root.dark) .band {"), css.indexOf("}", css.indexOf(":global(:root.dark) .band {")));
+    const light = themeRule(":root {");
+    const dark = themeRule(":root.dark {");
 
-    expect(base).toContain("var(--card)");
-    expect(base).not.toContain("oklch(0.235");
-    expect(dark).toContain("oklch(0.235 0.035 155)");
+    // The module only reads the tokens, so it is the same card in both themes: the theme decides what the tokens are.
+    expect(css).toContain("background: var(--cta-background);");
+    expect(css).toContain("border: 1px solid var(--cta-border);");
+    expect(css).toContain("box-shadow: var(--cta-shadow);");
+    expect(css).not.toContain(".dark");
+    // Light: a card-colour gradient (var(--card)) with the lime and sky glows. Dark: the deep green card.
+    expect(light).toMatch(/--cta-background:[^;]*var\(--card\)/);
+    expect(/--cta-background:([^;]*);/.exec(light)?.[1]).not.toContain("--deep");
+    expect(dark).toContain("--cta-background: var(--deep-background);");
+    expect(dark).toContain("--cta-border: var(--deep-border);");
+    expect(dark).toContain("--cta-shadow: var(--deep-shadow);");
+    expect(theme).toMatch(/--deep-bg: var\(--night-24b?\);/);
   });
 
   it("is split into the heading and the offer, and the one button is the origin of the signal rings", () => {

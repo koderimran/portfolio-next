@@ -18,7 +18,10 @@ const rule = (source: string, selector: string) => {
   }
   throw new Error(`unclosed rule: ${selector}`);
 };
-const PALETTE = /--((?:sage|forest|ink|lime|night|cream|red)-\d+|white):/g;
+// A swatch is a family and a number (`sage-100`, `forest-43`), with a letter when two share one (`sage-98b`), or `white`.
+const FAMILIES = "sage|forest|ink|lime|night|cream|red|sky|moss|black|white";
+const SWATCH = `(?:(?:${FAMILIES})-\\d+[a-z]?|white)`;
+const PALETTE = new RegExp(`--(${SWATCH}):`, "g");
 /** The roles every theme has to set (the names behind `bg-background`, `text-muted-foreground`, `var(--rule)`, ...). */
 const withForeground = (names: string[]) => names.flatMap((n) => [n, `${n}-foreground`]);
 const ROLES = [
@@ -98,10 +101,29 @@ describe("Styles folder", () => {
     }
     // Every swatch the themes use exists in token.css, and every swatch in token.css is used by a theme (no dead colours).
     const defined = new Set([...token.matchAll(PALETTE)].map((m) => m[1]));
-    const used = new Set([...theme.matchAll(/var\(--((?:sage|forest|ink|lime|night|cream|red)-\d+|white)\)/g)].map((m) => m[1]));
+    const used = new Set([...theme.matchAll(new RegExp(`var\\(--(${SWATCH})\\)`, "g"))].map((m) => m[1]));
     expect([...used].filter((n) => !defined.has(n))).toEqual([]);
     expect([...defined].filter((n) => !used.has(n))).toEqual([]);
     expect(theme).not.toMatch(PALETTE);
+  });
+
+  it("keeps every colour number in token.css: the rest of the code uses a swatch name, or a swatch with another opacity", () => {
+    const root = rule(css("token"), ":root {");
+    // Each swatch is one opaque value, written once.
+    const values = [...root.matchAll(new RegExp(PALETTE.source + "\\s*oklch\\(([^)]+)\\)", "g"))].map((m) => m[2].trim().replace(/\s+/g, " "));
+    expect(new Set(values).size).toBe(values.length);
+    for (const value of values) expect(value, value).not.toContain("/");
+    // theme.css only writes `oklch(from var(--swatch) l c h / 0.5)`: a swatch with an opacity, never numbers of its own.
+    const loose = new RegExp(`oklch\\((?!from var\\(--${SWATCH}\\) l c h / [\\d.]+\\))`, "g");
+    expect(css("theme").match(loose) ?? []).toEqual([]);
+    // Components, modules and pages do not write a colour number at all.
+    const walk = (dir: string): string[] =>
+      readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((e) =>
+        e.isDirectory() ? (dir === "src" && e.name === "test" ? [] : walk(`${dir}/${e.name}`)) : /\.(tsx?|css)$/.test(e.name) ? [`${dir}/${e.name}`] : [],
+      );
+    for (const file of walk("src").filter((f) => f !== "src/styles/token.css" && f !== "src/styles/theme.css")) {
+      expect(read(file), file).not.toContain("oklch(");
+    }
   });
 
   it("puts the reset, the typography and the self-contained utilities in their own files", () => {
@@ -142,12 +164,12 @@ describe("Styles folder", () => {
     for (const name of ["page-frame", "rule-t", "rule-b", "container-page", "bg-grid", "shadow-soft", "eyebrow", "animate-rise", "animate-menu-in"]) {
       expect(globals, name).not.toContain(`@utility ${name} `);
     }
-    expect(globals).not.toMatch(/var\(--(?:sage|forest|ink|lime|night|cream|red)-\d+\)|var\(--white\)/);
+    expect(globals).not.toMatch(new RegExp(`var\\(--${SWATCH}\\)`));
     // The components and pages do not use the swatches either.
     const walk = (dir: string): string[] =>
       readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : /\.tsx?$/.test(e.name) ? [`${dir}/${e.name}`] : []));
     for (const file of [...walk("src/components"), ...walk("src/app")]) {
-      expect(read(file), file).not.toMatch(/var\(--(?:sage|forest|ink|lime|night|cream|red)-\d+\)/);
+      expect(read(file), file).not.toMatch(new RegExp(`var\\(--${SWATCH}\\)`));
     }
     expect(existsSync(join(ROOT, "src/styles/globals.css"))).toBe(false);
   });

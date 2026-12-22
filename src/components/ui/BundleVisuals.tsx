@@ -305,33 +305,33 @@ export function AuditVisual() {
   ];
   return (
     <div className="relative mx-auto w-full max-w-sm" aria-hidden="true">
-      <div className="rounded-3xl bg-[oklch(0.985_0.006_95)] p-5 text-[oklch(0.22_0.025_255)] shadow-[0_30px_60px_-30px_oklch(0.1_0.02_155/0.7)] sm:p-6">
+      <div className="rounded-3xl bg-(--mock-bg) p-5 text-(--mock-fg) shadow-[0_30px_60px_-30px_var(--mock-shadow)] sm:p-6">
         <div className="flex items-center justify-between gap-3">
           <span className="inline-flex items-center gap-2 text-sm font-bold">
             <CalendarCheck className="size-4" /> Free audit
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[oklch(0.90_0.17_128)] px-2.5 py-1 text-[11px] font-bold leading-none text-[oklch(0.20_0.035_255)]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-(--brand-lime) px-2.5 py-1 text-[11px] font-bold leading-none text-(--brand-lime-ink)">
             <Clock className="size-3" /> 30 min
           </span>
         </div>
         <ul className="mt-5 space-y-3">
           {rows.map(({ label, Icon }) => (
-            <li key={label} className="flex items-center gap-3 rounded-2xl border border-[oklch(0.9_0.01_135)] bg-white px-3.5 py-3">
-              <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-[oklch(0.94_0.035_132)] text-[oklch(0.29_0.045_145)]">
+            <li key={label} className="flex items-center gap-3 rounded-2xl border border-(--mock-line) bg-white px-3.5 py-3">
+              <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-(--mock-tile-bg) text-(--mock-tile-fg)">
                 <Icon className="size-4" strokeWidth={1.8} />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-bold leading-tight">{label}</span>
-                <span className="mt-1.5 block h-1.5 w-3/4 rounded-full bg-[oklch(0.92_0.008_135)]" />
+                <span className="mt-1.5 block h-1.5 w-3/4 rounded-full bg-(--mock-skeleton)" />
               </span>
-              <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[oklch(0.90_0.17_128)] text-[oklch(0.20_0.035_255)]">
+              <span className="grid size-5 shrink-0 place-items-center rounded-full bg-(--brand-lime) text-(--brand-lime-ink)">
                 <Check className="size-3" strokeWidth={3} />
               </span>
             </li>
           ))}
         </ul>
-        <div className="mt-4 flex items-center gap-2.5 rounded-2xl bg-[oklch(0.235_0.035_155)] px-3.5 py-3 text-sm font-semibold text-[oklch(0.96_0.008_95)]">
-          <Wallet className="size-4 shrink-0 text-[oklch(0.90_0.17_128)]" />
+        <div className="mt-4 flex items-center gap-2.5 rounded-2xl bg-(--deep-bg) px-3.5 py-3 text-sm font-semibold text-(--deep-fg)">
+          <Wallet className="size-4 shrink-0 text-(--brand-lime)" />
           One scope-based quote
         </div>
       </div>

@@ -10,6 +10,8 @@ describe("Footer", () => {
   const footer = chrome.slice(chrome.indexOf("export function Footer"));
   // The brand name's colours, gradient text and ruler are in the CSS module beside the component.
   const css = read("src/components/layout/Footer.module.css");
+  // ...and its colours, one set per theme, are tokens in theme.css.
+  const theme = read("src/styles/theme.css");
   const globals = read("src/app/globals.css");
 
   it("keeps the links search engines and visitors rely on", () => {
@@ -86,17 +88,19 @@ describe("Footer", () => {
   });
 
   it("sets the first word in ink and the rest in the logo's lime, each with one gradient from the bottom of the letters to the top", () => {
-    const block = css.slice(css.indexOf(".brand {"), css.indexOf("}", css.indexOf(".brand {")));
-    const dark = css.slice(css.indexOf(":global(:root.dark) .brand {"), css.indexOf("}", css.indexOf(":global(:root.dark) .brand {")));
+    const light = theme.slice(theme.indexOf(":root {"), theme.indexOf(":root.dark {"));
+    const dark = theme.slice(theme.indexOf(":root.dark {"), theme.indexOf("@media (min-width: 1024px)"));
 
     expect(css).toContain("linear-gradient(to top, var(--fb-a-bottom) 0%, var(--fb-a-mid)");
     expect(css).toContain("linear-gradient(to top, var(--fb-b-bottom) 0%, var(--fb-b-mid)");
     expect(css).toContain("background-clip: text");
     // The top stops have a low alpha in both themes, so the letters melt into whatever is behind them.
-    for (const part of [block, dark]) {
-      expect(part).toMatch(/--fb-a-top: oklch\([^)]*\/ 0\.\d+\)/);
-      expect(part).toMatch(/--fb-b-top: oklch\([^)]*\/ 0\.\d+\)/);
+    for (const part of [light, dark]) {
+      expect(part).toMatch(/--fb-a-top: oklch\(from var\(--[a-z0-9-]+\) l c h \/ 0\.\d+\)/);
+      expect(part).toMatch(/--fb-b-top: oklch\(from var\(--[a-z0-9-]+\) l c h \/ 0\.\d+\)/);
     }
+    // The module itself has no colour of its own: it only reads the tokens.
+    expect(css).not.toMatch(/--fb-[ab]-(bottom|mid|top):/);
     // The name stands still, and it is not outlined (the variable font's overlapping contours show through a stroke).
     expect(css).not.toContain("footer-brand-flow");
     expect(css).not.toMatch(/-webkit-text-stroke(-color)?\s*:/);

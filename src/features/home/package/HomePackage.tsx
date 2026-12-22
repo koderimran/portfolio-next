@@ -34,7 +34,7 @@ export function HomePackage() {
         <Reveal className="min-w-0">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-ring">{home.eyebrow}</p>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[oklch(0.90_0.17_128)] px-3 py-1 text-xs font-extrabold text-[oklch(0.20_0.035_255)]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-(--brand-lime) px-3 py-1 text-xs font-extrabold text-(--brand-lime-ink)">
               <BadgePercent className="size-3.5" aria-hidden="true" />
               {home.pill}
             </span>

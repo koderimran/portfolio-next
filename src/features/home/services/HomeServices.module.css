@@ -17,12 +17,7 @@
 
 /* "Who it's for": a pale sage box in the light theme, the lime tint in the dark theme. */
 .audience {
-  background: oklch(0.965 0.018 140);
-  border-color: oklch(0.89 0.025 140);
+  background: var(--audience-bg);
+  border-color: var(--audience-border);
 }
-.audienceLabel { color: oklch(0.39 0.075 145); }
-:global(.dark) .audience {
-  background: oklch(0.78 0.18 130 / 0.07);
-  border-color: oklch(0.78 0.18 130 / 0.25);
-}
-:global(.dark) .audienceLabel { color: oklch(0.82 0.16 130); }
+.audienceLabel { color: var(--audience-label); }

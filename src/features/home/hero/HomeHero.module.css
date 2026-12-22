@@ -236,7 +236,7 @@
   pointer-events: none;
 }
 .location {
-  --beep: oklch(0.6 0.18 148);
+  --beep: var(--hero-beep);
   position: absolute;
   right: var(--page-gutter);
   bottom: 1rem;
@@ -562,7 +562,7 @@
   right: var(--page-gutter);
   width: 46%;
   pointer-events: none;
-  background: radial-gradient(ellipse 60% 55% at 50% 38%, oklch(0.45 0.09 150 / 0.5), transparent 70%);
+  background: radial-gradient(ellipse 60% 55% at 50% 38%, var(--hero-portrait-glow), transparent 70%);
 }
 @media (width < 768px) {
   :global(:root.dark) .stage::before {
@@ -595,11 +595,8 @@
 
 /* ===== The name in the greeting: the brand's green gradient on the letters ===== */
 .nameGradient {
-  background-image: linear-gradient(to right, oklch(0.46 0.16 137), oklch(0.54 0.19 132), oklch(0.42 0.16 148));
+  background-image: var(--name-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-:global(.dark) .nameGradient {
-  background-image: linear-gradient(to right, var(--signal), oklch(0.82 0.2 132), oklch(0.7 0.19 145));
 }

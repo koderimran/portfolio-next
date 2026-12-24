@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ElementType, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import styles from "./Reveal.module.css";
 
@@ -21,9 +21,12 @@ type RevealProps = {
  * Fades + slides content up when it scrolls into view.
  * Runs once, respects prefers-reduced-motion (content shows instantly).
  */
-export function Reveal({ children, className, id, delay = 0, as = "div" }: RevealProps) {
-  const Tag: ElementType = as;
+export function Reveal({ children, className, id, delay = 0, as: Tag = "div" }: RevealProps) {
   const ref = useRef<HTMLElement | null>(null);
+  // A callback ref fits every tag that `as` allows; a ref object would need a cast for each of them.
+  const setRef = useCallback((node: HTMLElement | null) => {
+    ref.current = node;
+  }, []);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -50,7 +53,7 @@ export function Reveal({ children, className, id, delay = 0, as = "div" }: Revea
 
   return (
     <Tag
-      ref={ref}
+      ref={setRef}
       id={id}
       className={cn("reveal", styles.reveal, visible && "is-visible", className)}
       style={delay ? { transitionDelay: `${Math.min(delay, MAX_STAGGER_MS)}ms` } : undefined}

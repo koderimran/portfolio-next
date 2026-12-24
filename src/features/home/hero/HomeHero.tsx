@@ -27,7 +27,7 @@ export function HomeHero() {
         <div className={styles.row}>
           <div className={styles.copy}>
             <p className="animate-rise mt-5 font-display text-4xl font-semibold leading-none tracking-[-0.04em] text-foreground sm:text-[2.75rem]" style={{ animationDelay: "45ms" }}>{hero.greeting.lead}<span className={cn(styles.nameGradient, "font-extrabold")}>{hero.greeting.name}</span></p>
-            <h1 className={cn(styles.title, "title-settle mt-5 text-4xl font-bold leading-[1.05] tracking-tight lg:text-6xl")}>
+            <h1 className={cn(styles.title, "animate-title-settle mt-5 text-4xl font-bold leading-[1.05] tracking-tight lg:text-6xl")}>
               <span className={styles.titleLine}>{hero.title.line1}</span>
               <span className={styles.titleLine}>{hero.title.line2.lead}<Accent>{hero.title.line2.accent}</Accent></span>
             </h1>

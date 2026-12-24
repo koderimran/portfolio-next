@@ -31,7 +31,7 @@ export function Faq({ items = FAQS }: { items?: readonly { q: string; a: string 
             </span>
           </summary>
           <div className="grid grid-cols-[1.5rem_minmax(0,1fr)_2rem] gap-[0.55rem] px-1 pb-[1.6rem] min-[380px]:grid-cols-[1.8rem_minmax(0,1fr)_2.25rem] min-[380px]:gap-[0.65rem] sm:gap-4 md:grid-cols-[3.25rem_minmax(0,1fr)_2.5rem]">
-            <p className="col-start-2 max-w-[52rem] text-[0.92rem] leading-[1.8] text-muted-foreground group-open:animate-[text-reveal-load_var(--dur-slow)_var(--ease-out)_both] group-open:motion-reduce:animate-none group-open:motion-reduce:transition-none">{f.a}</p>
+            <p className="col-start-2 max-w-[52rem] text-[0.92rem] leading-[1.8] text-muted-foreground group-open:animate-text-reveal-load">{f.a}</p>
           </div>
         </details>
       ))}

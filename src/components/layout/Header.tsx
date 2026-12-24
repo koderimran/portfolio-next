@@ -9,7 +9,11 @@ import { useTheme } from "@/components/layout/ThemeProvider";
 import { LOGO } from "@/config/site";
 import { NAV } from "@/config/navigation";
 import { BOOK_CALL, HEADER } from "@/data/shared/common";
+import { cn } from "@/lib/utils";
 import styles from "./Header.module.css";
+
+/** The id of the phone menu, so the menu button can point at it (`aria-controls`). */
+const MENU_ID = "site-menu";
 
 function BrandLogo() {
   const { theme } = useTheme();
@@ -29,7 +33,7 @@ function ThemeToggle() {
     <Button
       variant="ghost"
       size="icon"
-      className={`${styles.toggle} shrink-0`}
+      className={cn(styles.toggle, "shrink-0")}
       onClick={(event) => {
         const box = event.currentTarget.getBoundingClientRect();
         toggleTheme({ x: box.left + box.width / 2, y: box.top + box.height / 2 });
@@ -38,8 +42,8 @@ function ThemeToggle() {
       title={label}
     >
       {/* Both icons stay mounted; CSS swaps them with a turn, so the change animates (Header.module.css). */}
-      <Moon className={`${styles.themeIcon} ${styles.moon} absolute inset-0 m-auto`} aria-hidden="true" />
-      <Sun className={`${styles.themeIcon} ${styles.sun} absolute inset-0 m-auto`} aria-hidden="true" />
+      <Moon className={cn(styles.themeIcon, styles.moon, "absolute inset-0 m-auto")} aria-hidden="true" />
+      <Sun className={cn(styles.themeIcon, styles.sun, "absolute inset-0 m-auto")} aria-hidden="true" />
     </Button>
   );
 }
@@ -69,6 +73,8 @@ function NavLink({
       href={href}
       onClick={onClick}
       aria-current={active ? "page" : undefined}
+      // Both classes stay on the link (no cn()): tailwind-merge would drop `text-muted-foreground` and turn the
+      // current link darker than it is on the live site.
       className={active ? `${className} ${activeClassName}` : className}
     >
       {children}
@@ -96,7 +102,7 @@ function BookCallButton({ block = false, onClick }: { block?: boolean; onClick?:
       variant="secondary"
       size="none"
       onClick={onClick}
-      className={`${PILL} ${styles.bookCall} ${block ? `${styles.bookCallBlock} ${PILL_BLOCK}` : PILL_INLINE}`}
+      className={cn(PILL, styles.bookCall, block ? [styles.bookCallBlock, PILL_BLOCK] : PILL_INLINE)}
     >
       <span className={styles.label}>{BOOK_CALL.label}</span>{" "}
       <span className={styles.badge} aria-hidden="true">
@@ -106,6 +112,11 @@ function BookCallButton({ block = false, onClick }: { block?: boolean; onClick?:
   );
 }
 
+/**
+ * The site header, sticky at the top: the logo, the main links (from 1024px), the theme button and the "Book a call"
+ * pill. Below 1024px the links move into a menu that the menu button opens; Escape closes it. Once the page is scrolled
+ * a little the header turns `compact` (a shorter bar with a tinted background), set on the header as `data-compact`.
+ */
 export function Header() {
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
@@ -118,6 +129,15 @@ export function Header() {
     window.addEventListener("scroll", updateHeader, { passive: true });
     return () => window.removeEventListener("scroll", updateHeader);
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
 
   return (
     <header
@@ -133,7 +153,7 @@ export function Header() {
           </Link>
         </div>
 
-        <nav className="hidden items-center justify-center gap-8 lg:flex">
+        <nav aria-label={HEADER.navLabel} className="hidden items-center justify-center gap-8 lg:flex">
           {NAV.map((n) => (
             <NavLink key={n.to} href={n.to} className={NAV_LINK} activeClassName="text-foreground">
               {n.label}
@@ -147,14 +167,14 @@ export function Header() {
 
         <div className="flex items-center gap-1 max-md:ml-auto lg:hidden">
           <ThemeToggle />
-          <Button variant="ghost" size="icon" className="rounded-md" aria-label={HEADER.menuLabel} aria-expanded={open} onClick={() => setOpen(!open)}>
+          <Button variant="ghost" size="icon" className="rounded-md" aria-label={HEADER.menuLabel} aria-expanded={open} aria-controls={MENU_ID} onClick={() => setOpen(!open)}>
             {open ? <X /> : <Menu />}
           </Button>
         </div>
       </div>
       {open && (
-        <div className="animate-menu-in rule-t bg-muted/50 motion-reduce:animate-none lg:hidden">
-          <nav className="container-page flex flex-col items-stretch pb-6 pt-4 text-left">
+        <div id={MENU_ID} className="animate-menu-in rule-t bg-muted/50 lg:hidden">
+          <nav aria-label={HEADER.navLabel} className="container-page flex flex-col items-stretch pb-6 pt-4 text-left">
             {NAV.map((n) => (
               <NavLink key={n.to} href={n.to} onClick={() => setOpen(false)} className={MENU_ITEM} activeClassName="text-foreground">
                 {n.label}

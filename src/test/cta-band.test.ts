@@ -56,7 +56,7 @@ describe("Closing call-to-action band", () => {
     expect(band).toContain("lg:before:w-px");
     expect(band).toMatch(/lg:grid-cols-\[/);
     // The button sits inside .signal, which draws the rings (::before) and the halo (::after).
-    expect(band).toMatch(/<div className=\{`\$\{styles\.signal\}[^`]*`\}>\s*<Button href=\{CTA_BAND\.href\} variant="primary" size="lg"/);
+    expect(band).toMatch(/<div className=\{cn\(styles\.signal, "[^"]*"\)\}>\s*<Button href=\{CTA_BAND\.href\} variant="primary" size="lg"/);
     expect(css).toContain(".signal::before {");
     expect(css).toContain("repeating-radial-gradient(circle");
     expect(css).toContain("animation: halo");

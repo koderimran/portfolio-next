@@ -1,5 +1,5 @@
 /* Typography: the fonts of the page, the look of headings, and the text helpers. The font stacks and the tracking values
-   are tokens (token.css). Component text sizes stay with their components in globals.css. */
+   are tokens (token.css). Component text sizes stay with their components. */
 @layer base {
   body {
     font-family: var(--font-sans);
@@ -25,4 +25,18 @@
   letter-spacing: var(--eyebrow-tracking);
   text-transform: uppercase;
   color: var(--color-muted-foreground);
+}
+
+/* The inner-page hero title (PageHero, AboutHero, ContactSection, PortfolioHero, ServiceDetailHero, PackageLanding): the
+   same responsive sizes as the home hero title. The sizes are fluid, so they stay here until the font-size map is set. */
+@utility page-hero-title {
+  font-size: 2.25rem;
+  line-height: 1.05;
+  letter-spacing: 0;
+
+  @media (width < 768px) { font-size: clamp(1.65rem, 7.1vw, 2.25rem); line-height: 1.08; max-width: 100%; }
+  @media (max-width: 380px) { font-size: clamp(1.5rem, 7vw, 1.75rem); }
+  @media (min-width: 768px) and (width < 1024px) { font-size: clamp(2.5rem, 4.4vw, 3rem); }
+  @media (min-width: 1024px) { font-size: 3rem; }
+  @media (min-width: 1200px) { font-size: 3.25rem; }
 }

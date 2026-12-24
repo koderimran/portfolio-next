@@ -96,7 +96,7 @@ export function BundleHeroVisual() {
         </div>
       </BrowserFrame>
 
-      <div className="animate-bundle-float motion-reduce:animate-none absolute right-0 top-0 z-10 w-[48%] rounded-2xl border bg-card p-3 shadow-soft sm:p-3.5">
+      <div className="animate-bundle-float absolute right-0 top-0 z-10 w-[48%] rounded-2xl border bg-card p-3 shadow-soft sm:p-3.5">
         <div className="flex items-center gap-2 text-xs font-bold">
           <span className="grid size-6 place-items-center rounded-lg border text-(--tile-fg) bg-(--tile-bg) border-(--tile-border)">
             <BarChart3 className="size-3.5" strokeWidth={1.8} />
@@ -113,7 +113,7 @@ export function BundleHeroVisual() {
         </ul>
       </div>
 
-      <div className="animate-bundle-float-late motion-reduce:animate-none absolute bottom-0 left-0 z-10 w-[52%] rounded-2xl border bg-card p-3 shadow-soft sm:p-3.5">
+      <div className="animate-bundle-float-late absolute bottom-0 left-0 z-10 w-[52%] rounded-2xl border bg-card p-3 shadow-soft sm:p-3.5">
         <div className="flex items-center gap-2 text-xs font-bold">
           <span className="grid size-6 place-items-center rounded-lg border text-(--tile-fg) bg-(--tile-bg) border-(--tile-border)">
             <Megaphone className="size-3.5" strokeWidth={1.8} />

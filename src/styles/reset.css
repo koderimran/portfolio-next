@@ -1,5 +1,7 @@
 /* Reset: the few global rules on top of Tailwind's own preflight: border colour, one keyboard-focus ring, page
-   scrolling, the page colours, and the guards that keep content from pushing the page wider than the screen. */
+   scrolling, the page colours, and the guards that keep content from pushing the page wider than the screen.
+   All of it is in the `base` layer, below every utility, so a class on an element (`max-w-none`, `min-w-full`) can still
+   override a guard. */
 @layer base {
   * { border-color: var(--color-border); }
   /* One keyboard-focus rule for every interactive element; component rules may override it. */
@@ -17,21 +19,25 @@
     background: var(--outer);
     color: var(--color-foreground);
   }
-}
 
-/* Responsive hardening: prevent intrinsic content from forcing viewport overflow. */
-img,
-svg,
-video,
-canvas {
-  max-width: 100%;
-}
-:where(main, section, article, aside, header, footer, nav, form, fieldset) {
-  min-width: 0;
-}
-input,
-select,
-textarea,
-button {
-  max-width: 100%;
+  /* Responsive hardening: prevent intrinsic content from forcing viewport overflow. */
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+  :where(main, section, article, aside, header, footer, nav, form, fieldset) {
+    min-width: 0;
+  }
+  input,
+  select,
+  textarea,
+  button {
+    max-width: 100%;
+  }
+  /* Phones: the document itself never scrolls sideways. */
+  @media (width < 768px) {
+    html, body { max-width: 100%; overflow-x: clip; }
+  }
 }

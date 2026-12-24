@@ -1,0 +1,131 @@
+/* Interactions: what a thing does when the pointer reaches it, a key focuses it or it is pressed and selected. Each one is a
+   `@utility`, so the hover, dark-theme and reduced-motion rules sit inside the utility they belong to, and a Tailwind
+   variant can go in front of it (`md:hover-lift`). */
+
+/* Card lift on hover */
+@utility hover-lift {
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-soft);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &:hover {
+      transform: none;
+      transition: none;
+    }
+  }
+}
+
+/* Underlined call-to-action link. A direct child icon (the arrow) travels along its own direction on hover. */
+@utility link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  text-underline-offset: 4px;
+  transition:
+    text-underline-offset var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+
+  & > svg {
+    flex: none;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  &:hover {
+    text-underline-offset: 7px;
+    color: color-mix(in oklab, var(--foreground) 70%, var(--ring));
+  }
+
+  &:hover > svg {
+    transform: translate(2px, -2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:hover > svg {
+      transform: none;
+    }
+  }
+}
+
+/* Selectable chips (service picker). Dark theme: unselected chips lift off the card, the chosen one fills signal lime. */
+@utility chip {
+  border: 1px solid var(--color-border);
+  background-color: var(--color-background);
+  color: var(--color-muted-foreground);
+  transition:
+    transform var(--dur-fast) ease,
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    background-color: var(--color-muted);
+    border-color: color-mix(in oklab, var(--border) 50%, var(--ring));
+    color: var(--color-foreground);
+  }
+
+  &:active {
+    transform: translateY(0) scale(0.97);
+  }
+
+  &[aria-pressed="true"] {
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-ink-foreground);
+  }
+
+  .dark & {
+    background-color: color-mix(in oklab, var(--card) 55%, var(--muted));
+    border-color: color-mix(in oklab, var(--border) 80%, var(--ring));
+    color: color-mix(in oklab, var(--muted-foreground) 55%, var(--foreground));
+  }
+
+  .dark &:hover {
+    background-color: var(--muted);
+    color: var(--color-foreground);
+  }
+
+  .dark &[aria-pressed="true"] {
+    background-color: var(--color-signal);
+    border-color: var(--color-signal);
+    color: var(--color-signal-foreground);
+    box-shadow: 0 8px 22px -10px color-mix(in oklab, var(--signal) 70%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:hover,
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+/* Skill / tag pills */
+@utility pill {
+  border: 1px solid var(--color-border);
+  background-color: var(--color-card);
+  transition:
+    transform var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    background-color var(--dur-fast) ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--border) 45%, var(--ring));
+    background-color: var(--color-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:hover {
+      transform: none;
+    }
+  }
+}

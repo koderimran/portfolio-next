@@ -44,7 +44,7 @@ export function PackageLanding({ bundle, copy, steps, showOffer = true }: { bund
         <div className="container-page grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:py-20">
           <div>
             <p className="eyebrow animate-rise">{bundle.name}</p>
-            <h1 className="page-hero-title title-settle mt-3 font-bold">
+            <h1 className="page-hero-title animate-title-settle mt-3 font-bold">
               {copy.hero.title.lead}<Accent>{copy.hero.title.accent}</Accent>
             </h1>
             <p className="animate-rise mt-4 text-lg text-muted-foreground md:max-w-xl" style={{ animationDelay: "180ms" }}>{bundle.summary}</p>
@@ -297,7 +297,7 @@ export function PackageLanding({ bundle, copy, steps, showOffer = true }: { bund
           <Reveal>
             <Portrait
               alt={copy.imran.portraitAlt}
-              className="mx-auto aspect-[4/5] w-full max-w-[16rem] rounded-[2rem] bg-muted shadow-soft sm:max-w-sm lg:mx-0"
+              className="mx-auto aspect-[4/5] w-full rounded-[2rem] bg-muted shadow-soft lg:mx-0"
               priority={false}
             />
           </Reveal>

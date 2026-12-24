@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Reveal } from "@/components/ui/Reveal";
+import { cn } from "@/lib/utils";
 
 /**
  * Home-page section header: below 1024px the title is full width with the description under it; from 1024px up the
@@ -8,7 +9,7 @@ import { Reveal } from "@/components/ui/Reveal";
 export function SectionIntro({ eyebrow, title, text, action }: { eyebrow: string; title: ReactNode; text?: string; action?: ReactNode }) {
   return (
     <Reveal className="w-full">
-      <div className={`grid grid-cols-1 items-end lg:grid-cols-2 lg:gap-x-12 lg:gap-y-0 ${action ? "gap-y-5" : "gap-y-4"}`}>
+      <div className={cn("grid grid-cols-1 items-end lg:grid-cols-2 lg:gap-x-12 lg:gap-y-0", action ? "gap-y-5" : "gap-y-4")}>
         <div className="min-w-0">
           <p className="eyebrow">{eyebrow}</p>
           <h2 className="text-reveal mt-3 text-3xl leading-[1.12] font-bold [overflow-wrap:anywhere] sm:text-4xl md:text-5xl md:leading-[1.05]">{title}</h2>

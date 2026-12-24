@@ -32,7 +32,7 @@ export function ServiceDetailHero({ service, page }: { service: Service; page: S
             </ol>
           </nav>
           <p className="eyebrow animate-rise">{page.label}</p>
-          <h1 className="page-hero-title title-settle mt-3 font-bold">
+          <h1 className="page-hero-title animate-title-settle mt-3 font-bold">
             {page.heading} <Accent inlineBlock>{page.headingAccent}</Accent>
           </h1>
           <p className="animate-rise mt-4 text-lg text-muted-foreground md:max-w-xl" style={{ animationDelay: "180ms" }}>{service.short}</p>

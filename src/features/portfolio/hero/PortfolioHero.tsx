@@ -9,7 +9,7 @@ export function PortfolioHero() {
       <AmbientGlow />
       <div className="container-page py-12 md:py-16">
         <p className="eyebrow animate-rise">{PORTFOLIO.hero.eyebrow}</p>
-        <h1 className="page-hero-title title-settle mt-3 max-w-4xl font-bold">
+        <h1 className="page-hero-title animate-title-settle mt-3 max-w-4xl font-bold">
           {PORTFOLIO.hero.title}
         </h1>
         <p className="animate-rise mt-4 text-lg text-muted-foreground md:max-w-2xl" style={{ animationDelay: "180ms" }}>

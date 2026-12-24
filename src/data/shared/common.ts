@@ -14,6 +14,8 @@ export const HEADER = {
   logoAlt: "Koder Imran logo",
   homeLabel: "Koder Imran — home",
   menuLabel: "Toggle menu",
+  /** Name of the main navigation, for screen readers (the desktop links and the phone menu hold the same links). */
+  navLabel: "Main",
   /** Label of the theme button while the light theme is on / while the dark theme is on. */
   switchToDark: "Switch to dark theme",
   switchToLight: "Switch to light theme",

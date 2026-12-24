@@ -1,4 +1,5 @@
 import { SITE } from "@/config/site";
+import { cn } from "@/lib/utils";
 
 /**
  * The owner photo: one transparent cut-out, the same in every theme (the hero blends it per theme in CSS).
@@ -16,7 +17,7 @@ export function Portrait({ alt, className, priority = true }: { alt: string; cla
       width={500}
       height={500}
       {...(priority ? { fetchPriority: "high" as const } : { loading: "lazy" as const, decoding: "async" as const })}
-      className={`${className} object-cover`}
+      className={cn(className, "object-cover")}
     />
   );
 }

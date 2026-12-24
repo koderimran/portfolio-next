@@ -15,6 +15,11 @@ type ViewTransitionDocument = Document & {
   startViewTransition?: (update: () => void) => { ready: Promise<void> };
 };
 
+/**
+ * Holds the theme ("light" or "dark") for the whole site and puts the `dark` class on <html>, which is what `dark:` in
+ * Tailwind and the `.dark` rules in styles/ read. Where the browser supports view transitions, `toggleTheme` reveals the
+ * new theme as a circle growing from the button; without them, or with reduced motion, the change is instant.
+ */
 export function ThemeProvider({ children }: { children: ReactNode }) {
   // Every page open starts in light theme. Dark is used only after the
   // visitor explicitly selects it, and it never carries over to a new visit.
@@ -59,6 +64,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>;
 }
 
+/** The current theme and `toggleTheme(origin?)`. Only works inside `ThemeProvider`. */
 export function useTheme() {
   const context = useContext(ThemeContext);
   if (!context) throw new Error("useTheme must be used inside ThemeProvider");

@@ -183,8 +183,10 @@ describe("Features folder", () => {
     ]) {
       expect(globals, name).not.toContain(`.${name}`);
     }
-    // What stays: the shared motion and title rules, and the four small interaction utilities.
-    for (const name of ["page-hero-title", "text-reveal", "title-settle"]) expect(globals, name).toContain(`.${name}`);
-    for (const name of ["hover-lift", "link-arrow", "chip", "pill"]) expect(globals, name).toContain(`@utility ${name} {`);
+    // The shared rules are in src/styles, one file for each job (see styles.test.ts): the title size, the text reveal and the
+    // title settle, and the four small interaction utilities.
+    expect(read(join(SRC, "styles/typography.css"))).toContain("@utility page-hero-title");
+    for (const name of ["text-reveal", "animate-title-settle"]) expect(read(join(SRC, "styles/animations.css")), name).toContain(`@utility ${name} {`);
+    for (const name of ["hover-lift", "link-arrow", "chip", "pill"]) expect(read(join(SRC, "styles/interactions.css")), name).toContain(`@utility ${name} {`);
   });
 });

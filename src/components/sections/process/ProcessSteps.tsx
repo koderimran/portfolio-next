@@ -30,7 +30,7 @@ export function ProcessSteps({
         >
           <StepNumber number={index + 1} />
           <div className="min-w-0 pt-[0.15rem]">
-            <h3 className="animate-[text-reveal-load_var(--dur-slow)_var(--ease-out)_both] font-display text-[clamp(1.08rem,1.8vw,1.35rem)] leading-[1.2] font-[750] tracking-[-0.035em] motion-reduce:animate-none motion-reduce:transition-none">{step.title}</h3>
+            <h3 className="animate-text-reveal-load font-display text-[clamp(1.08rem,1.8vw,1.35rem)] leading-[1.2] font-[750] tracking-[-0.035em]">{step.title}</h3>
             <p className="mt-[0.55rem] max-w-3xl text-[0.9rem] leading-[1.7] text-muted-foreground">{step.text}</p>
           </div>
           <span className="pt-[0.55rem] text-[0.62rem] font-extrabold tracking-[0.15em] whitespace-nowrap text-(--pick-text) max-sm:hidden dark:text-muted-foreground">{PROCESS_COPY.phase} {String(index + 1).padStart(2, "0")}</span>

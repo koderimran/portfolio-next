@@ -198,7 +198,8 @@ export function Button(props: ButtonProps) {
   }
 
   return (
-    <button className={classes} {...state} {...(rest as unknown as React.ComponentProps<"button">)}>
+    // A `<button>` inside a form submits it by default; a Button says so with `type="submit"`.
+    <button type="button" className={classes} {...state} {...(rest as unknown as React.ComponentProps<"button">)}>
       {content}
     </button>
   );

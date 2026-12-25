@@ -11,7 +11,7 @@ const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
 const items: readonly MarqueeItem[] = HOME.marquee.items;
 const tools = items.filter((item): item is Extract<MarqueeItem, { name: string }> => "name" in item);
 const figures = items.filter((item): item is Extract<MarqueeItem, { k: string }> => "k" in item);
-const MODULE = "src/features/home/stats/SkillsMarquee.module.css";
+const MODULE = "src/styles/components/skills-marquee.css";
 const block = (css: string, selector: string) => css.slice(css.indexOf(selector), css.indexOf("}", css.indexOf(selector)));
 
 describe("Skills and figures marquee under the hero", () => {
@@ -119,22 +119,22 @@ describe("Skills and figures marquee under the hero", () => {
 
   it("sets the text small, and the icon tile and gap in em so the lockup scales with it", () => {
     const css = read(MODULE);
-    const word = block(css, ".word {");
-    const icon = block(css, ".icon {");
+    const word = block(css, ".skills-marquee-word {");
+    const icon = block(css, ".skills-marquee-icon {");
 
     // The owner asked for a smaller font: at most 1.875rem (30px) on a desktop, no bigger than it was before.
     expect(word).toContain("font-size: clamp(1.25rem, 2.5vw, 1.875rem)");
     expect(word).toMatch(/gap: [\d.]+em/);
     expect(icon).toMatch(/width: [\d.]+em/);
     expect(icon).toMatch(/height: [\d.]+em/);
-    expect(block(css, ".icon svg {")).toMatch(/width: [\d.]+em/);
-    expect(css).not.toContain(".word:nth");
+    expect(block(css, ".skills-marquee-icon svg {")).toMatch(/width: [\d.]+em/);
+    expect(css).not.toContain(".skills-marquee-word:nth");
   });
 
   it("runs the full width of its container, sharp to the very ends: no blur, no fade, no edge layers", () => {
     const css = read(MODULE);
     const source = read("src/features/home/stats/SkillsMarquee.tsx");
-    const window = css.slice(css.indexOf(".marquee {"), css.indexOf(".track {"));
+    const window = css.slice(css.indexOf(".skills-marquee {"), css.indexOf(".skills-marquee-track {"));
 
     // The 10% blur and the fade are gone (the owner asked for them to be removed): the row is just cut off by its container.
     expect(css).not.toContain("--marquee-edge");
@@ -146,19 +146,19 @@ describe("Skills and figures marquee under the hero", () => {
     expect(source).not.toContain("skills-marquee-edge");
     expect(source).not.toContain("<span />");
     // The first word starts in line with the page content, in the server layout and after every loop.
-    expect(block(css, ".track {")).toContain("margin: 0 0 0 max(var(--page-gutter), calc((100% - var(--page-max)) / 2 + var(--page-gutter)))");
+    expect(block(css, ".skills-marquee-track {")).toContain("margin: 0 0 0 max(var(--page-gutter), calc((100% - var(--page-max)) / 2 + var(--page-gutter)))");
   });
 
   it("has the same generous air above and below the row, and no fixed height", () => {
     const css = read(MODULE);
-    const window = block(css, ".marquee {");
+    const window = block(css, ".skills-marquee {");
 
     // The owner asked for more padding above and below the stats strip (it was a fixed 76px to 88px, about 23px of air a side).
     expect(window).toContain("--marquee-pad: clamp(2rem, 3.6vw, 2.75rem)");
     expect(window).toContain("padding-block: var(--marquee-pad)");
     expect(window).not.toMatch(/^\s*height:/m);
     // The still list (reduced motion) keeps the same air: it sets no padding of its own.
-    expect(block(css, '.marquee[data-mode="static"] {')).not.toContain("padding");
+    expect(block(css, '.skills-marquee[data-mode="static"] {')).not.toContain("padding");
   });
 
   it("eases to a stop and back instead of jumping, and can be dragged and flung with a mouse or a finger", () => {
@@ -174,7 +174,7 @@ describe("Skills and figures marquee under the hero", () => {
     // A finger can still scroll the page up and down; the row only takes the sideways drag.
     expect(css).toContain("touch-action: pan-y");
     expect(css).toContain("cursor: grab");
-    expect(css).toContain(".marquee[data-dragging]");
+    expect(css).toContain(".skills-marquee[data-dragging]");
   });
 
   it("has no pause button any more, but still stops while the mouse is over the row", () => {
@@ -219,8 +219,8 @@ describe("Skills and figures marquee under the hero", () => {
     expect(source).toContain("prefers-reduced-motion: reduce");
     expect(source).toContain('"static"');
     expect(source).toContain("aria-hidden={copy > 0 ? true : undefined}");
-    expect(css).toContain('.marquee[data-mode="static"]');
-    // The marquee has no global CSS left: its styles are the module beside it.
+    expect(css).toContain('.skills-marquee[data-mode="static"]');
+    // The marquee has no global CSS left: its styles are in styles/components/skills-marquee.css.
     expect(read("src/app/globals.css")).not.toContain("skills-marquee");
   });
 });

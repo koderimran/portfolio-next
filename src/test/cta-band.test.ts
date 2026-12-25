@@ -7,8 +7,8 @@ const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
 
 describe("Closing call-to-action band", () => {
   const band = read("src/components/sections/CtaBand.tsx");
-  // The card, its colours per theme, the signal rings and the halo are in the CSS module beside the component.
-  const css = read("src/components/sections/CtaBand.module.css");
+  // The card, its colours per theme, the signal rings and the halo are in components/cta-band.css.
+  const css = read("src/styles/components/cta-band.css");
   // The colours of the card, one set per theme, are tokens in theme.css.
   const theme = read("src/styles/theme.css");
   const themeRule = (selector: string) => theme.slice(theme.indexOf(selector), theme.indexOf("\n}", theme.indexOf(selector)));
@@ -27,7 +27,7 @@ describe("Closing call-to-action band", () => {
   });
 
   it("takes its colours from the --cta-* variables of the card, not from fixed classes, so each theme can style it", () => {
-    expect(band).toContain("styles.band");
+    expect(band).toContain('"cta-band relative');
     expect(band).toContain("text-(--cta-muted)");
     expect(band).not.toContain("0.235_0.035_155");
     expect(band).not.toContain("cta-band-button");
@@ -56,16 +56,16 @@ describe("Closing call-to-action band", () => {
     expect(band).toContain("lg:before:w-px");
     expect(band).toMatch(/lg:grid-cols-\[/);
     // The button sits inside .signal, which draws the rings (::before) and the halo (::after).
-    expect(band).toMatch(/<div className=\{cn\(styles\.signal, "[^"]*"\)\}>\s*<Button href=\{CTA_BAND\.href\} variant="primary" size="lg"/);
-    expect(css).toContain(".signal::before {");
+    expect(band).toMatch(/<div className="cta-band-signal [^"]*">\s*<Button href=\{CTA_BAND\.href\} variant="primary" size="lg"/);
+    expect(css).toContain(".cta-band-signal::before {");
     expect(css).toContain("repeating-radial-gradient(circle");
-    expect(css).toContain("animation: halo");
+    expect(css).toContain("animation: cta-band-halo");
   });
 
   it("keeps the button label on one line when the offer sits beside it, and stops the halo with reduced motion", () => {
     expect(band).toContain("md:shrink-0");
-    const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)", css.indexOf(".signal::after")));
-    expect(reduced).toContain(".signal::after { animation: none; }");
+    const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)", css.indexOf(".cta-band-signal::after")));
+    expect(reduced).toContain(".cta-band-signal::after { animation: none; }");
   });
 
   it("leaves nothing of the old global CSS behind (only .cta-band-button, which the package page uses, stays)", () => {

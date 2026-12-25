@@ -9,8 +9,9 @@
      animations.css    every shared keyframe and `animate-*`, the motion timing, the text reveal, the theme switch
      interactions.css  hover-lift, link-arrow, chip, pill
      utilities.css     the small helpers that are left (bg-grid, shadow-soft)
-   A component's own style is a Tailwind class in the component, or a .module.css next to it when Tailwind cannot say it.
-   Nothing is written in this file. */
+     components.css    lists src/styles/components/*.css: the CSS of a component that Tailwind cannot say, one file each
+   A component's own style is a Tailwind class in the component; what a class cannot say is in components/<name>.css.
+   There are no .module.css files. Nothing is written in this file. */
 @import "../styles/token.css";
 @import "../styles/theme.css";
 @import "../styles/reset.css";
@@ -19,6 +20,7 @@
 @import "../styles/animations.css";
 @import "../styles/interactions.css";
 @import "../styles/utilities.css";
+@import "../styles/components.css";
 
 /* globals.css lives in src/app, so the sources to scan are one level up (src/). */
 @source "../../src";

@@ -1,6 +1,6 @@
 /* The step number (StepNumber.tsx): a 3rem tile, a little smaller on phones. Colours are the --step-* tokens, so both
    themes follow them. */
-.number {
+.step-number {
   position: relative;
   z-index: 1;
   display: grid;
@@ -18,5 +18,5 @@
   box-shadow: 0 5px 18px -14px color-mix(in oklab, var(--foreground) 38%, transparent);
 }
 @media (max-width: 640px) {
-  .number { width: 2.65rem; height: 2.65rem; border-radius: 0.85rem; }
+  .step-number { width: 2.65rem; height: 2.65rem; border-radius: 0.85rem; }
 }

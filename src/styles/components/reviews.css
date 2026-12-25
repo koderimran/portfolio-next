@@ -2,22 +2,22 @@
    is inside the marquee, and the window fades both lanes out toward its edges. Tailwind has no utilities for the
    keyframes or the long mask, so they live here; the card, text and layout are utility classes in Reviews.tsx.
    With reduced motion the lanes stand still and the window can be scrolled sideways instead. */
-.window {
+.reviews-window {
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.08) 12%, rgb(0 0 0 / 0.35) 22%, rgb(0 0 0 / 0.80) 35%, #000 45%, #000 55%, rgb(0 0 0 / 0.80) 65%, rgb(0 0 0 / 0.35) 78%, rgb(0 0 0 / 0.08) 88%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.08) 12%, rgb(0 0 0 / 0.35) 22%, rgb(0 0 0 / 0.80) 35%, #000 45%, #000 55%, rgb(0 0 0 / 0.80) 65%, rgb(0 0 0 / 0.35) 78%, rgb(0 0 0 / 0.08) 88%, transparent 100%);
 }
-.trackRight { animation: driftRight 88s linear infinite; }
-.trackLeft { animation: driftLeft 98s linear infinite; }
-.marquee:hover .trackRight,
-.marquee:hover .trackLeft,
-.marquee:focus-within .trackRight,
-.marquee:focus-within .trackLeft { animation-play-state: paused; }
+.reviews-track-right { animation: reviews-drift-right 88s linear infinite; }
+.reviews-track-left { animation: reviews-drift-left 98s linear infinite; }
+.reviews-marquee:hover .reviews-track-right,
+.reviews-marquee:hover .reviews-track-left,
+.reviews-marquee:focus-within .reviews-track-right,
+.reviews-marquee:focus-within .reviews-track-left { animation-play-state: paused; }
 
-@keyframes driftRight { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-@keyframes driftLeft { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes reviews-drift-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@keyframes reviews-drift-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .trackRight,
-  .trackLeft { animation: none; transition: none; }
-  .window { overflow-x: auto; -webkit-mask-image: none; mask-image: none; scrollbar-width: thin; }
+  .reviews-track-right,
+  .reviews-track-left { animation: none; transition: none; }
+  .reviews-window { overflow-x: auto; -webkit-mask-image: none; mask-image: none; scrollbar-width: thin; }
 }

@@ -5,7 +5,6 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import styles from "./button.module.css";
 
 /**
  * The one button of the site: a link or a `<button>` with a variant (how it looks) and a size (how big it is).
@@ -28,21 +27,21 @@ import styles from "./button.module.css";
  *
  * Motion (the signature of the site): on hover or keyboard focus a pill of the `--btn-fill` colour slides in from the left
  * behind the label, a press squeezes the button, and the `arrow` nudges. That motion of the filled variants is written
- * once in button.module.css (utilities would put about 1.5KB of class names on every button); hover applies only to
+ * once in styles/components/button.css (utilities would put about 1.5KB of class names on every button); hover applies only to
  * devices that can hover, so a tap never leaves a button stuck, and it stops with reduced motion.
  */
 
 /* Everything every variant shares: shape, layout, the SVG rule and the disabled and loading looks. A disabled button
    (`disabled`, or `aria-disabled` on a link) loses its hover and its pointer whatever its variant; the filled variants
-   also turn muted (button.module.css), `ghost` and `link` fade (PLAIN). */
+   also turn muted (styles/components/button.css), `ghost` and `link` fade (PLAIN). */
 const SHELL =
   "group/button relative isolate inline-flex cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full font-bold [&_svg]:size-4 data-[loading=true]:pointer-events-none disabled:pointer-events-none disabled:cursor-not-allowed aria-disabled:pointer-events-none aria-disabled:cursor-not-allowed";
 
 /* The look the filled variants and `outline` share. The box takes its colours from the private properties; the shared
    defaults come first and a variant overrides what it needs (`cn` drops the earlier value). The motion is the one thing
-   utilities do badly (a transition per property, a hover delay, the wipe layer), so it is `.filled` in button.module.css:
+   utilities do badly (a transition per property, a hover delay, the wipe layer), so it is `.button-filled` in styles/components/button.css:
    colour, border and shadow change on hover and keyboard focus, and a pill of `--btn-fill` slides in from the left. */
-const FILLED = `${styles.filled} [--btn-bw:1px] [--btn-border:transparent] [--btn-border-hover:var(--btn-fill)] [--btn-shadow:none] [--btn-shadow-hover:none] border-(length:--btn-bw) border-(--btn-border) bg-(--btn-bg) text-(--btn-fg) no-underline shadow-(--btn-shadow)`;
+const FILLED = `button-filled [--btn-bw:1px] [--btn-border:transparent] [--btn-border-hover:var(--btn-fill)] [--btn-shadow:none] [--btn-shadow-hover:none] border-(length:--btn-bw) border-(--btn-border) bg-(--btn-bg) text-(--btn-fg) no-underline shadow-(--btn-shadow)`;
 
 /* `ghost` and `link` have no box to wipe: a plain colour change on hover, and a faded look when disabled. */
 const PLAIN = "[--btn-bw:0px] bg-transparent text-foreground disabled:opacity-50 aria-disabled:opacity-50";

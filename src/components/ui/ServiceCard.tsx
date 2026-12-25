@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/ui/Reveal";
-import styles from "./ServiceCard.module.css";
 
 /**
  * The surface of a service card: a soft gradient, the card border and shadow of each theme, and a hover transition on
@@ -10,7 +9,7 @@ import styles from "./ServiceCard.module.css";
  */
 export function ServiceCard({ children, className, id, delay }: { children: ReactNode; className?: string; id?: string; delay?: number }) {
   return (
-    <Reveal as="article" id={id} delay={delay} className={cn(styles.card, className)}>
+    <Reveal as="article" id={id} delay={delay} className={cn("service-card", className)}>
       {children}
     </Reveal>
   );

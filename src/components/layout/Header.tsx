@@ -10,7 +10,6 @@ import { LOGO } from "@/config/site";
 import { NAV } from "@/config/navigation";
 import { BOOK_CALL, HEADER } from "@/data/shared/common";
 import { cn } from "@/lib/utils";
-import styles from "./Header.module.css";
 
 /** The id of the phone menu, so the menu button can point at it (`aria-controls`). */
 const MENU_ID = "site-menu";
@@ -33,7 +32,7 @@ function ThemeToggle() {
     <Button
       variant="ghost"
       size="icon"
-      className={cn(styles.toggle, "shrink-0")}
+      className="header-toggle shrink-0"
       onClick={(event) => {
         const box = event.currentTarget.getBoundingClientRect();
         toggleTheme({ x: box.left + box.width / 2, y: box.top + box.height / 2 });
@@ -41,9 +40,9 @@ function ThemeToggle() {
       aria-label={label}
       title={label}
     >
-      {/* Both icons stay mounted; CSS swaps them with a turn, so the change animates (Header.module.css). */}
-      <Moon className={cn(styles.themeIcon, styles.moon, "absolute inset-0 m-auto")} aria-hidden="true" />
-      <Sun className={cn(styles.themeIcon, styles.sun, "absolute inset-0 m-auto")} aria-hidden="true" />
+      {/* Both icons stay mounted; CSS swaps them with a turn, so the change animates (styles/components/header.css). */}
+      <Moon className="header-theme-icon header-moon absolute inset-0 m-auto" aria-hidden="true" />
+      <Sun className="header-theme-icon header-sun absolute inset-0 m-auto" aria-hidden="true" />
     </Button>
   );
 }
@@ -92,7 +91,7 @@ const PILL_BLOCK = "mt-4 flex w-full justify-center";
 
 /**
  * The "Book a call" pill: a `secondary` Button (no size: the pill sizes itself from its badge) with a round badge on the
- * right. The lime fill, the badge and the hover motion are in Header.module.css. `block` is the full-width version at the
+ * right. The lime fill, the badge and the hover motion are in styles/components/header.css. `block` is the full-width version at the
  * bottom of the mobile menu.
  */
 function BookCallButton({ block = false, onClick }: { block?: boolean; onClick?: () => void }) {
@@ -102,10 +101,10 @@ function BookCallButton({ block = false, onClick }: { block?: boolean; onClick?:
       variant="secondary"
       size="none"
       onClick={onClick}
-      className={cn(PILL, styles.bookCall, block ? [styles.bookCallBlock, PILL_BLOCK] : PILL_INLINE)}
+      className={cn(PILL, "header-book-call", block ? ["header-book-call-block", PILL_BLOCK] : PILL_INLINE)}
     >
-      <span className={styles.label}>{BOOK_CALL.label}</span>{" "}
-      <span className={styles.badge} aria-hidden="true">
+      <span className="header-label">{BOOK_CALL.label}</span>{" "}
+      <span className="header-badge" aria-hidden="true">
         <ArrowUpRight className="size-4" />
       </span>
     </Button>

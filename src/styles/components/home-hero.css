@@ -2,21 +2,21 @@
    (grid texture, portrait, blend, copy), the portrait mask, the fluid sizes per breakpoint, the size-container fit of the
    two buttons and the live dot. The text spacing, the greeting and the paragraph styles that do fit utilities stay in
    HomeHero.tsx. Colours come from the theme tokens (--hero-*, --foreground, --signal); the dark theme is
-   `:global(:root.dark)`.
+   `:root.dark`.
    The rules run in the order the cascade needs (base, then one block per breakpoint, narrowest range last), so keep
    that order when you add one. */
 
 /* ===== Layers, back to front: grid texture and wash, portrait stage, location badge, hero copy ===== */
 
 /* Original portrait is an unframed background layer: no filters or retouching. */
-.backdrop {
+.home-hero-backdrop {
   /* One transparent cut-out for both themes. One mask per theme, used at every breakpoint (phones, tablet and desktop
      alike): there is no breakpoint-specific override, so the portrait blends the same way at every width.
      The photo is a head-and-shoulders cut-out with a black suit. A black edge that fades through partial opacity
      reads as grey smoke on a light canvas, so the blend is one smooth round fade that only starts below the
      shoulders: the face, hair and shoulders stay fully clear and the suit dissolves downwards and rounds off from
      the shoulder tips. Light keeps ~85% of the frame clear, dark ~80%. Only the mask changes; the photo is never
-     filtered. The second layer (intersected, see mask-composite on .photo) only softens the last 5% at each side,
+     filtered. The second layer (intersected, see mask-composite on .home-hero-photo) only softens the last 5% at each side,
      where the cropped box would otherwise leave a short vertical edge at the shoulder tips. */
   --hero-portrait-mask: radial-gradient(ellipse 80% 64% at 50% 36%,
     #000 0%, #000 76.0%,
@@ -39,7 +39,7 @@
   background-size: 44px 44px;
   background-color: transparent;
 }
-:global(:root.dark) .backdrop {
+:root.dark .home-hero-backdrop {
   --hero-portrait-mask: radial-gradient(ellipse 80% 64% at 50% 36%,
     #000 0%, #000 68.0%,
     rgb(0 0 0 / 0.957) 72.0%,
@@ -52,7 +52,7 @@
     transparent 100.0%),
     linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
 }
-.backdrop::before {
+.home-hero-backdrop::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -62,17 +62,17 @@
 }
 /* Let the page canvas carry the atmosphere continuously from the hero into the stats strip: the wash fades out at its
    lower edge instead of ending as a hard band. */
-:global(:root.dark) .backdrop::before {
+:root.dark .home-hero-backdrop::before {
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
 }
 
-.stage {
+.home-hero-stage {
   position: absolute;
   inset: 0;
   z-index: 1;
 }
-.photo {
+.home-hero-photo {
   /* Flush with the hero top and the page container's right edge. */
   position: absolute;
   top: 0;
@@ -86,46 +86,46 @@
   /* Fades in slowly on load. Opacity only: the photo never moves, so a refresh cannot make it
      shake (the old slide-in from the right did exactly that), and its pixels are never
      filtered or altered. */
-  animation: photo-fade var(--dur-fade) var(--ease-soft) both;
+  animation: home-hero-photo-fade var(--dur-fade) var(--ease-soft) both;
 }
-@keyframes photo-fade {
+@keyframes home-hero-photo-fade {
   from { opacity: 0; }
   to { opacity: 1; }
 }
-.blend {
+.home-hero-blend {
   position: absolute;
   inset: 0 0 auto;
   height: 18.4rem;
   background: var(--hero-mobile-overlay);
   pointer-events: none;
 }
-.content {
+.home-hero-content {
   position: relative;
   padding-top: 20rem;
   padding-bottom: 13rem;
 }
-.row { display: contents; }
-.row > * { min-width: 0; }
-.copy { max-width: 36rem; }
-.copy h1 { letter-spacing: 0; }
-.copy .title { font-size: 1.75rem; }
-.titleLine { display: block; white-space: nowrap; }
+.home-hero-row { display: contents; }
+.home-hero-row > * { min-width: 0; }
+.home-hero-copy { max-width: 36rem; }
+.home-hero-copy h1 { letter-spacing: 0; }
+.home-hero-copy .home-hero-title { font-size: 1.75rem; }
+.home-hero-title-line { display: block; white-space: nowrap; }
 @media (min-width: 400px) {
-  .copy .title { font-size: 2.25rem; }
+  .home-hero-copy .home-hero-title { font-size: 2.25rem; }
 }
 @media (min-width: 768px) {
   /* Fills the hero from top to bottom without changing the source photo. */
-  .photo {
+  .home-hero-photo {
     height: 100%;
     width: auto;
     max-width: 46%;
   }
-  .blend {
+  .home-hero-blend {
     inset: 0;
     height: auto;
     background: var(--hero-photo-overlay);
   }
-  .content {
+  .home-hero-content {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -133,37 +133,37 @@
     min-height: 36rem;
     padding-block: 3.5rem 13rem;
   }
-  .row {
+  .home-hero-row {
     display: flex;
     align-items: flex-end;
     gap: 1rem;
     width: 100%;
   }
-  .copy { width: 48%; }
+  .home-hero-copy { width: 48%; }
 }
 @media (min-width: 1024px) {
-  .copy .title { font-size: 3rem; }
+  .home-hero-copy .home-hero-title { font-size: 3rem; }
 }
 @media (min-width: 1024px) {
-  .content { min-height: 39rem; padding-block: 4rem; }
-  .copy { width: 50%; }
+  .home-hero-content { min-height: 39rem; padding-block: 4rem; }
+  .home-hero-copy { width: 50%; }
 }
 @media (min-width: 1200px) {
-  .copy .title { font-size: 3.25rem; }
+  .home-hero-copy .home-hero-title { font-size: 3.25rem; }
 }
 
 /* Light theme only: stronger copy contrast over the hero photo. */
-:global(:root:not(.dark)) .copy :global(.text-muted-foreground) {
+:root:not(.dark) .home-hero-copy .text-muted-foreground {
   color: color-mix(in oklab, var(--foreground) 78%, var(--background));
 }
-:global(:root:not(.dark)) .title {
+:root:not(.dark) .home-hero-title {
   text-shadow: 0 1px 14px color-mix(in oklab, var(--background) 85%, transparent);
 }
 
 /* ===== Phones, first pass (767px and below) ===== */
 @media (width < 768px) {
   /* Home hero: scale the portrait with the viewport instead of keeping it fixed. */
-  .photo {
+  .home-hero-photo {
     top: 0;
     right: 50%;
     width: clamp(8.5rem, 39vw, 14rem);
@@ -173,7 +173,7 @@
     transform: translateX(50%);
     object-fit: cover;
   }
-  .blend {
+  .home-hero-blend {
     height: clamp(16rem, 66vw, 20rem);
     background: linear-gradient(
       180deg,
@@ -182,17 +182,17 @@
       var(--background) 100%
     );
   }
-  .content {
+  .home-hero-content {
     padding-top: clamp(16.5rem, 67vw, 20rem);
     padding-bottom: 5.5rem;
   }
-  .copy {
+  .home-hero-copy {
     width: 100%;
     max-width: 42rem;
     margin-inline: auto;
     text-align: center;
   }
-  .copy > p:first-child { margin-inline: auto; }
+  .home-hero-copy > p:first-child { margin-inline: auto; }
   /* Phones: the copy is one centred column under the photo and uses the whole width, so every text size
      follows the viewport on a straight line from 320px to 767px (and is held below 320px), instead of
      sitting at a fixed size. The sizes are rem + vw, so a larger root font size still scales them.
@@ -200,42 +200,42 @@
        "Hi, I'm" 34px at 320 -> 44px at 767 (36px at 390 as before)
        paragraph 16.5px at 320 -> 21px at 767
        note      14px -> 16px, button label 15px -> 17px */
-  .copy {
+  .home-hero-copy {
     --hero-body-fluid: calc(100vw - 320px);
   }
-  .copy .title {
+  .home-hero-copy .home-hero-title {
     font-size: clamp(1.45rem, calc(1.45rem + 0.0644 * var(--hero-body-fluid)), 3.25rem);
     line-height: 1.08;
     text-wrap: balance;
   }
-  .copy > p:first-child { font-size: clamp(2.15rem, calc(2.15rem + 0.0212 * var(--hero-body-fluid)), 2.75rem); }
-  .copy > p:nth-of-type(2) { font-size: clamp(1.03125rem, calc(1.03125rem + 0.01007 * var(--hero-body-fluid)), 1.3125rem); }
-  .copy > p:last-child { font-size: clamp(0.875rem, calc(0.875rem + 0.0045 * var(--hero-body-fluid)), 1rem); }
-  .titleLine { white-space: normal; }
-  .copy > p:not(:first-child) { margin-inline: auto; }
+  .home-hero-copy > p:first-child { font-size: clamp(2.15rem, calc(2.15rem + 0.0212 * var(--hero-body-fluid)), 2.75rem); }
+  .home-hero-copy > p:nth-of-type(2) { font-size: clamp(1.03125rem, calc(1.03125rem + 0.01007 * var(--hero-body-fluid)), 1.3125rem); }
+  .home-hero-copy > p:last-child { font-size: clamp(0.875rem, calc(0.875rem + 0.0045 * var(--hero-body-fluid)), 1rem); }
+  .home-hero-title-line { white-space: normal; }
+  .home-hero-copy > p:not(:first-child) { margin-inline: auto; }
   /* Phones (photo on its own line above the copy): the two buttons are stacked, one above the other. */
-  .copy > div { width: 100%; flex-direction: column; }
-  .copy > div > a { width: 100%; }
+  .home-hero-copy > div { width: 100%; flex-direction: column; }
+  .home-hero-copy > div > a { width: 100%; }
 }
 @media (max-width: 380px) {
-  .content { padding-top: clamp(15.5rem, 68vw, 17rem); }
+  .home-hero-content { padding-top: clamp(15.5rem, 68vw, 17rem); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .photo { animation: none; scroll-behavior: auto; }
+  .home-hero-photo { animation: none; scroll-behavior: auto; }
 }
 
 /* ===== Location badge ===== */
 /* "Dhaka" in the bottom right corner of the hero, with a live dot that beeps twice and rests (a sonar double beep).
    Only transform and opacity move, on a 0.5rem dot. */
-.content { z-index: 2; }
-.photo { z-index: 2; }
-.locationStage {
+.home-hero-content { z-index: 2; }
+.home-hero-photo { z-index: 2; }
+.home-hero-location-stage {
   position: absolute;
   inset: 0;
   z-index: 3;
   pointer-events: none;
 }
-.location {
+.home-hero-location {
   --beep: var(--hero-beep);
   position: absolute;
   right: var(--page-gutter);
@@ -258,45 +258,45 @@
   line-height: 1;
   text-transform: uppercase;
 }
-:global(:root.dark) .location { --beep: var(--signal); }
-.dot {
+:root.dark .home-hero-location { --beep: var(--signal); }
+.home-hero-dot {
   position: relative;
   flex: none;
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
   background: var(--beep);
-  animation: dot-beat 2.4s ease-in-out infinite;
+  animation: home-hero-dot-beat 2.4s ease-in-out infinite;
 }
-.dot::before,
-.dot::after {
+.home-hero-dot::before,
+.home-hero-dot::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: 50%;
   background: var(--beep);
   opacity: 0;
-  animation: dot-ring 2.4s ease-out infinite;
+  animation: home-hero-dot-ring 2.4s ease-out infinite;
 }
 /* The second ring starts a beat after the first: beep, beep, rest. */
-.dot::after { animation-delay: 0.34s; }
-@keyframes dot-ring {
+.home-hero-dot::after { animation-delay: 0.34s; }
+@keyframes home-hero-dot-ring {
   0% { transform: scale(1); opacity: 0.55; }
   38%, 100% { transform: scale(2.8); opacity: 0; }
 }
-@keyframes dot-beat {
+@keyframes home-hero-dot-beat {
   0%, 14%, 100% { transform: scale(1); }
   5%, 19% { transform: scale(1.25); }
 }
 @media (min-width: 768px) {
   /* Light theme: the pill sits over the solid dark suit, so it needs a clean, nearly opaque face. */
-  :global(:root:not(.dark)) .location {
+  :root:not(.dark) .home-hero-location {
     background: color-mix(in oklab, var(--card) 92%, transparent);
   }
 }
 @media (width < 768px) {
   /* On phones the hero copy is centred, so the badge is centred under it. */
-  .location {
+  .home-hero-location {
     right: auto;
     left: 50%;
     bottom: 1.25rem;
@@ -305,30 +305,30 @@
 }
 @media (prefers-reduced-motion: reduce) {
   /* No movement: the dot keeps a still halo so it still reads as "live". */
-  .dot { animation: none; box-shadow: 0 0 0 0.2rem color-mix(in oklab, var(--beep) 28%, transparent); }
-  .dot::before,
-  .dot::after { display: none; }
+  .home-hero-dot { animation: none; box-shadow: 0 0 0 0.2rem color-mix(in oklab, var(--beep) 28%, transparent); }
+  .home-hero-dot::before,
+  .home-hero-dot::after { display: none; }
 }
 
 /* ===== Small screens ===== */
 @media (width < 768px) {
-  .copy,
-  .copy .title {
+  .home-hero-copy,
+  .home-hero-copy .home-hero-title {
     max-width: 100%;
   }
-  .copy > div > a {
+  .home-hero-copy > div > a {
     min-width: 0;
   }
 }
 /* Very narrow phones: keep controls tappable without squeezing text. */
 @media (max-width: 380px) {
-  .content {
+  .home-hero-content {
     padding-inline: var(--page-gutter);
   }
-  .copy > div {
+  .home-hero-copy > div {
     gap: 0.65rem;
   }
-  .copy > div > a {
+  .home-hero-copy > div > a {
     justify-content: center;
     padding-inline: 1.1rem;
   }
@@ -336,13 +336,13 @@
 
 /* ===== Phones: the portrait is a square with a soft lower edge, the copy sits under it ===== */
 @media (width < 768px) {
-  .backdrop {
+  .home-hero-backdrop {
     /* Scale the portrait stage with viewport width so the copy follows it naturally. A square, so the whole bust shows
        and the fade starts at the shoulders at every width. */
     --hero-mobile-photo-height: min(100vw, 34rem);
   }
 
-  .photo {
+  .home-hero-photo {
     left: 50%;
     right: auto;
     width: 100vw;
@@ -354,12 +354,12 @@
   }
 
   /* Keep the image-to-copy transition gradual and use the active theme canvas color. */
-  .blend {
+  .home-hero-blend {
     height: var(--hero-mobile-photo-height);
     background: none;
   }
 
-  .content {
+  .home-hero-content {
     padding-top: var(--hero-mobile-photo-height);
     /* The gradient starts before the photo ends, so no hard seam forms between the portrait and the content surface.
        Uses the active theme canvas color. */
@@ -376,7 +376,7 @@
 
   /* Keep both mobile hero CTAs at the same rendered height; their label follows the viewport like the other hero text
      (15px at 320px up to 17px at 767px). */
-  .copy > div > a {
+  .home-hero-copy > div > a {
     height: 3.5rem;
     min-height: 3.5rem;
     box-sizing: border-box;
@@ -386,13 +386,13 @@
 }
 
 /* The mask: the one round fade of the portrait, per theme (--hero-portrait-mask above), the same at every width. */
-.photo {
+.home-hero-photo {
   -webkit-mask-image: var(--hero-portrait-mask);
   mask-image: var(--hero-portrait-mask);
 }
 /* On phones the portrait is a square (the same width as its height) so the whole bust shows. */
 @media (width < 768px) {
-  .photo {
+  .home-hero-photo {
     width: var(--hero-mobile-photo-height);
   }
 }
@@ -408,12 +408,12 @@
    clips or overflows. The sizes never grow past the rem sizes of the `lg` Button, so a larger root font size cannot
    push the pair out of the row. */
 @media (min-width: 768px) {
-  .copy > div {
+  .home-hero-copy > div {
     container-type: inline-size;
     flex-wrap: nowrap;
     gap: min(0.75rem, 12px);
   }
-  .copy > div > a {
+  .home-hero-copy > div > a {
     min-width: 0;
     white-space: nowrap;
     gap: min(0.5rem, 8px);
@@ -421,12 +421,12 @@
     padding-inline: calc(min(1.75rem, clamp(8px, calc(16.53cqi - 26.72px), 28px)) + 1px - var(--btn-bw));
   }
   /* The 16px icon at 15px text, scaled with the text. */
-  .copy > div > a > svg {
+  .home-hero-copy > div > a > svg {
     width: calc(16em / 15);
     height: calc(16em / 15);
   }
   @container (width < 24rem) {
-    .copy > div > a > svg { display: none; }
+    .home-hero-copy > div > a > svg { display: none; }
   }
 }
 
@@ -436,39 +436,39 @@
    cropped harder as the window narrows: it only gets smaller. The portrait box is sized by its aspect ratio and sits on
    the bottom edge. The hero is as tall as the portrait or the copy, whichever is taller. */
 @media (min-width: 768px) and (width < 1024px) {
-  .content {
+  .home-hero-content {
     min-height: clamp(30rem, 53.1vw, 34rem);
     padding-block: clamp(2.75rem, calc(2.75rem + 0.078 * (100vw - 768px)), 4rem);
   }
 
-  .row {
+  .home-hero-row {
     align-items: center;
     gap: clamp(1.25rem, 3vw, 2rem);
   }
 
   /* 400px at 768px up to 480px at 1023px. The copy box may reach under the portrait box's empty left margin (the head
      starts about a quarter of the way into the box), never under the head. */
-  .copy {
+  .home-hero-copy {
     width: calc(25rem + 0.3137 * (100vw - 768px));
     max-width: none;
   }
 
   /* 40px at 768px up to 48px at 1024px; "Hi, I'm" keeps the desktop ratio to the title. */
-  .copy .title {
+  .home-hero-copy .home-hero-title {
     font-size: calc(1rem + 3.125vw);
     line-height: 1.08;
     text-wrap: balance;
   }
-  .titleLine { white-space: normal; }
+  .home-hero-title-line { white-space: normal; }
   /* No top margin on the first line: the copy box is centred in the hero, and that 20px would sit inside the box with
      nothing to match it below, pushing the visible text about 20px low. */
-  .copy > p:first-child {
+  .home-hero-copy > p:first-child {
     margin-top: 0;
     font-size: calc(0.77rem + 2.4vw);
   }
-  .copy > p:nth-of-type(2) { font-size: 1rem; }
+  .home-hero-copy > p:nth-of-type(2) { font-size: 1rem; }
 
-  .photo {
+  .home-hero-photo {
     top: auto;
     bottom: 0;
     width: 46%;
@@ -488,73 +488,73 @@
    shrink to fit, see the buttons above), and the vertical rhythm is tightened so the copy still fits the 30rem hero
    (taller copy would push the hero past the portrait and bring the empty strip back). */
 @media (min-width: 768px) and (width < 904px) {
-  .content {
+  .home-hero-content {
     min-height: 30rem;
     padding-block: 2.25rem;
   }
 
   /* 30rem x 471/544: the exact box the portrait has at 904px. */
-  .photo {
+  .home-hero-photo {
     width: calc(30rem * 471 / 544);
     height: 30rem;
   }
 
-  .copy {
+  .home-hero-copy {
     width: calc(21.875rem + 0.683 * (100vw - 768px));
     --hero-title-size: calc(2.25rem + 0.0607 * (100vw - 768px));
   }
-  .copy .title {
+  .home-hero-copy .home-hero-title {
     font-size: var(--hero-title-size);
     margin-top: 0.875rem;
   }
   /* "Hi, I'm" keeps the same ratio to the title as everywhere else (0.77). */
-  .copy > p:first-child { font-size: calc(var(--hero-title-size) * 0.77); }
-  .copy > p:nth-of-type(2) { margin-top: 1rem; }
+  .home-hero-copy > p:first-child { font-size: calc(var(--hero-title-size) * 0.77); }
+  .home-hero-copy > p:nth-of-type(2) { margin-top: 1rem; }
 
   /* The row stops 0.75rem short of the copy column, so at the narrow end the right button does not touch the left
      shoulder tip (it only matters up to about 800px; wider, the buttons are narrower than the column). */
-  .copy > div { margin-top: 1.25rem; max-width: calc(100% - 0.75rem); }
-  .copy > p:last-child { margin-top: 1rem; }
+  .home-hero-copy > div { margin-top: 1.25rem; max-width: calc(100% - 0.75rem); }
+  .home-hero-copy > p:last-child { margin-top: 1rem; }
 }
 
 /* ===== Desktop (1024px and up) ===== */
 @media (min-width: 1024px) {
-  .content {
+  .home-hero-content {
     min-height: clamp(34rem, calc(8.93vw + 28.29rem), 39rem);
     padding-block: 4rem;
   }
 
-  .backdrop { --hero-photo-max-h: 39rem; --hero-photo-max-w: 46%; }
-  .photo {
+  .home-hero-backdrop { --hero-photo-max-h: 39rem; --hero-photo-max-w: 46%; }
+  .home-hero-photo {
     height: 100%;
     max-height: var(--hero-photo-max-h);
     max-width: var(--hero-photo-max-w);
   }
 
-  .copy .title {
+  .home-hero-copy .home-hero-title {
     font-size: clamp(3rem, 4.34vw, 3.25rem);
   }
 
   /* No top margin on the first line (same as the tablet rule): the copy box is centred in the hero, so a 20px margin
      inside it would push the visible text about 20px low. */
-  .copy > p:first-child {
+  .home-hero-copy > p:first-child {
     margin-top: 0;
     font-size: clamp(2.25rem, 3.6vw, 2.75rem);
   }
 
-  .copy > p:nth-of-type(2) {
+  .home-hero-copy > p:nth-of-type(2) {
     font-size: clamp(1rem, 1.25vw, 1.125rem);
   }
 }
 
 /* Dark theme: the blend between photo and canvas lives in the backdrop, so the portrait pixels stay untouched. */
-:global(:root.dark) .blend {
+:root.dark .home-hero-blend {
   background: none;
 }
 
 /* ===== Dark theme: a soft green light behind the head =====
    It separates black hair and suit from the dark canvas. It is CSS behind the photo, not an effect on it. */
-:global(:root.dark) .stage::before {
+:root.dark .home-hero-stage::before {
   content: "";
   position: absolute;
   top: 0;
@@ -565,7 +565,7 @@
   background: radial-gradient(ellipse 60% 55% at 50% 38%, var(--hero-portrait-glow), transparent 70%);
 }
 @media (width < 768px) {
-  :global(:root.dark) .stage::before {
+  :root.dark .home-hero-stage::before {
     top: 0;
     bottom: auto;
     right: auto;
@@ -577,7 +577,7 @@
 }
 /* Tablet: the glow follows the portrait box (same width, same aspect ratio, same bottom edge). */
 @media (min-width: 768px) and (width < 1024px) {
-  :global(:root.dark) .stage::before {
+  :root.dark .home-hero-stage::before {
     top: auto;
     bottom: 0;
     width: 46%;
@@ -587,14 +587,14 @@
 }
 /* Compact tablet: the portrait box is frozen (see the rules above), so the glow is too. */
 @media (min-width: 768px) and (width < 904px) {
-  :global(:root.dark) .stage::before {
+  :root.dark .home-hero-stage::before {
     width: calc(30rem * 471 / 544);
     height: 30rem;
   }
 }
 
 /* ===== The name in the greeting: the brand's green gradient on the letters ===== */
-.nameGradient {
+.home-hero-name-gradient {
   background-image: var(--name-gradient);
   -webkit-background-clip: text;
   background-clip: text;

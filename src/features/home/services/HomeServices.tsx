@@ -4,8 +4,6 @@ import { HOME } from "@/data/pages/home";
 import { servicePage } from "@/data/pages/service-pages";
 import { ServiceCard } from "@/components/ui/ServiceCard";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import styles from "./HomeServices.module.css";
 
 const { serviceCard } = HOME;
 
@@ -25,8 +23,8 @@ export function HomeServices() {
               </div>
               <p className="mt-3 leading-relaxed text-muted-foreground">{service.short}</p>
 
-              <div className={cn(styles.audience, "mt-4 rounded-xl border px-4 py-3.5")}>
-                <p className={cn(styles.audienceLabel, "text-xs font-extrabold uppercase tracking-[0.15em]")}>{serviceCard.audienceLabel}</p>
+              <div className="home-services-audience mt-4 rounded-xl border px-4 py-3.5">
+                <p className="home-services-audience-label text-xs font-extrabold uppercase tracking-[0.15em]">{serviceCard.audienceLabel}</p>
                 <p className="mt-1.5 text-sm font-medium leading-relaxed text-foreground/85">{servicePage(service.slug)?.bestFor}</p>
               </div>
 
@@ -42,7 +40,7 @@ export function HomeServices() {
               </div>
 
               {/* mt-auto pins the buttons to the bottom of the card; pt-6 keeps the usual gap above them. */}
-              <div className={cn(styles.cta, "mt-auto pt-6")}>
+              <div className="home-services-cta mt-auto pt-6">
                 <Button href={`/services/${service.slug}`} variant="secondary" size="lg" arrow="up-right">
                   {serviceCard.explore}
                 </Button>

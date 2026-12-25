@@ -44,13 +44,13 @@ describe("Features folder", () => {
     for (const file of featureFiles) {
       const [, name, ...rest] = file.split("/");
       if (rest.length === 1) {
-        // At the top of a feature: the page file (and its CSS module), or a plain table of the page (a `.ts` file, no JSX) in kebab-case.
-        expect([`${name}-page.tsx`, `${name}-page.module.css`].includes(rest[0]) || /^[a-z][a-z0-9-]*\.ts$/.test(rest[0]), file).toBe(true);
+        // At the top of a feature: the page file, or a plain table of the page (a `.ts` file, no JSX) in kebab-case.
+        expect(rest[0] === `${name}-page.tsx` || /^[a-z][a-z0-9-]*\.ts$/.test(rest[0]), file).toBe(true);
       } else {
         // In a section folder: a lower-case folder and a component file named like its component.
         expect(rest.length, file).toBe(2);
         expect(rest[0], file).toMatch(/^[a-z][a-z0-9-]*$/);
-        expect(rest[1], file).toMatch(/^[A-Z][A-Za-z0-9]*(\.module\.css|\.tsx)$/);
+        expect(rest[1], file).toMatch(/^[A-Z][A-Za-z0-9]*\.tsx$/);
       }
     }
   });
@@ -112,13 +112,6 @@ describe("Features folder", () => {
   it("leaves no section file behind: every file of a feature is used by another file", () => {
     for (const file of featureFiles) {
       if (/-page\.tsx$/.test(file)) continue;
-      // A CSS module is used by the component beside it, which imports it and uses every class of it.
-      if (file.endsWith(".module.css")) {
-        const component = file.replace(/\.module\.css$/, ".tsx");
-        expect(featureFiles, `${file} needs ${component} beside it`).toContain(component);
-        expect(read(join(SRC, component)), `${component} does not import ${file}`).toContain(`from "./${file.split("/").pop()}"`);
-        continue;
-      }
       const target = file.replace(/\.(ts|tsx)$/, "");
       const users = allSource.filter((f) => f !== file && importsOf(f).includes(target));
       expect(users.length, `${file} is not imported anywhere`).toBeGreaterThanOrEqual(1);
@@ -152,28 +145,16 @@ describe("Features folder", () => {
     ]);
   });
 
-  it("keeps the styles of a section in Tailwind classes, and a .module.css beside it only for what Tailwind cannot say", () => {
-    const modules = featureFiles.filter((f) => f.endsWith(".module.css"));
-    expect(modules.sort()).toEqual([
-      "features/home/hero/HomeHero.module.css",
-      "features/home/home-page.module.css",
-      "features/home/services/HomeServices.module.css",
-      "features/home/stats/SkillsMarquee.module.css",
-      "features/services/grid/ServiceGrid.module.css",
-    ]);
-    for (const file of modules) {
-      const css = read(join(SRC, file));
-      const component = read(join(SRC, file.replace(/\.module\.css$/, ".tsx")));
-      // Every `styles.x` of the component is a class of its module (and the other way round: no class is left unused).
-      const used = new Set([...component.matchAll(/styles\.(\w+)/g)].map((m) => m[1]));
-      for (const name of used) expect(css, `${file}: .${name}`).toMatch(new RegExp(`\\.${name}\\b`));
-      for (const [, name] of css.matchAll(/^\.(\w+)\b[^{]*\{/gm)) expect(used.has(name), `${file}: .${name} is not used`).toBe(true);
+  it("keeps the styles of a section in Tailwind classes; what Tailwind cannot say is a file in src/styles/components, and a feature has no CSS file", () => {
+    expect(featureFiles.filter((f) => f.endsWith(".css"))).toEqual([]);
+    for (const name of ["home-hero", "home-page", "home-services", "skills-marquee", "service-grid"]) {
+      const css = read(join(SRC, `styles/components/${name}.css`));
       // Colours come from the theme tokens, not from the palette swatches.
-      expect(css, file).not.toMatch(/var\(--(sage|forest|ink|lime|night|cream)-\d+\)/);
+      expect(css, name).not.toMatch(/var\(--(sage|forest|ink|lime|night|cream)-\d+\)/);
     }
   });
 
-  it("leaves no global class of a section in globals.css (a section is Tailwind classes or its own module)", () => {
+  it("leaves no global class of a section in globals.css (a section is Tailwind classes, or a file in src/styles/components)", () => {
     const globals = read(join(SRC, "app/globals.css"));
     for (const name of [
       "hero-", "skills-marquee", "home-service", "service-detail-", "service-cta-row", "service-audience", "service-chip", "service-icon-tile",

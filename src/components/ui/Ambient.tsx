@@ -1,5 +1,4 @@
 import { cn } from "@/lib/utils";
-import styles from "./Ambient.module.css";
 
 // The layer box: fills the host, sits behind its content and takes no clicks.
 const LAYER = "pointer-events-none absolute inset-0 -z-1";
@@ -8,7 +7,7 @@ const LAYER = "pointer-events-none absolute inset-0 -z-1";
  * Slow, decorative background motion. The layers are aria-hidden and ignore pointer events.
  * Put them inside a host that is `relative isolate` and clips its overflow (`overflow-hidden`, or `overflow-y-clip` for
  * the full-bleed grid), so the layer can sit behind the content. The glow and grid rules, the phone limits and the
- * reduced-motion limits are in Ambient.module.css.
+ * reduced-motion limits are in styles/components/ambient.css.
  */
 
 /**
@@ -20,15 +19,15 @@ const LAYER = "pointer-events-none absolute inset-0 -z-1";
  */
 export function AmbientGlow({ variant = "hero", soft = false }: { variant?: "hero" | "proof" | "package"; soft?: boolean }) {
   return (
-    <span className={cn(LAYER, variant !== "hero" && styles[variant], soft && styles.soft)} aria-hidden="true">
-      <span className={`${styles.glow} ${styles.a}`} />
-      <span className={`${styles.glow} ${styles.b}`} />
-      {variant !== "proof" && <span className={`${styles.glow} ${styles.c}`} />}
+    <span className={cn(LAYER, variant !== "hero" && `ambient-${variant}`, soft && "ambient-soft")} aria-hidden="true">
+      <span className="ambient-glow ambient-glow-a" />
+      <span className="ambient-glow ambient-glow-b" />
+      {variant !== "proof" && <span className="ambient-glow ambient-glow-c" />}
     </span>
   );
 }
 
 /** A faint grid that slides one cell per loop, fading out toward the edges. */
 export function AmbientGrid() {
-  return <span className={styles.grid} aria-hidden="true" />;
+  return <span className="ambient-grid" aria-hidden="true" />;
 }

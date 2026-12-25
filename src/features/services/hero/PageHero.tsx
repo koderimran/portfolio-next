@@ -10,7 +10,7 @@ export function PageHero({ eyebrow, title, text, cta = BOOK_CALL.label, compact 
       <AmbientGlow />
       <div className={compact ? "container-page py-12 md:py-16" : "container-page py-20 md:py-28"}>
         <p className="eyebrow animate-rise">{eyebrow}</p>
-        <h1 className="page-hero-title title-settle mt-3 max-w-4xl font-bold">{title}</h1>
+        <h1 className="page-hero-title animate-title-settle mt-3 max-w-4xl font-bold">{title}</h1>
         <p className="animate-rise mt-4 text-lg text-muted-foreground md:max-w-2xl" style={{ animationDelay: "180ms" }}>{text}</p>
         {extraAction ? (
           // Two buttons: the extra action is the one primary button, the contact button is the secondary (outline) one.

@@ -1,7 +1,8 @@
 import { REVIEWS, REVIEWS_SECTION } from "@/data/shared/testimonials";
 import { Reveal } from "@/components/ui/Reveal";
-import styles from "./Reviews.module.css";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import styles from "./Reviews.module.css";
 
 /**
  * The reviews block: a heading, a call to action and two lanes of review cards that drift in opposite directions
@@ -17,7 +18,7 @@ export function Reviews({ tone = "glass" }: { tone?: "glass" | "paper" }) {
     "flex h-[12.5rem] w-[17.5rem] shrink-0 flex-col rounded-[1.35rem] border border-foreground/10 bg-white/80 p-5 text-foreground shadow-[0_18px_48px_-34px_var(--review-shadow)] backdrop-blur-md sm:w-[18rem] dark:bg-white/[0.055] dark:shadow-[0_20px_55px_-34px_var(--review-shadow)]";
   const paperCard =
     "not-dark:border-border not-dark:bg-[color-mix(in_oklab,var(--card)_96%,var(--secondary))] not-dark:shadow-(--paper-shadow)";
-  const cardClass = tone === "paper" ? `${card} ${paperCard}` : card;
+  const cardClass = tone === "paper" ? cn(card, paperCard) : card;
 
   const reviewCard = (review: (typeof REVIEWS)[number], key: string, duplicate: boolean) => (
     <figure key={key} aria-hidden={duplicate} className={cardClass}>
@@ -45,9 +46,9 @@ export function Reviews({ tone = "glass" }: { tone?: "glass" | "paper" }) {
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground lg:max-w-xs">{REVIEWS_SECTION.cta.text}</p>
           <Button href={REVIEWS_SECTION.cta.href} variant="primary" size="lg" arrow="up-right" className="mt-6">{REVIEWS_SECTION.cta.button}</Button>
         </div>
-        <div className={`${styles.marquee} min-w-0 space-y-4`} aria-label={REVIEWS_SECTION.listLabel}>
-          <div className={`${styles.window} relative w-full overflow-hidden`}><div className={`${styles.trackRight} flex w-max gap-4 will-change-transform`}>{topLane.map((review, i) => reviewCard(review, `top-${i}`, i >= REVIEWS.length))}</div></div>
-          <div className={`${styles.window} relative w-full overflow-hidden`}><div className={`${styles.trackLeft} flex w-max gap-4 will-change-transform`}>{bottomLane.map((review, i) => reviewCard(review, `bottom-${i}`, i >= bottomOrder.length))}</div></div>
+        <div className={cn(styles.marquee, "min-w-0 space-y-4")} aria-label={REVIEWS_SECTION.listLabel}>
+          <div className={cn(styles.window, "relative w-full overflow-hidden")}><div className={cn(styles.trackRight, "flex w-max gap-4 will-change-transform")}>{topLane.map((review, i) => reviewCard(review, `top-${i}`, i >= REVIEWS.length))}</div></div>
+          <div className={cn(styles.window, "relative w-full overflow-hidden")}><div className={cn(styles.trackLeft, "flex w-max gap-4 will-change-transform")}>{bottomLane.map((review, i) => reviewCard(review, `bottom-${i}`, i >= bottomOrder.length))}</div></div>
         </div>
       </div>
     </div>

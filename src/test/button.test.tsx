@@ -91,6 +91,11 @@ describe("Button", () => {
     expect(button).toContain('data-slot="button"');
   });
 
+  it("is a plain button by default, so it never submits a form by accident", () => {
+    expect(renderToStaticMarkup(<Button>Open</Button>)).toContain('type="button"');
+    expect(renderToStaticMarkup(<Button type="submit">Send</Button>)).not.toContain('type="button"');
+  });
+
   it("marks a disabled link and a loading button, and puts the arrow right after the label", () => {
     const link = renderToStaticMarkup(<Button href="/x" disabled>Go</Button>);
     expect(link).toContain('aria-disabled="true"');
@@ -114,6 +119,6 @@ describe("Button", () => {
     expect(globals).not.toMatch(/^\s*\.btn(?:-(?:ink|signal|outline|lg|sm|spinner))?[\s,:{]/m);
     // The nudging arrow of the text links is part of the `link-arrow` utility itself: no separate .btn-arrow classes.
     expect(globals).not.toContain(".btn-arrow");
-    expect(globals).toMatch(/@utility link-arrow \{[\s\S]*&:hover > svg \{[^}]*translate\(2px, -2px\)/);
+    expect(read("src/styles/interactions.css")).toMatch(/@utility link-arrow \{[\s\S]*&:hover > svg \{[^}]*translate\(2px, -2px\)/);
   });
 });

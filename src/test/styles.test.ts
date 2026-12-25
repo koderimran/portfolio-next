@@ -4,8 +4,11 @@ import { describe, expect, it } from "vitest";
 
 const ROOT = process.cwd();
 const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
-const FILES = ["token", "theme", "reset", "typography", "utilities"] as const;
+const FILES = ["token", "theme", "reset", "typography", "layout", "animations", "interactions", "utilities"] as const;
 const css = (name: (typeof FILES)[number]) => read(`src/styles/${name}.css`);
+/** Every file under `dir` (relative to the project root). */
+const walk = (dir: string): string[] =>
+  readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]));
 /** The text between the braces of the first rule that starts with `selector`. */
 const rule = (source: string, selector: string) => {
   const start = source.indexOf(selector);
@@ -34,7 +37,7 @@ const ROLES = [
 ];
 
 describe("Styles folder", () => {
-  it("has the five files, and globals.css imports them in this order right after Tailwind", () => {
+  it("has the eight files, and globals.css imports them in this order right after Tailwind", () => {
     expect(readdirSync(join(ROOT, "src/styles")).sort()).toEqual(FILES.map((f) => `${f}.css`).sort());
 
     const globals = read("src/app/globals.css");
@@ -126,27 +129,74 @@ describe("Styles folder", () => {
     }
   });
 
-  it("puts the reset, the typography and the self-contained utilities in their own files", () => {
+  it("puts the reset, the typography, the layout, the interactions and the small utilities in their own files", () => {
     const reset = css("reset");
     const typography = css("typography");
+    const layout = css("layout");
+    const interactions = css("interactions");
     const utilities = css("utilities");
 
-    expect(reset).toContain("@layer base");
+    // The reset is all in the base layer, below every utility: nothing in it is unlayered.
+    expect(reset.trimStart().startsWith("/*")).toBe(true);
+    expect(reset.slice(reset.indexOf("*/") + 2).trim().startsWith("@layer base {")).toBe(true);
+    expect(reset.trimEnd().endsWith("}")).toBe(true);
     expect(reset).toContain(":focus-visible");
     expect(reset).toContain("scroll-behavior: smooth");
-    expect(reset).toContain("img,\nsvg,\nvideo,\ncanvas {");
+    expect(reset).toContain("img,\n  svg,\n  video,\n  canvas {");
     expect(typography).toContain("font-family: var(--font-sans)");
     expect(typography).toContain("h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: var(--heading-tracking); }");
     expect(typography).toContain("@utility eyebrow");
     expect(typography).toContain("letter-spacing: var(--eyebrow-tracking)");
-    for (const name of ["page-frame", "rule-t", "rule-b", "container-page", "bg-grid", "shadow-soft", "animate-rise", "animate-menu-in"]) {
-      expect(utilities, name).toContain(`@utility ${name}`);
+    expect(typography).toContain("@utility page-hero-title");
+    for (const name of ["page-frame", "rule-t", "rule-b", "container-page", "section-divider"]) {
+      expect(layout, name).toContain(`@utility ${name}`);
     }
+    for (const name of ["hover-lift", "link-arrow", "chip", "pill"]) expect(interactions, name).toContain(`@utility ${name} {`);
+    for (const name of ["bg-grid", "shadow-soft"]) expect(utilities, name).toContain(`@utility ${name}`);
     // The layout widths are the tokens, not numbers written out again.
-    expect(rule(utilities, "@utility container-page")).toContain("max-width: var(--page-max);");
-    expect(utilities).toContain("max-width: var(--frame-max);");
-    expect(utilities).toContain("@keyframes rise-in");
-    expect(utilities).toContain("@keyframes menu-in");
+    expect(rule(layout, "@utility container-page")).toContain("max-width: var(--page-max);");
+    expect(layout).toContain("max-width: var(--frame-max);");
+    // The small guards that sat in globals.css live in the utility they belong to, not in a second rule.
+    expect(rule(layout, "@utility page-frame")).toContain(".dark &");
+    expect(layout).toContain(":where(.container-page, .page-frame) > *");
+  });
+
+  it("keeps every shared keyframe and animate-* utility in animations.css, and each of them stops under reduced motion", () => {
+    const animations = css("animations");
+    const keyframes = ["rise-in", "menu-in", "bundle-float", "title-settle", "text-reveal-load"];
+    for (const name of keyframes) expect(animations, name).toContain(`@keyframes ${name} {`);
+    // Outside @theme, so they are always in the build (an arbitrary class would not keep a theme keyframe).
+    expect(animations).not.toMatch(/^@theme/m);
+
+    const utilities = [...animations.matchAll(/^@utility (animate-[\w-]+) \{/gm)].map((m) => m[1]);
+    expect(utilities.sort()).toEqual(["animate-bundle-float", "animate-bundle-float-late", "animate-menu-in", "animate-rise", "animate-text-reveal-load", "animate-title-settle"]);
+    for (const name of utilities) {
+      expect(rule(animations, `@utility ${name} {`), name).toMatch(/@media \(prefers-reduced-motion: reduce\) \{\s*animation: none;/);
+    }
+    for (const name of ["motion-fast", "motion-base", "motion-out", "motion-slow", "text-reveal"]) expect(animations, name).toContain(`@utility ${name} {`);
+    expect(animations).toContain("::view-transition-old(root)");
+
+    // No other global stylesheet plays an animation, and a component never repeats what the utility already does.
+    for (const name of ["token", "theme", "reset", "typography", "layout", "interactions", "utilities"] as const) {
+      expect(css(name), name).not.toContain("@keyframes");
+    }
+    const tsx = walk("src").filter((f) => f.endsWith(".tsx") && !f.startsWith("src/test/"));
+    for (const file of tsx) {
+      expect(read(file), file).not.toContain("motion-reduce:animate-none");
+      expect(read(file), file).not.toMatch(/animate-\[(?:rise-in|menu-in|bundle-float|title-settle|text-reveal-load)/);
+    }
+  });
+
+  it("writes nothing in globals.css: it only imports the files of src/styles", () => {
+    const globals = read("src/app/globals.css");
+    const withoutComments = globals.replace(/\/\*[\s\S]*?\*\//g, "");
+    const statements = withoutComments.split("\n").map((l) => l.trim()).filter(Boolean);
+    expect(statements.every((line) => line.startsWith("@import ") || line.startsWith("@source "))).toBe(true);
+    // Every module keyframe is private to its component: none of them is also a shared one.
+    const shared = ["rise-in", "menu-in", "bundle-float", "title-settle", "text-reveal-load"];
+    for (const file of walk("src").filter((f) => f.endsWith(".module.css"))) {
+      for (const name of shared) expect(read(file), `${file} ${name}`).not.toContain(`@keyframes ${name}`);
+    }
   });
 
   it("leaves nothing of that in globals.css, and no component reaches for a palette swatch (components use the roles)", () => {

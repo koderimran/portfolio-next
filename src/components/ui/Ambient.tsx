@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import styles from "./Ambient.module.css";
 
 // The layer box: fills the host, sits behind its content and takes no clicks.
@@ -18,9 +19,8 @@ const LAYER = "pointer-events-none absolute inset-0 -z-1";
  * the portrait).
  */
 export function AmbientGlow({ variant = "hero", soft = false }: { variant?: "hero" | "proof" | "package"; soft?: boolean }) {
-  const className = [LAYER, variant !== "hero" && styles[variant], soft && styles.soft].filter(Boolean).join(" ");
   return (
-    <span className={className} aria-hidden="true">
+    <span className={cn(LAYER, variant !== "hero" && styles[variant], soft && styles.soft)} aria-hidden="true">
       <span className={`${styles.glow} ${styles.a}`} />
       <span className={`${styles.glow} ${styles.b}`} />
       {variant !== "proof" && <span className={`${styles.glow} ${styles.c}`} />}

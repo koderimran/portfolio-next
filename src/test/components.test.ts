@@ -57,7 +57,16 @@ describe("Components in Tailwind", () => {
     const css = read("src/components/ui/Reveal.module.css");
     expect(css).toContain(":global(.js) .reveal:not(:global(.is-visible))");
     expect(css).toContain("@media (prefers-reduced-motion: reduce)");
-    // The marker classes stay on the element: the text reveal in globals.css reads them.
-    expect(read("src/components/ui/Reveal.tsx")).toMatch(/`reveal \$\{styles\.reveal\} \$\{visible \? "is-visible" : ""\}/);
+    // The marker classes stay on the element: the text reveal in styles/animations.css reads them.
+    expect(read("src/components/ui/Reveal.tsx")).toMatch(/cn\("reveal", styles\.reveal, visible && "is-visible", className\)/);
+  });
+
+  it("gives the Header a named navigation, a menu button that points at its menu, and Escape to close the menu", () => {
+    const header = read("src/components/layout/Header.tsx");
+    expect(header).toContain("aria-controls={MENU_ID}");
+    expect(header).toContain("id={MENU_ID}");
+    expect(header.match(/aria-label=\{HEADER\.navLabel\}/g)?.length).toBe(2);
+    expect(header).toContain('event.key === "Escape"');
+    expect(read("src/data/shared/common.ts")).toContain('navLabel: "Main"');
   });
 });

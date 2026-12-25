@@ -1,0 +1,173 @@
+/* Animations: everything that moves, in one file.
+
+   1. Keyframes that more than one place plays, or that a Tailwind class plays. They are written outside `@theme`, so they
+      are always in the build (Tailwind drops a keyframe in `@theme` that no `--animate-*` variable uses).
+   2. `animate-*`: the utilities that play them. Each one stops itself under `prefers-reduced-motion`, so a component never
+      adds `motion-reduce:animate-none` (and a loop that should only slow down says so inside its own module).
+   3. `motion-*`: how long and how soft a hover, focus or open change is.
+   4. `text-reveal`: the clip-and-rise of a heading when its section scrolls into view.
+   5. The theme switch: the view transition that the colour change plays inside.
+
+   The times and curves are tokens (token.css: --dur-*, --ease-*). A keyframe that only one component plays lives in that
+   component's .module.css, where CSS Modules gives it a private name (Ambient, Reviews, CtaBand, HomeHero). */
+
+
+/* ===== Keyframes ===== */
+
+/* Hero entrance */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Mobile menu drop-in */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Package page: the floating cards of the hero illustration drift gently up and down (BundleVisuals). */
+@keyframes bundle-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+
+/* Page titles are the LCP element: visible from the first frame, they only settle upward. */
+@keyframes title-settle {
+  from { transform: translateY(0.16em); }
+  to { transform: none; }
+}
+
+/* A line of copy that clips open from the top (the process steps and the FAQ answers). */
+@keyframes text-reveal-load {
+  from { clip-path: inset(0 0 100% 0); opacity: 0; transform: translateY(0.16em); }
+  to { clip-path: inset(-0.2em -0.12em -0.35em -0.12em); opacity: 1; transform: translateY(0); }
+}
+
+
+/* ===== Animation utilities ===== */
+
+@utility animate-rise {
+  animation: rise-in var(--dur-enter) var(--ease-out) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility animate-menu-in {
+  animation: menu-in var(--dur-base) var(--ease-out) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* The second floating card runs half a loop behind the first. */
+@utility animate-bundle-float {
+  animation: bundle-float 5.5s ease-in-out infinite alternate;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+@utility animate-bundle-float-late {
+  animation: bundle-float 5.5s ease-in-out -2.7s infinite alternate;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility animate-title-settle {
+  animation: title-settle var(--dur-enter) var(--ease-out) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility animate-text-reveal-load {
+  animation: text-reveal-load var(--dur-slow) var(--ease-out) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+
+/* ===== Motion timing =====
+   They only set the two numbers; put them next to `transition-[...]`, which names the properties that move
+   (`transition-[color,background-color] motion-fast`). */
+@utility motion-fast {
+  --tw-duration: var(--dur-fast);
+  --tw-ease: ease;
+}
+@utility motion-base {
+  --tw-duration: var(--dur-base);
+  --tw-ease: ease;
+}
+@utility motion-out {
+  --tw-duration: var(--dur-base);
+  --tw-ease: var(--ease-out);
+}
+@utility motion-slow {
+  --tw-duration: var(--dur-slow);
+  --tw-ease: var(--ease-out);
+}
+
+
+/* ===== Text reveal =====
+   Purposeful text reveals: reserve the stronger motion for meaningful copy. The resting clip leaves room for descenders
+   and italic overhang (tight line-heights would otherwise cut g/y/p and serif italics for good). The text is hidden only
+   before its section is revealed, and only with JS. (The `reveal` and `is-visible` marker classes come from
+   components/ui/Reveal.tsx.) */
+@utility text-reveal {
+  clip-path: inset(-0.2em -0.12em -0.35em -0.12em);
+  transition:
+    clip-path var(--dur-enter) var(--ease-out),
+    opacity var(--dur-slow) ease,
+    transform var(--dur-enter) var(--ease-out);
+  transition-delay: 90ms;
+
+  .js .reveal:not(.is-visible) & {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+    transform: translateY(0.16em);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    .js .reveal:not(.is-visible) & {
+      animation: none;
+      clip-path: none;
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}
+
+
+/* ===== Theme switch =====
+   The page animation is driven from JS (a clip-path circle on the new view, components/layout/ThemeProvider.tsx);
+   the browser's default cross-fade is turned off so the two themes never blend. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }

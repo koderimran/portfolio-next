@@ -85,6 +85,11 @@ function BrandWords() {
   );
 }
 
+/**
+ * The site footer: the big brand line and a short intro on top, then the three columns (contact, services, social) and
+ * the bottom bar with the copyright and the "back to top" button. The brand line scales with the width of its box; its size and the gradient are in
+ * Footer.module.css and the `--fb-*` tokens of styles/theme.css.
+ */
 export function Footer() {
   return (
     <footer className="relative isolate overflow-hidden max-md:[overflow-wrap:anywhere]">

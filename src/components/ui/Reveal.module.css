@@ -1,7 +1,7 @@
 /* Scroll reveal (Reveal.tsx): a block fades in and slides up 26px when it scrolls into view.
    It is hidden only when JS is running (the `js` class on <html>, set before first paint) and the block has not been
    revealed yet (`is-visible`), so without JS everything stays visible. The marker classes `reveal` and `is-visible`
-   stay on the element because the text reveal (`.text-reveal` in globals.css) reads them too. */
+   stay on the element because the text reveal (`.text-reveal` in styles/animations.css) reads them too. */
 /* `:where()` gives the base transition no specificity, so a block that brings its own transition (a card with a hover
    transition, say) always wins, whatever order the stylesheets load in. */
 :where(.reveal) {

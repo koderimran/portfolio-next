@@ -1,5 +1,4 @@
 import { cn } from "@/lib/utils";
-import styles from "./StepNumber.module.css";
 
 /**
  * The round-cornered square with a two-digit number ("01") that marks a step, a reason or an audience on the service and
@@ -8,7 +7,7 @@ import styles from "./StepNumber.module.css";
  */
 export function StepNumber({ number, className }: { number: number; className?: string }) {
   return (
-    <span className={cn(styles.number, className)} aria-hidden="true">
+    <span className={cn("step-number", className)} aria-hidden="true">
       {String(number).padStart(2, "0")}
     </span>
   );

@@ -1,7 +1,7 @@
 /* The stacked service panels of the Services page (ServiceGrid.tsx). Each panel is a `ServiceCard` (the gradient, border and
    shadow) that is flat and as wide as the page: no outer border and no rounded corners, so the panels read as one
    list divided by hairlines. */
-.panel {
+.service-grid-panel {
   width: 100%;
   min-width: 0;
   border: 0;

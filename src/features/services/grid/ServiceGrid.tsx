@@ -8,9 +8,8 @@ import { SERVICES, SERVICE_PACKAGES } from "@/data/shared/services";
 import { SERVICE_PANEL } from "@/data/pages/services";
 import { Reveal } from "@/components/ui/Reveal";
 import { ServiceCard } from "@/components/ui/ServiceCard";
-import { cn, fill } from "@/lib/utils";
+import { fill } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import styles from "./ServiceGrid.module.css";
 
 const ICONS = [BarChart3, Megaphone, ShoppingBag, LayoutTemplate];
 const { packages: pkgCopy, compare: cmpCopy } = SERVICE_PANEL;
@@ -67,7 +66,7 @@ function ServicePackagePanel({ service, index }: { service: (typeof SERVICES)[nu
   }, [compareOpen]);
 
   return (
-    <ServiceCard id={`service-${service.slug}`} delay={index * 80} className={cn(styles.panel, "group relative isolate pt-8 scroll-mt-28 overflow-hidden bg-card")}>
+    <ServiceCard id={`service-${service.slug}`} delay={index * 80} className="service-grid-panel group relative isolate pt-8 scroll-mt-28 overflow-hidden bg-card">
       <span className="pointer-events-none absolute right-6 top-5 z-0 select-none font-display text-[4.5rem] font-black leading-none tracking-[-0.09em] text-foreground/[0.055] sm:hidden" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
       <div className="px-6 pt-6 pb-3 md:px-9 md:pt-7 md:pb-4">
         <div className="relative flex items-center gap-4 md:gap-5">

@@ -1,4 +1,4 @@
 /* The calm background behind Process, Reviews, FAQ and the closing call to action (home-page.tsx): one continuous surface
    across the four sections, so the page does not change colour between them. Light: a faint sage wash top and bottom.
    Dark: four soft radial lights over a slow diagonal, kept transparent at the middle so the page gradient shows. */
-.proof { background: var(--proof-wash); }
+.home-page-proof { background: var(--proof-wash); }

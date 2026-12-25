@@ -9,7 +9,7 @@
    behind the label, a press squeezes the button. Hover applies only to devices that can hover, so a tap on a phone never
    leaves a button stuck in its hover state. */
 
-.filled {
+.button-filled {
   transition:
     color var(--dur-base) var(--ease-out),
     border-color var(--dur-base) var(--ease-out),
@@ -20,7 +20,7 @@
 
 /* The wipe: a pill of the hover colour that sits behind the label, out of sight on the left. It reaches over the border,
    because a filled variant has none (--btn-bw is 0) and the outline's border is covered by the fill when it arrives. */
-.filled::before {
+.button-filled::before {
   content: "";
   position: absolute;
   inset: calc(var(--btn-bw) * -1);
@@ -34,11 +34,11 @@
   transition-timing-function: var(--ease-out);
 }
 
-.filled:active {
+.button-filled:active {
   scale: 0.97;
 }
-.filled:active::before,
-.filled:focus-visible::before {
+.button-filled:active::before,
+.button-filled:focus-visible::before {
   translate: 0;
 }
 
@@ -47,29 +47,29 @@
    wipe and, where the rounded edge is anti-aliased, shows through as a faint dark outline around the pill. The swap is
    instant and happens under the wipe, so nothing visibly changes. The last entry of transition-delay belongs to
    background-color, the last entry of the transition list. */
-.filled:focus-visible {
+.button-filled:focus-visible {
   color: var(--btn-fg-hover);
   border-color: var(--btn-border-hover);
   background-color: var(--btn-fill);
   transition-delay: 0s, 0s, 0s, 0s, 300ms;
 }
 @media (hover: hover) {
-  .filled:hover {
+  .button-filled:hover {
     color: var(--btn-fg-hover);
     border-color: var(--btn-border-hover);
     box-shadow: var(--btn-shadow-hover);
     background-color: var(--btn-fill);
     transition-delay: 0s, 0s, 0s, 0s, 300ms;
   }
-  .filled:hover::before {
+  .button-filled:hover::before {
     translate: 0;
   }
 }
 
 /* Disabled (a `disabled` button, or `aria-disabled` on a link): muted, flat, no wipe. It comes after the rules above and the
    variants' utilities, so it wins whatever the variant. */
-.filled:disabled,
-.filled[aria-disabled="true"] {
+.button-filled:disabled,
+.button-filled[aria-disabled="true"] {
   --btn-bw: 1px;
   --btn-bg: var(--muted);
   --btn-fg: var(--muted-foreground);
@@ -79,16 +79,16 @@
   background-color: var(--btn-bg);
   box-shadow: none;
 }
-.filled:disabled::before,
-.filled[aria-disabled="true"]::before {
+.button-filled:disabled::before,
+.button-filled[aria-disabled="true"]::before {
   display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .filled::before {
+  .button-filled::before {
     transition: none;
   }
-  .filled:active {
+  .button-filled:active {
     scale: none;
   }
 }

@@ -9,7 +9,7 @@
    5. The theme switch: the view transition that the colour change plays inside.
 
    The times and curves are tokens (token.css: --dur-*, --ease-*). A keyframe that only one component plays lives in that
-   component's .module.css, where CSS Modules gives it a private name (Ambient, Reviews, CtaBand, HomeHero). */
+   component's file in src/styles/components, where its name starts with the component's (ambient-drift-a, reviews-drift-left, cta-band-halo, home-hero-photo-fade). */
 
 
 /* ===== Keyframes ===== */

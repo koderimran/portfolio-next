@@ -9,7 +9,6 @@ import { FOOTER } from "@/data/shared/common";
 import { SERVICES } from "@/data/shared/services";
 import { BUNDLE } from "@/data/shared/package";
 import { AmbientGlow } from "@/components/ui/Ambient";
-import styles from "./Footer.module.css";
 
 // Shared by every link in the footer: colour and the 4px nudge on hover (devices that can hover), and long words wrap on phones.
 const LINK =
@@ -74,11 +73,11 @@ function BrandWords() {
   const [first, ...rest] = SITE.brand.split(" ");
   return (
     <>
-      <span className={styles.a}>{first}</span>
+      <span className="footer-first-word">{first}</span>
       {rest.length > 0 && (
         <>
           {" "}
-          <span className={styles.b}>{rest.join(" ")}</span>
+          <span className="footer-rest-words">{rest.join(" ")}</span>
         </>
       )}
     </>
@@ -88,7 +87,7 @@ function BrandWords() {
 /**
  * The site footer: the big brand line and a short intro on top, then the three columns (contact, services, social) and
  * the bottom bar with the copyright and the "back to top" button. The brand line scales with the width of its box; its size and the gradient are in
- * Footer.module.css and the `--fb-*` tokens of styles/theme.css.
+ * styles/components/footer.css and the `--fb-*` tokens of styles/theme.css.
  */
 export function Footer() {
   return (
@@ -96,11 +95,11 @@ export function Footer() {
       <AmbientGlow variant="package" />
 
       <div className="container-page pt-14 md:pt-16">
-        <p className={`${styles.brand} @container grid overflow-hidden select-none`}>
-          <span className={`${styles.fill} col-start-1 row-start-1 -ml-[0.0265em] block font-display text-(length:--fb-size) leading-[0.8] font-bold tracking-[-0.035em] whitespace-nowrap`}>
+        <p className="footer-brand @container grid overflow-hidden select-none">
+          <span className="footer-fill col-start-1 row-start-1 -ml-[0.0265em] block font-display text-(length:--fb-size) leading-[0.8] font-bold tracking-[-0.035em] whitespace-nowrap">
             <BrandWords />
           </span>
-          <span className={`${styles.axis} col-start-1 row-start-2 mt-[calc(var(--fb-size)*0.03)] block h-[12px]`} aria-hidden="true" />
+          <span className="footer-axis col-start-1 row-start-2 mt-[calc(var(--fb-size)*0.03)] block h-[12px]" aria-hidden="true" />
         </p>
 
         <div className="mx-auto mt-8 max-w-xl text-center md:mt-10">

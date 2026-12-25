@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import styles from "./Reveal.module.css";
 
 /** Later items in long grids are already on screen; cap the stagger so none of them lag. */
 const MAX_STAGGER_MS = 270;
@@ -55,7 +54,7 @@ export function Reveal({ children, className, id, delay = 0, as: Tag = "div" }: 
     <Tag
       ref={setRef}
       id={id}
-      className={cn("reveal", styles.reveal, visible && "is-visible", className)}
+      className={cn("reveal", visible && "is-visible", className)}
       style={delay ? { transitionDelay: `${Math.min(delay, MAX_STAGGER_MS)}ms` } : undefined}
     >
       {children}

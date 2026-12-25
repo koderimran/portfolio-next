@@ -2,11 +2,10 @@ import { REVIEWS, REVIEWS_SECTION } from "@/data/shared/testimonials";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import styles from "./Reviews.module.css";
 
 /**
  * The reviews block: a heading, a call to action and two lanes of review cards that drift in opposite directions
- * (the motion is in Reviews.module.css). The card is a frosted glass pane by default. `tone="paper"` is the solid card of
+ * (the motion is in styles/components/reviews.css). The card is a frosted glass pane by default. `tone="paper"` is the solid card of
  * the home page in the light theme (a sage card with a visible edge); in the dark theme both look the same.
  */
 export function Reviews({ tone = "glass" }: { tone?: "glass" | "paper" }) {
@@ -46,9 +45,9 @@ export function Reviews({ tone = "glass" }: { tone?: "glass" | "paper" }) {
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground lg:max-w-xs">{REVIEWS_SECTION.cta.text}</p>
           <Button href={REVIEWS_SECTION.cta.href} variant="primary" size="lg" arrow="up-right" className="mt-6">{REVIEWS_SECTION.cta.button}</Button>
         </div>
-        <div className={cn(styles.marquee, "min-w-0 space-y-4")} aria-label={REVIEWS_SECTION.listLabel}>
-          <div className={cn(styles.window, "relative w-full overflow-hidden")}><div className={cn(styles.trackRight, "flex w-max gap-4 will-change-transform")}>{topLane.map((review, i) => reviewCard(review, `top-${i}`, i >= REVIEWS.length))}</div></div>
-          <div className={cn(styles.window, "relative w-full overflow-hidden")}><div className={cn(styles.trackLeft, "flex w-max gap-4 will-change-transform")}>{bottomLane.map((review, i) => reviewCard(review, `bottom-${i}`, i >= bottomOrder.length))}</div></div>
+        <div className="reviews-marquee min-w-0 space-y-4" aria-label={REVIEWS_SECTION.listLabel}>
+          <div className="reviews-window relative w-full overflow-hidden"><div className="reviews-track-right flex w-max gap-4 will-change-transform">{topLane.map((review, i) => reviewCard(review, `top-${i}`, i >= REVIEWS.length))}</div></div>
+          <div className="reviews-window relative w-full overflow-hidden"><div className="reviews-track-left flex w-max gap-4 will-change-transform">{bottomLane.map((review, i) => reviewCard(review, `bottom-${i}`, i >= bottomOrder.length))}</div></div>
         </div>
       </div>
     </div>

@@ -8,8 +8,8 @@ const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
 describe("Footer", () => {
   const chrome = read("src/components/layout/Footer.tsx");
   const footer = chrome.slice(chrome.indexOf("export function Footer"));
-  // The brand name's colours, gradient text and ruler are in the CSS module beside the component.
-  const css = read("src/components/layout/Footer.module.css");
+  // The brand name's colours, gradient text and ruler are in components/footer.css.
+  const css = read("src/styles/components/footer.css");
   // ...and its colours, one set per theme, are tokens in theme.css.
   const theme = read("src/styles/theme.css");
   const globals = read("src/app/globals.css");
@@ -24,17 +24,17 @@ describe("Footer", () => {
   it("opens with the brand name from SITE.brand, set as one full-width line", () => {
     // The name is split into its words in BrandWords (above Footer), which reads SITE.brand.
     expect(chrome).toContain('SITE.brand.split(" ")');
-    expect(footer).toMatch(/<p className=\{`\$\{styles\.brand\} @container[^`]*`\}>\s*<span className=\{`\$\{styles\.fill\}[^`]*`\}>\s*<BrandWords \/>/);
+    expect(footer).toMatch(/<p className="footer-brand @container[^"]*">\s*<span className="footer-fill [^"]*">\s*<BrandWords \/>/);
     // The name comes first, before the text, the links and the bottom bar.
-    expect(footer.indexOf("styles.brand")).toBeLessThan(footer.indexOf("SITE.role"));
+    expect(footer.indexOf("footer-brand")).toBeLessThan(footer.indexOf("SITE.role"));
     expect(footer.indexOf("SITE.role")).toBeLessThan(footer.indexOf("SERVICES.map"));
     expect(footer.indexOf("SERVICES.map")).toBeLessThan(footer.indexOf("FOOTER.rights"));
   });
 
   it("splits the name into its words with a real space between them, so it still reads as one name", () => {
     const words = chrome.slice(chrome.indexOf("function BrandWords"), chrome.indexOf("export function Footer"));
-    expect(words).toContain("className={styles.a}");
-    expect(words).toContain("className={styles.b}");
+    expect(words).toContain('className="footer-first-word"');
+    expect(words).toContain('className="footer-rest-words"');
     expect(words).toContain('{" "}');
   });
 
@@ -75,8 +75,8 @@ describe("Footer", () => {
   });
 
   it("sizes the name from its own width, so it runs edge to edge at every width", () => {
-    const block = css.slice(css.indexOf(".brand {"), css.indexOf("}", css.indexOf(".brand {")));
-    const fill = css.slice(css.indexOf(".fill {"), css.indexOf("}", css.indexOf(".fill {")));
+    const block = css.slice(css.indexOf(".footer-brand {"), css.indexOf("}", css.indexOf(".footer-brand {")));
+    const fill = css.slice(css.indexOf(".footer-fill {"), css.indexOf("}", css.indexOf(".footer-fill {")));
 
     // The box is a size container (`@container`), and the font size is a share of its width.
     expect(footer).toContain("@container");
@@ -108,14 +108,14 @@ describe("Footer", () => {
   });
 
   it("keeps the last letter of each word whole: the word boxes are padded past the negative tracking", () => {
-    const words = css.slice(css.indexOf(".a,\n.b {"));
+    const words = css.slice(css.indexOf(".footer-first-word,\n.footer-rest-words {"));
     expect(words).toContain("padding-right: 0.06em");
     expect(words).toContain("margin-right: -0.06em");
   });
 
   it("draws a ruler under the name that is hidden from assistive technology", () => {
-    expect(footer).toMatch(/<span className=\{`\$\{styles\.axis\}[^`]*`\} aria-hidden="true" \/>/);
-    expect(css).toContain(".axis {");
+    expect(footer).toMatch(/<span className="footer-axis [^"]*" aria-hidden="true" \/>/);
+    expect(css).toContain(".footer-axis {");
   });
 
   it("nudges only the footer links on hover, not the button", () => {

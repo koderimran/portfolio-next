@@ -2,16 +2,16 @@
    dark block: a pale card-to-sage gradient, a lime glow top left, a teal one bottom right and a lime hairline along the
    top edge. Dark theme: the deep green card. All colours come from the --cta-* variables, named in styles/theme.css (one set for each
    theme); the text and the divider in CtaBand.tsx read them (`text-(--cta-muted)`, `before:bg-[...var(--cta-divider)...]`).
-   The button is the origin of the "signal": faint concentric rings spread from it (.signal::before) and, once every few
-   seconds, one halo leaves the button (.signal::after; it stops with reduced motion).
+   The button is the origin of the "signal": faint concentric rings spread from it (.cta-band-signal::before) and, once every few
+   seconds, one halo leaves the button (.cta-band-signal::after; it stops with reduced motion).
    Tailwind has no utilities for these multi-layer backgrounds, masks and the keyframes, so they live here. */
-.band {
+.cta-band {
   color: var(--cta-fg);
   border: 1px solid var(--cta-border);
   background: var(--cta-background);
   box-shadow: var(--cta-shadow);
 }
-.band::after {
+.cta-band::after {
   content: "";
   position: absolute;
   pointer-events: none;
@@ -22,7 +22,7 @@
   background: linear-gradient(90deg, transparent, var(--cta-edge), transparent);
 }
 
-.signal::before {
+.cta-band-signal::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -37,7 +37,7 @@
   -webkit-mask-image: radial-gradient(circle, #000 10%, transparent 60%);
   mask-image: radial-gradient(circle, #000 10%, transparent 60%);
 }
-.signal::after {
+.cta-band-signal::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -45,12 +45,12 @@
   border-radius: 999px;
   border: 1px solid var(--cta-halo);
   opacity: 0;
-  animation: halo 6.5s ease-out 1.5s infinite;
+  animation: cta-band-halo 6.5s ease-out 1.5s infinite;
 }
-@keyframes halo {
+@keyframes cta-band-halo {
   0% { transform: scale(1); opacity: 0.9; }
   36%, 100% { transform: scale(1.5); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .signal::after { animation: none; }
+  .cta-band-signal::after { animation: none; }
 }

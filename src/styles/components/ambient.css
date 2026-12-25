@@ -6,77 +6,77 @@
    utilities can't express, so the whole system lives here; the layer box itself (absolute, behind, no pointer) is utilities
    in Ambient.tsx. */
 
-.glow {
+.ambient-glow {
   position: absolute;
   border-radius: 50%;
   will-change: transform, opacity;
 }
-.a {
+.ambient-glow-a {
   width: 70%; height: 90%; left: -12%; top: -30%;
   background: radial-gradient(closest-side, var(--amb-glow-1), transparent);
-  animation: driftA 36s ease-in-out infinite alternate;
+  animation: ambient-drift-a 36s ease-in-out infinite alternate;
 }
-.b {
+.ambient-glow-b {
   width: 62%; height: 90%; right: -14%; top: -20%;
   background: radial-gradient(closest-side, var(--amb-glow-2), transparent);
-  animation: driftB 36s ease-in-out infinite alternate;
+  animation: ambient-drift-b 36s ease-in-out infinite alternate;
 }
-.c {
+.ambient-glow-c {
   width: 46%; height: 70%; left: -8%; top: -24%;
   opacity: 0.8;
   background: radial-gradient(closest-side, var(--amb-glow-lime), transparent);
-  animation: breathe 14s ease-in-out infinite alternate;
+  animation: ambient-breathe 14s ease-in-out infinite alternate;
 }
 
 /* Where the glows sit behind the portrait (the home hero) they pooled green and blue around it on white: lighter in the light theme. */
-:global(:root:not(.dark)) .soft .a { opacity: 0.6; }
-:global(:root:not(.dark)) .soft .b { opacity: 0.35; }
+:root:not(.dark) .ambient-soft .ambient-glow-a { opacity: 0.6; }
+:root:not(.dark) .ambient-soft .ambient-glow-b { opacity: 0.35; }
 
 /* Reviews: the two glows travel the other way and a little further, with no breathe (the marquee already moves). */
-.proof .a {
+.ambient-proof .ambient-glow-a {
   width: 60%; height: 100%; left: -10%; top: -10%;
-  animation: proofA 44s ease-in-out infinite alternate;
+  animation: ambient-proof-a 44s ease-in-out infinite alternate;
 }
-.proof .b {
+.ambient-proof .ambient-glow-b {
   width: 58%; height: 100%; right: -12%; top: auto; bottom: -20%;
-  animation: proofB 44s ease-in-out infinite alternate;
+  animation: ambient-proof-b 44s ease-in-out infinite alternate;
 }
 
 /* Home package band: wider glows over the middle of the band; the layer fades out at the top and bottom so the band
    blends into the sections around it. Slow, long loops (the band is a rest between two busy sections). */
-.package {
+.ambient-package {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 68%, transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 68%, transparent 100%);
 }
 /* The light surface needs a little more colour than the hero glows for the band to read as a gradient at all. */
-:global(:root:not(.dark)) .package {
+:root:not(.dark) .ambient-package {
   --amb-glow-1: var(--amb-package-glow-1);
   --amb-glow-2: var(--amb-package-glow-2);
   --amb-glow-lime: var(--amb-package-glow-lime);
 }
-.package .a {
+.ambient-package .ambient-glow-a {
   width: 64%; height: 150%; left: -10%; top: -25%;
-  animation: pkgA 34s ease-in-out infinite alternate;
+  animation: ambient-pkg-a 34s ease-in-out infinite alternate;
 }
-.package .b {
+.ambient-package .ambient-glow-b {
   width: 58%; height: 150%; right: -10%; top: -20%;
-  animation: pkgB 40s ease-in-out infinite alternate;
+  animation: ambient-pkg-b 40s ease-in-out infinite alternate;
 }
-.package .c {
+.ambient-package .ambient-glow-c {
   width: 42%; height: 110%; left: 28%; top: -5%;
   opacity: 0.7;
-  animation: breathe 16s ease-in-out infinite alternate;
+  animation: ambient-breathe 16s ease-in-out infinite alternate;
 }
-@keyframes pkgA { to { transform: translate(calc(90px * var(--amb-k)), calc(26px * var(--amb-k))); } }
-@keyframes pkgB { to { transform: translate(calc(-90px * var(--amb-k)), calc(-22px * var(--amb-k))); } }
-@keyframes driftA { to { transform: translate(calc(24px * var(--amb-k)), calc(16px * var(--amb-k))); } }
-@keyframes driftB { to { transform: translate(calc(-24px * var(--amb-k)), calc(-14px * var(--amb-k))); } }
-@keyframes proofA { to { transform: translate(calc(32px * var(--amb-k)), calc(-12px * var(--amb-k))); } }
-@keyframes proofB { to { transform: translate(calc(-32px * var(--amb-k)), calc(12px * var(--amb-k))); } }
-@keyframes breathe { from { opacity: 0.55; } to { opacity: 1; } }
+@keyframes ambient-pkg-a { to { transform: translate(calc(90px * var(--amb-k)), calc(26px * var(--amb-k))); } }
+@keyframes ambient-pkg-b { to { transform: translate(calc(-90px * var(--amb-k)), calc(-22px * var(--amb-k))); } }
+@keyframes ambient-drift-a { to { transform: translate(calc(24px * var(--amb-k)), calc(16px * var(--amb-k))); } }
+@keyframes ambient-drift-b { to { transform: translate(calc(-24px * var(--amb-k)), calc(-14px * var(--amb-k))); } }
+@keyframes ambient-proof-a { to { transform: translate(calc(32px * var(--amb-k)), calc(-12px * var(--amb-k))); } }
+@keyframes ambient-proof-b { to { transform: translate(calc(-32px * var(--amb-k)), calc(12px * var(--amb-k))); } }
+@keyframes ambient-breathe { from { opacity: 0.55; } to { opacity: 1; } }
 
 /* Process grid: full-bleed like the section rules; one cell per loop so it repeats seamlessly. */
-.grid {
+.ambient-grid {
   position: absolute;
   z-index: -1;
   pointer-events: none;
@@ -91,27 +91,27 @@
   -webkit-mask-image: radial-gradient(ellipse 80% 90% at 50% 50%, #000 30%, transparent 100%);
   mask-image: radial-gradient(ellipse 80% 90% at 50% 50%, #000 30%, transparent 100%);
   will-change: transform;
-  animation: slide 40s linear infinite;
+  animation: ambient-slide 40s linear infinite;
 }
-@keyframes slide { to { transform: translate(48px, 48px); } }
+@keyframes ambient-slide { to { transform: translate(48px, 48px); } }
 
 /* The Reviews and package variants set their own animation with a more specific selector, so the phone and
    reduced-motion limits name them too (and sit after them): without that, they kept moving on phones and with
    "reduce motion" on. */
 @media (width < 768px) {
-  .a,
-  .b,
-  .grid { animation: none; will-change: auto; }
-  .proof .glow,
-  .package .glow { animation: none; will-change: auto; }
+  .ambient-glow-a,
+  .ambient-glow-b,
+  .ambient-grid { animation: none; will-change: auto; }
+  .ambient-proof .ambient-glow,
+  .ambient-package .ambient-glow { animation: none; will-change: auto; }
   /* The band is tall and narrow on phones: broad, flat washes instead of two round spots. */
-  .package .a { width: 140%; height: 62%; left: -30%; top: 6%; }
-  .package .b { width: 140%; height: 62%; right: -30%; top: auto; bottom: 4%; }
-  .package .c { width: 90%; height: 44%; left: 5%; top: 30%; }
+  .ambient-package .ambient-glow-a { width: 140%; height: 62%; left: -30%; top: 6%; }
+  .ambient-package .ambient-glow-b { width: 140%; height: 62%; right: -30%; top: auto; bottom: 4%; }
+  .ambient-package .ambient-glow-c { width: 90%; height: 44%; left: 5%; top: 30%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .glow,
-  .grid,
-  .proof .glow,
-  .package .glow { animation: none; will-change: auto; }
+  .ambient-glow,
+  .ambient-grid,
+  .ambient-proof .ambient-glow,
+  .ambient-package .ambient-glow { animation: none; will-change: auto; }
 }

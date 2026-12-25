@@ -7,8 +7,6 @@ import { HomeWork } from "@/features/home/work/HomeWork";
 import { HomeProcess } from "@/features/home/process/HomeProcess";
 import { HomeReviews } from "@/features/home/reviews/HomeReviews";
 import { HomeFaq } from "@/features/home/faq/HomeFaq";
-import { cn } from "@/lib/utils";
-import styles from "./home-page.module.css";
 
 /**
  * The home page, top to bottom. Sections only this page uses are in this folder; the ones other pages use too
@@ -25,7 +23,7 @@ export function HomePage() {
       <HomeServicesSection />
       <HomePackage />
       <HomeWork />
-      <div className={cn("relative isolate", styles.proof)}>
+      <div className="relative isolate home-page-proof">
         <HomeProcess />
         <HomeReviews />
         <HomeFaq />

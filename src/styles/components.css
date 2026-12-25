@@ -1,0 +1,21 @@
+/* The CSS of the components that Tailwind utilities cannot write: one file per component in src/styles/components/, and
+   no CSS file beside a component. A component's class names start with the component's name (`header-toggle`,
+   `footer-brand`, `home-hero-title`), so two files never meet on one name; a keyframe is named the same way
+   (`ambient-drift-a`).
+   These rules are not in a @layer, so they win over the Tailwind utilities on the same element. Where two of them can
+   meet on one element the later file wins, so keep this order: `button` before `header` (the Book a call pill adjusts
+   the Button), `reveal` first (its base transition has no specificity). */
+@import "./components/reveal.css";
+@import "./components/button.css";
+@import "./components/service-card.css";
+@import "./components/step-number.css";
+@import "./components/ambient.css";
+@import "./components/header.css";
+@import "./components/footer.css";
+@import "./components/cta-band.css";
+@import "./components/reviews.css";
+@import "./components/home-hero.css";
+@import "./components/skills-marquee.css";
+@import "./components/home-services.css";
+@import "./components/service-grid.css";
+@import "./components/home-page.css";

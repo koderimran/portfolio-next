@@ -7,17 +7,17 @@
 :where(.reveal) {
   transition: opacity var(--dur-enter) var(--ease-out), transform var(--dur-enter) var(--ease-out);
 }
-:global(.js) .reveal:not(:global(.is-visible)) {
+.js .reveal:not(.is-visible) {
   opacity: 0;
   transform: translateY(26px);
   will-change: opacity, transform;
 }
 /* A block whose heading has its own text reveal only fades: no double slide-up. */
-:global(.js) .reveal:not(:global(.is-visible)):has(:global(.text-reveal)) { transform: none; }
+.js .reveal:not(.is-visible):has(.text-reveal) { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   :where(.reveal),
-  :global(.js) .reveal:not(:global(.is-visible)) {
+  .js .reveal:not(.is-visible) {
     opacity: 1;
     transform: none;
     transition: none;

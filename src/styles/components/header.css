@@ -5,22 +5,22 @@
       opens to the whole pill on hover. clip-path animates without re-laying-out the button. */
 
 /* ---------- theme toggle ---------- */
-.themeIcon {
+.header-theme-icon {
   transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur-base) ease;
 }
-:global(:root:not(.dark)) .sun { opacity: 0; transform: rotate(90deg) scale(0.4); }
-:global(:root:not(.dark)) .moon { opacity: 1; transform: rotate(0) scale(1); }
-:global(:root.dark) .moon { opacity: 0; transform: rotate(-90deg) scale(0.4); }
-:global(:root.dark) .sun { opacity: 1; transform: rotate(0) scale(1); }
+:root:not(.dark) .header-sun { opacity: 0; transform: rotate(90deg) scale(0.4); }
+:root:not(.dark) .header-moon { opacity: 1; transform: rotate(0) scale(1); }
+:root.dark .header-moon { opacity: 0; transform: rotate(-90deg) scale(0.4); }
+:root.dark .header-sun { opacity: 1; transform: rotate(0) scale(1); }
 /* The icon on show tilts a little when the pointer is over the button (devices that can hover). */
 @media (hover: hover) {
-  :global(:root:not(.dark)) .toggle:hover .moon { transform: rotate(-16deg) scale(1); }
-  :global(:root.dark) .toggle:hover .sun { transform: rotate(45deg) scale(1); }
+  :root:not(.dark) .header-toggle:hover .header-moon { transform: rotate(-16deg) scale(1); }
+  :root.dark .header-toggle:hover .header-sun { transform: rotate(45deg) scale(1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .themeIcon { transition: none; }
-  :global(:root:not(.dark)) .toggle:hover .moon,
-  :global(:root.dark) .toggle:hover .sun { transform: none; }
+  .header-theme-icon { transition: none; }
+  :root:not(.dark) .header-toggle:hover .header-moon,
+  :root.dark .header-toggle:hover .header-sun { transform: none; }
 }
 
 /* ---------- "Book a call" pill ---------- */
@@ -28,16 +28,16 @@
    Every measure is a whole pixel so the edges stay crisp. It is a `secondary` Button (shape, colours, wipe), which the
    rules below adjust: no wipe (::before) here, the badge fill (::after) instead. Rules here are unlayered, so they win
    over the Button's utilities. */
-.bookCall {
+.header-book-call {
   gap: 0.625rem;
   color: var(--btn-primary-fg);
   /* The pill keeps its own dark ring (ink in the light theme, the off-white of `secondary` in the dark theme) whatever the
      `secondary` Button looks like in the light theme: its label, badge and fill are drawn for a dark ring. */
   --btn-bg: var(--ink);
 }
-:global(:root.dark) .bookCall { --btn-bg: var(--btn-secondary-bg); }
-.bookCall::before { display: none; }
-.bookCall::after {
+:root.dark .header-book-call { --btn-bg: var(--btn-secondary-bg); }
+.header-book-call::before { display: none; }
+.header-book-call::after {
   content: "";
   position: absolute;
   z-index: -1;
@@ -48,34 +48,34 @@
   clip-path: inset(0 0 0 calc(100% - 2rem) round 9999px);
   transition: clip-path var(--dur-slow) var(--ease-out);
 }
-:global(:root.dark) .bookCall::after { background: var(--signal-foreground); }
+:root.dark .header-book-call::after { background: var(--signal-foreground); }
 /* Hover and keyboard focus: the fill opens and the label turns dark (light theme) or stays light (dark theme). The
    pill keeps its dark ring, so it opts out of the Button's background swap. */
-.bookCall:hover,
-.bookCall:focus-visible {
+.header-book-call:hover,
+.header-book-call:focus-visible {
   color: var(--ink) !important;
   background-color: var(--btn-bg);
 }
-:global(:root.dark) .bookCall:hover,
-:global(:root.dark) .bookCall:focus-visible {
+:root.dark .header-book-call:hover,
+:root.dark .header-book-call:focus-visible {
   color: var(--foreground) !important;
 }
-.bookCall:hover::after,
-.bookCall:focus-visible::after { clip-path: inset(0 0 0 0 round 9999px); }
+.header-book-call:hover::after,
+.header-book-call:focus-visible::after { clip-path: inset(0 0 0 0 round 9999px); }
 
 /* Full-width variant (mobile menu): label and badge sit side by side, centred. The badge carries its own colour and on
    hover the fill fades in over the whole pill instead of growing from the right edge. */
-.bookCallBlock::after {
+.header-book-call-block::after {
   clip-path: inset(0 0 0 0 round 9999px);
   opacity: 0;
   transition: opacity var(--dur-base) ease;
 }
-.bookCallBlock:hover::after,
-.bookCallBlock:focus-visible::after { opacity: 1; }
+.header-book-call-block:hover::after,
+.header-book-call-block:focus-visible::after { opacity: 1; }
 
-.label,
-.badge { position: relative; z-index: 1; }
-.badge {
+.header-label,
+.header-badge { position: relative; z-index: 1; }
+.header-badge {
   display: inline-flex;
   width: 2rem;
   height: 2rem;
@@ -87,7 +87,7 @@
   color: var(--ink);
   transition: transform var(--dur-slow) var(--ease-out), color var(--dur-base) ease;
 }
-.bookCallBlock .badge { background: var(--signal); }
-:global(:root.dark) .badge { background: var(--signal-foreground); color: var(--foreground); }
-.bookCall:hover .badge,
-.bookCall:focus-visible .badge { transform: rotate(45deg); }
+.header-book-call-block .header-badge { background: var(--signal); }
+:root.dark .header-badge { background: var(--signal-foreground); color: var(--foreground); }
+.header-book-call:hover .header-badge,
+.header-book-call:focus-visible .header-badge { transform: rotate(45deg); }

@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 const ROOT = process.cwd();
 const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
-const FILES = ["token", "theme", "reset", "typography", "layout", "animations", "interactions", "utilities"] as const;
+const FILES = ["token", "theme", "reset", "typography", "layout", "animations", "interactions", "utilities", "components"] as const;
 const css = (name: (typeof FILES)[number]) => read(`src/styles/${name}.css`);
 /** Every file under `dir` (relative to the project root). */
 const walk = (dir: string): string[] =>
@@ -37,8 +37,8 @@ const ROLES = [
 ];
 
 describe("Styles folder", () => {
-  it("has the eight files, and globals.css imports them in this order right after Tailwind", () => {
-    expect(readdirSync(join(ROOT, "src/styles")).sort()).toEqual(FILES.map((f) => `${f}.css`).sort());
+  it("has the nine files and the components folder, and globals.css imports the files in this order right after Tailwind", () => {
+    expect(readdirSync(join(ROOT, "src/styles")).sort()).toEqual([...FILES.map((f) => `${f}.css`), "components"].sort());
 
     const globals = read("src/app/globals.css");
     const imports = [...globals.matchAll(/^@import "([^"]+)"/gm)].map((m) => m[1]);
@@ -119,7 +119,7 @@ describe("Styles folder", () => {
     // theme.css only writes `oklch(from var(--swatch) l c h / 0.5)`: a swatch with an opacity, never numbers of its own.
     const loose = new RegExp(`oklch\\((?!from var\\(--${SWATCH}\\) l c h / [\\d.]+\\))`, "g");
     expect(css("theme").match(loose) ?? []).toEqual([]);
-    // Components, modules and pages do not write a colour number at all.
+    // Components, their CSS files and pages do not write a colour number at all.
     const walk = (dir: string): string[] =>
       readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((e) =>
         e.isDirectory() ? (dir === "src" && e.name === "test" ? [] : walk(`${dir}/${e.name}`)) : /\.(tsx?|css)$/.test(e.name) ? [`${dir}/${e.name}`] : [],
@@ -192,9 +192,9 @@ describe("Styles folder", () => {
     const withoutComments = globals.replace(/\/\*[\s\S]*?\*\//g, "");
     const statements = withoutComments.split("\n").map((l) => l.trim()).filter(Boolean);
     expect(statements.every((line) => line.startsWith("@import ") || line.startsWith("@source "))).toBe(true);
-    // Every module keyframe is private to its component: none of them is also a shared one.
+    // Every keyframe of a component file is private to that component: none of them is also a shared one.
     const shared = ["rise-in", "menu-in", "bundle-float", "title-settle", "text-reveal-load"];
-    for (const file of walk("src").filter((f) => f.endsWith(".module.css"))) {
+    for (const file of walk("src/styles/components")) {
       for (const name of shared) expect(read(file), `${file} ${name}`).not.toContain(`@keyframes ${name}`);
     }
   });
@@ -204,9 +204,9 @@ describe("Styles folder", () => {
 
     expect(globals).not.toMatch(/^@theme/m);
     expect(globals).not.toContain("@custom-variant");
-    // No custom property of its own: the themed ones are in theme.css, and the hero portrait mask is in HomeHero.module.css.
+    // No custom property of its own: the themed ones are in theme.css, and the hero portrait mask is in components/home-hero.css.
     expect([...globals.matchAll(/^:root(?:\.dark|:not\(\.dark\))? \{([^}]*)\}/gm)]).toEqual([]);
-    expect(read("src/features/home/hero/HomeHero.module.css")).toContain("--hero-portrait-mask");
+    expect(read("src/styles/components/home-hero.css")).toContain("--hero-portrait-mask");
     expect(globals).not.toMatch(/^\s*--(dur|ease)-[a-z]+:/m);
     expect(globals).not.toContain("--rule-width:");
     expect(globals).not.toContain("--page-gutter:");

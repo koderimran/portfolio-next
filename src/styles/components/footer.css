@@ -5,24 +5,24 @@
    The text is pushed left by 0.022em (measured in the browser; the first glyph has a 0.04em left bearing) so the ink
    sits level on both edges. The optical size is pinned (opsz 96) so the ratio does not change with the font size.
    If the brand name changes, measure the new ratio.
-   The name is a lockup that echoes the logo: the first word ("Koder", .a) in ink, the rest ("Imran", .b) in
+   The name is a lockup that echoes the logo: the first word ("Koder", .footer-first-word) in ink, the rest ("Imran", .footer-rest-words) in
    the logo's lime. Each word is coloured by one vertical gradient that runs from the bottom of the letters to the top:
    full colour at the baseline (-bottom), a lighter tone in the middle (-mid), and at the top (-top, with a low alpha)
    the letters dissolve into whatever is behind them, so the name melts into the page background and the ambient
    glows. Because the top stop is transparent and not a fixed colour, it follows the background in both themes.
-   Under the baseline sits a fine ruler (.axis, a chart axis: the site is about measuring). Do not outline the
+   Under the baseline sits a fine ruler (.footer-axis, a chart axis: the site is about measuring). Do not outline the
    letters with a CSS text stroke (the variable font has overlapping contours and the stroke draws them inside the
    letters). The name itself stands still (the glows behind it move).
    The gradient text and the ruler can't be written with utilities, so they live here (their colours are the
    --fb-* tokens of styles/theme.css, one set for each theme);
    the box (grid, container, no selection) and the line's type are utilities in Footer.tsx. */
-.brand {
+.footer-brand {
   --fb-ratio: 4.976;
   --fb-size: calc(100cqw / var(--fb-ratio));
 }
 
 /* The optical size is pinned (see above); font-variation-settings needs quotes, which a utility can't carry. */
-.fill {
+.footer-fill {
   font-optical-sizing: none;
   font-variation-settings: "opsz" 96;
 }
@@ -30,8 +30,8 @@
 /* The words are inline-blocks so each gets its own gradient. A box ends at the advance of its last letter, which is
    0.045em short of the ink (the tracking is negative), and the fill is transparent outside the box, so the padding
    (undone by the negative margin) keeps the last letter whole. */
-.a,
-.b {
+.footer-first-word,
+.footer-rest-words {
   display: inline-block;
   padding-right: 0.06em;
   margin-right: -0.06em;
@@ -39,16 +39,16 @@
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-.a {
+.footer-first-word {
   color: var(--fb-a-mid);
   background-image: linear-gradient(to top, var(--fb-a-bottom) 0%, var(--fb-a-mid) 52%, var(--fb-a-top) 100%);
 }
-.b {
+.footer-rest-words {
   color: var(--fb-b-mid);
   background-image: linear-gradient(to top, var(--fb-b-bottom) 0%, var(--fb-b-mid) 52%, var(--fb-b-top) 100%);
 }
 
-.axis {
+.footer-axis {
   background:
     linear-gradient(var(--fb-axis), var(--fb-axis)) 0 0 / 100% 1px no-repeat,
     linear-gradient(var(--fb-axis), var(--fb-axis)) 100% 0 / 1px 12px no-repeat,

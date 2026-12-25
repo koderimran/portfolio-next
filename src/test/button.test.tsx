@@ -20,7 +20,7 @@ const TOKEN_PARTS = ["bg", "fg", "fill", "fg-hover", "shadow", "shadow-hover"];
 
 describe("Button", () => {
   const source = read("src/components/ui/button.tsx");
-  const moduleCss = read("src/components/ui/button.module.css");
+  const moduleCss = read("src/styles/components/button.css");
   const theme = read("src/styles/theme.css");
 
   it("has the variants and the sizes it documents, and primary and md are the defaults", () => {
@@ -56,19 +56,19 @@ describe("Button", () => {
     expect(dark).toContain("--btn-secondary-bg:");
   });
 
-  it("keeps the motion of the filled variants in its CSS module, reading the private variables", () => {
-    expect(source).toContain('import styles from "./button.module.css"');
-    expect(source).toContain("styles.filled");
-    expect(moduleCss).toContain(".filled::before {");
+  it("keeps the motion of the filled variants in components/button.css, reading the private variables", () => {
+    expect(source).not.toMatch(/import [^;]*\.css"/);
+    expect(source).toContain("button-filled");
+    expect(moduleCss).toContain(".button-filled::before {");
     expect(moduleCss).toContain("var(--btn-fill)");
     expect(moduleCss).toContain("var(--btn-fg-hover)");
     expect(moduleCss).toContain("var(--btn-border-hover)");
     expect(moduleCss).toContain("var(--btn-shadow-hover)");
     // Hover only where the device can hover; a tap must never leave a button stuck.
-    expect(moduleCss).toMatch(/@media \(hover: hover\) \{\s*\.filled:hover/);
+    expect(moduleCss).toMatch(/@media \(hover: hover\) \{\s*\.button-filled:hover/);
     expect(moduleCss).toContain("@media (prefers-reduced-motion: reduce)");
-    expect(moduleCss).toContain(".filled:disabled");
-    expect(moduleCss).toContain('.filled[aria-disabled="true"]');
+    expect(moduleCss).toContain(".button-filled:disabled");
+    expect(moduleCss).toContain('.button-filled[aria-disabled="true"]');
   });
 
   it("adds the border pixel back as padding in every box size, so all variants of a size are the same box", () => {

@@ -12,7 +12,7 @@ import { AmbientGlow } from "@/components/ui/Ambient";
 
 // Shared by every link in the footer: colour and the 4px nudge on hover (devices that can hover), and long words wrap on phones.
 const LINK =
-  "transition-[color,padding-left] motion-fast hover:pl-[4px] hover:text-foreground max-md:[overflow-wrap:anywhere]";
+  "footer-link max-md:[overflow-wrap:anywhere]";
 // A list row with an icon in front (Contact and Social): the icon in the accent colour, the text beside it.
 const ROW = "flex items-center gap-2.5";
 const ICON = "size-4 flex-none text-emphasis";

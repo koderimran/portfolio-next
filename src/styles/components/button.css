@@ -92,3 +92,24 @@
     scale: none;
   }
 }
+
+/* ---------- hover, focus and open changes (Tailwind classes, taken out of the tsx) ---------- */
+/* `ghost`: the accent colour washes in. */
+.button-ghost {
+  @apply transition-colors hover:bg-accent hover:text-accent-foreground;
+}
+/* `link`: the underline opens up. */
+.button-link {
+  @apply transition-[color,text-underline-offset] motion-fast hover:text-[color-mix(in_oklab,var(--foreground)_70%,var(--ring))] hover:underline-offset-[7px] motion-reduce:transition-none;
+}
+/* The arrow after a label nudges along its own direction. */
+.button-arrow-right {
+  @apply transition-transform motion-out motion-safe:group-hover/button:translate-x-[3px];
+}
+.button-arrow-up-right {
+  @apply transition-transform motion-out motion-safe:group-hover/button:translate-x-[2px] motion-safe:group-hover/button:-translate-y-[2px];
+}
+/* The loading spinner: slower with reduced motion, not stopped, so it still shows activity. */
+.button-spinner {
+  @apply animate-[spin_800ms_linear_infinite] motion-reduce:animate-[spin_2400ms_linear_infinite];
+}

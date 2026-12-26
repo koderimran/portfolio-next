@@ -1,0 +1,6 @@
+/* What answers the pointer, a key or an open state in this component, written with Tailwind (`@apply`). The tsx keeps the
+   basic classes: layout, spacing, size, colour and type. */
+/* The ring of a focused form field. */
+.contact-section-field {
+  @apply focus:ring-2 focus:ring-ring;
+}

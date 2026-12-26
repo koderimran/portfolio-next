@@ -103,7 +103,8 @@ describe("Button", () => {
     const loading = renderToStaticMarkup(<Button loading>Save</Button>);
     expect(loading).toContain('data-loading="true"');
     expect(loading).toContain('aria-busy="true"');
-    expect(loading).toContain("animate-[spin_800ms_linear_infinite]");
+    expect(loading).toContain("button-spinner");
+    expect(read("src/styles/components/button.css")).toContain("animate-[spin_800ms_linear_infinite]");
     // The arrow is a direct child of the button (a page can still size or hide it from the parent).
     expect(renderToStaticMarkup(<Button arrow="right">Go</Button>)).toMatch(/Go<svg/);
     expect(renderToStaticMarkup(<Button arrow="up-right">Go</Button>)).toMatch(/Go<svg/);

@@ -82,9 +82,9 @@ function NavLink({
 }
 
 const NAV_LINK =
-  "relative text-base font-semibold text-muted-foreground transition-[color] motion-fast after:absolute after:inset-x-0 after:-bottom-[6px] after:h-[2px] after:origin-left after:scale-x-0 after:rounded-full after:bg-ring after:transition-transform after:motion-out hover:text-foreground hover:after:scale-x-100 aria-[current=page]:after:scale-x-100";
+  "relative text-base font-semibold text-muted-foreground header-nav-link";
 const MENU_ITEM =
-  "-mx-5 -mt-px self-stretch border-b border-[color-mix(in_oklab,var(--border)_85%,transparent)] px-5 py-[0.95rem] text-lg font-semibold text-muted-foreground transition-[background-color,border-color,color] motion-fast hover:border-b-transparent hover:bg-[color-mix(in_oklab,var(--muted)_75%,transparent)] hover:text-foreground focus-visible:border-b-transparent focus-visible:bg-[color-mix(in_oklab,var(--muted)_75%,transparent)]";
+  "-mx-5 -mt-px self-stretch border-b border-[color-mix(in_oklab,var(--border)_85%,transparent)] px-5 py-[0.95rem] text-lg font-semibold text-muted-foreground header-menu-item";
 const PILL = "p-1 text-sm max-md:whitespace-nowrap";
 const PILL_INLINE = "inline-flex pl-5";
 const PILL_BLOCK = "mt-4 flex w-full justify-center";
@@ -141,12 +141,12 @@ export function Header() {
   return (
     <header
       data-compact={compact}
-      className="group/header rule-b sticky top-0 z-40 bg-(--header-background) backdrop-filter-none transition-[background-color,border-color,box-shadow,margin-bottom] motion-base motion-reduce:transition-none data-[compact=true]:mb-6 data-[compact=true]:bg-(--header-scrolled-background) data-[compact=true]:shadow-(--shadow-header) max-md:data-[compact=true]:mb-3 dark:backdrop-blur dark:data-[compact=true]:border-b-(--header-scrolled-border) dark:data-[compact=true]:backdrop-blur-[18px] dark:data-[compact=true]:backdrop-saturate-160"
+      className="group/header rule-b sticky top-0 z-40 bg-(--header-background) backdrop-filter-none header-bar"
     >
-      <div className="container-page relative flex h-18 items-center justify-between transition-[height] motion-base group-data-[compact=true]/header:h-12 max-md:min-h-15 motion-reduce:transition-none lg:grid lg:grid-cols-[1fr_auto_1fr]">
+      <div className="container-page relative flex h-18 items-center justify-between max-md:min-h-15 header-row lg:grid lg:grid-cols-[1fr_auto_1fr]">
         <div className="flex items-center">
           <Link href="/" className="font-display inline-flex items-center text-lg font-bold" aria-label={HEADER.homeLabel}>
-            <span className="inline-flex h-10 items-center self-center transition-[height] motion-base group-data-[compact=true]/header:h-7 max-md:h-[2.15rem] max-md:group-data-[compact=true]/header:h-[1.6rem] motion-reduce:transition-none">
+            <span className="inline-flex h-10 items-center self-center max-md:h-[2.15rem] header-logo">
               <BrandLogo />
             </span>
           </Link>

@@ -55,3 +55,9 @@
     repeating-linear-gradient(90deg, var(--fb-axis) 0 1px, transparent 1px 60px) 0 0 / 100% 12px no-repeat,
     repeating-linear-gradient(90deg, var(--fb-axis) 0 1px, transparent 1px 12px) 0 0 / 100% 6px no-repeat;
 }
+
+/* ---------- hover, focus and open changes (Tailwind classes, taken out of the tsx) ---------- */
+/* Every footer link: colour and a 4px nudge on hover (devices that can hover). */
+.footer-link {
+  @apply transition-[color,padding-left] motion-fast hover:pl-[4px] hover:text-foreground;
+}

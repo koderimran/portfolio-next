@@ -15,9 +15,9 @@ export function WorkGrid({ limit, featured = false }: { limit?: number; featured
       <div className="mt-12 space-y-6">
         {lead && (
           <Reveal className="group">
-            <a href={lead.url} target="_blank" rel="noopener noreferrer" className="grid overflow-hidden rounded-[1.75rem] border border-border/65 bg-card transition duration-300 hover:-translate-y-1 hover:border-foreground/20 hover:shadow-[0_24px_70px_-38px_var(--work-shadow-lg)] md:grid-cols-[1.18fr_0.82fr]">
+            <a href={lead.url} target="_blank" rel="noopener noreferrer" className="grid overflow-hidden rounded-[1.75rem] border border-border/65 bg-card work-grid-lead-card md:grid-cols-[1.18fr_0.82fr]">
               <div className="relative min-h-[16rem] overflow-hidden bg-muted sm:min-h-[22rem]">
-                <img src={lead.img} alt={fill(WORK_GRID.featuredAlt, { name: lead.name })} loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = FALLBACK_IMAGE; }} className="absolute inset-0 size-full object-cover object-top transition duration-700 group-hover:scale-[1.035]" />
+                <img src={lead.img} alt={fill(WORK_GRID.featuredAlt, { name: lead.name })} loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = FALLBACK_IMAGE; }} className="absolute inset-0 size-full object-cover object-top work-grid-lead-image" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:to-black/[0.04]" />
                 <span className="absolute left-5 top-5 rounded-full border border-white/25 bg-black/35 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-md">{WORK_GRID.featuredBadge}</span>
               </div>
@@ -32,7 +32,7 @@ export function WorkGrid({ limit, featured = false }: { limit?: number; featured
                   <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">{WORK_GRID.outcome}</p>
                   <p className="mt-2 text-sm font-semibold leading-relaxed text-foreground sm:text-base">{lead.result}</p>
                 </div>
-                <span className="mt-8 inline-flex items-center gap-2 text-sm font-bold">{WORK_GRID.viewLive} <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span>
+                <span className="mt-8 inline-flex items-center gap-2 text-sm font-bold">{WORK_GRID.viewLive} <ArrowUpRight className="size-4 work-grid-arrow" /></span>
               </div>
             </a>
           </Reveal>
@@ -41,9 +41,9 @@ export function WorkGrid({ limit, featured = false }: { limit?: number; featured
           <div className="grid gap-6 md:grid-cols-2">
             {supporting.map((work, i) => (
               <Reveal key={work.name} delay={i * 90} className="group">
-                <a href={work.url} target="_blank" rel="noopener noreferrer" className="grid h-full overflow-hidden rounded-[1.5rem] border border-border/65 bg-card transition duration-300 hover:-translate-y-1 hover:border-foreground/20 hover:shadow-[0_22px_60px_-38px_var(--work-shadow)] sm:grid-cols-[0.92fr_1.08fr]">
+                <a href={work.url} target="_blank" rel="noopener noreferrer" className="grid h-full overflow-hidden rounded-[1.5rem] border border-border/65 bg-card work-grid-support-card sm:grid-cols-[0.92fr_1.08fr]">
                   <div className="relative min-h-[13rem] overflow-hidden bg-muted sm:min-h-[16rem]">
-                    <img src={work.img} alt={fill(WORK_GRID.featuredAlt, { name: work.name })} loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = FALLBACK_IMAGE; }} className="absolute inset-0 size-full object-cover object-top transition duration-700 group-hover:scale-[1.045]" />
+                    <img src={work.img} alt={fill(WORK_GRID.featuredAlt, { name: work.name })} loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = FALLBACK_IMAGE; }} className="absolute inset-0 size-full object-cover object-top work-grid-image" />
                     <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-black/35 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-md">0{i + 2} / 03</span>
                   </div>
                   <div className="flex min-w-0 flex-col justify-center p-5 sm:p-6">
@@ -53,7 +53,7 @@ export function WorkGrid({ limit, featured = false }: { limit?: number; featured
                       {work.services.map((service) => <span key={service} className="rounded-full bg-muted px-2.5 py-1 text-[10px] font-semibold text-muted-foreground">{service}</span>)}
                     </div>
                     <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{work.result}</p>
-                    <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold">{WORK_GRID.viewProject} <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span>
+                    <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold">{WORK_GRID.viewProject} <ArrowUpRight className="size-3.5 work-grid-arrow" /></span>
                   </div>
                 </a>
               </Reveal>
@@ -68,12 +68,12 @@ export function WorkGrid({ limit, featured = false }: { limit?: number; featured
     <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {works.map((w, i) => (
         <Reveal key={w.name} delay={i * 90} className="group">
-          <a href={w.url} target="_blank" rel="noopener noreferrer" className="block h-full overflow-hidden rounded-[1.6rem] border border-border/70 bg-card transition duration-300 hover:-translate-y-1 hover:border-foreground/20 hover:shadow-[0_22px_60px_-30px_var(--work-shadow)]">
+          <a href={w.url} target="_blank" rel="noopener noreferrer" className="block h-full overflow-hidden rounded-[1.6rem] border border-border/70 bg-card work-grid-card">
             <div className="relative aspect-[16/11] overflow-hidden bg-muted">
-              <img src={w.img} alt={fill(WORK_GRID.gridAlt, { name: w.name })} loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = FALLBACK_IMAGE; }} className="size-full object-cover transition duration-700 group-hover:scale-[1.045]" />
+              <img src={w.img} alt={fill(WORK_GRID.gridAlt, { name: w.name })} loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = FALLBACK_IMAGE; }} className="size-full object-cover work-grid-image" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-70" />
               <span className="absolute left-5 top-5 rounded-full border border-white/25 bg-black/35 px-3 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-white backdrop-blur-md">{WORK_GRID.gridBadge} 0{i + 1}</span>
-              <span className="absolute bottom-4 right-4 grid size-10 place-items-center rounded-full border border-white/30 bg-black/25 text-white backdrop-blur-md transition duration-300 group-hover:rotate-45 group-hover:bg-white group-hover:text-black"><ArrowUpRight className="size-5" /></span>
+              <span className="absolute bottom-4 right-4 grid size-10 place-items-center rounded-full border border-white/30 bg-black/25 text-white backdrop-blur-md work-grid-badge"><ArrowUpRight className="size-5" /></span>
             </div>
             <div className="flex items-center justify-between gap-4 px-5 py-5 sm:px-6">
               <div className="min-w-0">

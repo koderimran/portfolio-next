@@ -24,9 +24,9 @@ export function ServiceDetailHero({ service, page }: { service: Service; page: S
         <div>
           <nav aria-label={copy.breadcrumb.label} className="animate-rise mb-6">
             <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-muted-foreground">
-              <li><Link href="/" className="hover:text-foreground">{copy.breadcrumb.home}</Link></li>
+              <li><Link href="/" className="service-detail-hero-crumb">{copy.breadcrumb.home}</Link></li>
               <li aria-hidden="true"><ChevronRight className="size-3.5" /></li>
-              <li><Link href="/services" className="hover:text-foreground">{copy.breadcrumb.services}</Link></li>
+              <li><Link href="/services" className="service-detail-hero-crumb">{copy.breadcrumb.services}</Link></li>
               <li aria-hidden="true"><ChevronRight className="size-3.5" /></li>
               <li aria-current="page" className="font-semibold text-foreground">{service.title}</li>
             </ol>

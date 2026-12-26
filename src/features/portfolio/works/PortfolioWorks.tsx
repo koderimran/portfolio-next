@@ -30,12 +30,12 @@ export function PortfolioWorks() {
                   src={work.img}
                   alt={fill(PORTFOLIO.card.imageAlt, { name: work.name })}
                   loading="lazy"
-                  className="size-full object-cover transition duration-700 group-hover:scale-[1.035]"
+                  className="size-full object-cover portfolio-works-image"
                 />
                 <span className="absolute left-5 top-5 rounded-full border border-white/30 bg-black/55 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
                   {work.tag}
                 </span>
-                <span className="absolute bottom-5 right-5 grid size-11 place-items-center rounded-full bg-signal text-signal-foreground transition-transform group-hover:-translate-y-1 group-hover:translate-x-1">
+                <span className="absolute bottom-5 right-5 grid size-11 place-items-center rounded-full bg-signal text-signal-foreground portfolio-works-arrow">
                   <ArrowUpRight className="size-5" />
                 </span>
               </div>
@@ -46,7 +46,7 @@ export function PortfolioWorks() {
                     <h3 className="mt-2 text-2xl font-bold">{work.name}</h3>
                     <p className="mt-1 text-sm text-muted-foreground">{work.services.join(" · ")}</p>
                   </div>
-                  <span className="shrink-0 text-sm font-bold underline decoration-border underline-offset-4 group-hover:decoration-foreground">
+                  <span className="shrink-0 text-sm font-bold underline decoration-border underline-offset-4 portfolio-works-visit">
                     {PORTFOLIO.card.visit}
                   </span>
                 </div>

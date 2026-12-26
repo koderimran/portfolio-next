@@ -66,7 +66,7 @@ const buttonCva = cva(SHELL, {
         "[--btn-bg:var(--btn-outline-bg)] [--btn-fg:var(--btn-outline-fg)] [--btn-border:var(--btn-outline-line)] [--btn-border-hover:var(--btn-outline-line-hover)] [--btn-fill:var(--btn-outline-fill)] [--btn-fg-hover:var(--btn-outline-fg-hover)] [--btn-shadow-hover:var(--btn-outline-shadow-hover)]",
       ],
       /* No box until the pointer arrives: the accent colour washes in. For toolbars and icon buttons. */
-      ghost: [PLAIN, "transition-colors hover:bg-accent hover:text-accent-foreground"],
+      ghost: [PLAIN, "button-ghost"],
       /* The lime brand button, lime in both themes (for deep green surfaces and a highlight on the page). */
       special: [
         FILLED,
@@ -80,7 +80,7 @@ const buttonCva = cva(SHELL, {
       /* Text with an underline that opens up on hover, like `link-arrow`; no box, so the size only sets the text. */
       link: [
         PLAIN,
-        "underline underline-offset-4 transition-[color,text-underline-offset] motion-fast hover:text-[color-mix(in_oklab,var(--foreground)_70%,var(--ring))] hover:underline-offset-[7px] motion-reduce:transition-none",
+        "underline underline-offset-4 button-link",
       ],
     },
     /* Height comes from min-height so a row of buttons lines up, and a label that wraps grows the button. Side padding is
@@ -108,13 +108,13 @@ export const buttonVariants = (options?: Parameters<typeof buttonCva>[0]) => cn(
 /* The arrow after a label. It is the site's nudging arrow: on hover of the button it moves along its own direction
    (not with reduced motion). It is a direct child of the button, so a page can still size or hide it from the parent. */
 const ARROW_RIGHT =
-  "flex-none transition-transform motion-out motion-safe:group-hover/button:translate-x-[3px]";
+  "flex-none button-arrow-right";
 const ARROW_UP_RIGHT =
-  "flex-none transition-transform motion-out motion-safe:group-hover/button:translate-x-[2px] motion-safe:group-hover/button:-translate-y-[2px]";
+  "flex-none button-arrow-up-right";
 
 /* The loading spinner: a ring with one open side. Slower with reduced motion, not stopped, so it still shows activity. */
 const SPINNER =
-  "size-[1em] animate-[spin_800ms_linear_infinite] rounded-full border-2 border-current border-r-transparent motion-reduce:animate-[spin_2400ms_linear_infinite]";
+  "size-[1em] button-spinner rounded-full border-2 border-current border-r-transparent";
 
 type ButtonArrow = "right" | "up-right";
 

@@ -1,0 +1,12 @@
+/* What answers the pointer, a key or an open state in this component, written with Tailwind (`@apply`). The tsx keeps the
+   basic classes: layout, spacing, size, colour and type. */
+/* What answers a hover on the card (the `group`): the picture zooms, the arrow nudges, the underline darkens. */
+.portfolio-works-image {
+  @apply transition duration-700 group-hover:scale-[1.035];
+}
+.portfolio-works-arrow {
+  @apply transition-transform group-hover:-translate-y-1 group-hover:translate-x-1;
+}
+.portfolio-works-visit {
+  @apply group-hover:decoration-foreground;
+}

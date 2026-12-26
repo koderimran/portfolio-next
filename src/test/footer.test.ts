@@ -119,7 +119,8 @@ describe("Footer", () => {
   });
 
   it("nudges only the footer links on hover, not the button", () => {
-    expect(chrome).toContain("hover:pl-[4px]");
+    expect(chrome).toContain("footer-link");
+    expect(css).toMatch(/\.footer-link \{\s*@apply [^;]*hover:pl-\[4px\]/);
     expect(footer).toContain("LINK");
     expect(footer).not.toMatch(/Back to top[\s\S]{0,40}LINK/);
     expect(footer).not.toMatch(/LINK[^>]*>\s*Back to top/);

@@ -7,3 +7,15 @@
   border: 0;
   border-radius: 0;
 }
+
+/* ---------- hover, focus and open changes (Tailwind classes, taken out of the tsx) ---------- */
+/* Package tabs and the close button of the compare dialog. */
+.service-grid-tab {
+  @apply transition;
+}
+.service-grid-tab-idle {
+  @apply hover:text-foreground;
+}
+.service-grid-close {
+  @apply transition hover:bg-muted hover:text-foreground;
+}

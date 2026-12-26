@@ -133,7 +133,7 @@ function ServicePackagePanel({ service, index }: { service: (typeof SERVICES)[nu
           </div>
           <div className="mt-5 grid grid-cols-3 rounded-xl bg-muted p-1" role="group" aria-label={fill(pkgCopy.groupLabel, { service: service.title })}>
             {packages.map((item, i) => (
-              <button key={item.name} type="button" aria-pressed={selected === i} onClick={() => setSelected(i)} className={`rounded-lg px-2 py-2.5 text-xs font-bold transition sm:text-sm ${selected === i ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}>
+              <button key={item.name} type="button" aria-pressed={selected === i} onClick={() => setSelected(i)} className={`rounded-lg px-2 py-2.5 text-xs font-bold sm:text-sm service-grid-tab ${selected === i ? "bg-card text-foreground shadow-sm" : "text-muted-foreground service-grid-tab-idle"}`}>
                 {item.name}
               </button>
             ))}
@@ -170,7 +170,7 @@ function ServicePackagePanel({ service, index }: { service: (typeof SERVICES)[nu
                 <h3 id={`compare-title-${service.slug}`} className="mt-1.5 text-lg font-bold tracking-tight sm:text-xl">{cmpCopy.title}</h3>
                 <p className="mt-1 text-xs text-muted-foreground">{service.title}</p>
               </div>
-              <button type="button" onClick={() => setCompareOpen(false)} aria-label={cmpCopy.close} className="grid size-9 shrink-0 place-items-center rounded-full border text-xl text-muted-foreground transition hover:bg-muted hover:text-foreground">×</button>
+              <button type="button" onClick={() => setCompareOpen(false)} aria-label={cmpCopy.close} className="grid size-9 shrink-0 place-items-center rounded-full border text-xl text-muted-foreground service-grid-close">×</button>
             </div>
             <div className="min-h-0 flex-1 overflow-auto px-4 py-4 sm:px-7 sm:py-5">
               <div className="overflow-x-auto rounded-xl border">

@@ -1,0 +1,17 @@
+/* What answers the pointer, a key or an open state in this component, written with Tailwind (`@apply`). The tsx keeps the
+   basic classes: layout, spacing, size, colour and type. */
+/* The number: a hover colour while closed, the accent while open. The row is the `group`, its question line `group/q`. */
+.faq-number {
+  @apply transition-[color] motion-fast motion-reduce:transition-none not-group-open:group-hover/q:text-[color-mix(in_oklab,var(--signal)_72%,var(--foreground))] group-open:text-(--pick-text) dark:group-open:text-[color-mix(in_oklab,var(--signal)_72%,var(--foreground))];
+}
+.faq-question {
+  @apply transition-[color] motion-fast motion-reduce:transition-none group-hover/q:text-foreground group-open:text-foreground;
+}
+/* The "+" turns into an "x" and fills when the row is open. */
+.faq-toggle {
+  @apply transition-[rotate,color,background-color,border-color] motion-fast motion-reduce:transition-none group-open:rotate-45 group-open:border-(--pick-border) group-open:bg-accent group-open:text-(--pick-fg) dark:group-open:border-signal dark:group-open:bg-signal dark:group-open:text-signal-foreground;
+}
+/* The answer rises in as the row opens. */
+.faq-answer {
+  @apply group-open:animate-text-reveal-load;
+}

@@ -18,7 +18,7 @@ export function ContactSection() {
     const body = `${mail.name}: ${f.get("name")}\n${mail.email}: ${f.get("email")}\n${mail.website}: ${f.get("website")}\n${mail.service}: ${need}\n\n${f.get("message")}`;
     window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(fill(mail.subject, { need }))}&body=${encodeURIComponent(body)}`;
   }
-  const field = "w-full rounded-xl border border-input bg-background px-4 py-3 outline-none focus:ring-2 focus:ring-ring";
+  const field = "w-full rounded-xl border border-input bg-background px-4 py-3 outline-none contact-section-field";
   return (
     <section className="bg-grid relative isolate overflow-hidden">
       <AmbientGlow />

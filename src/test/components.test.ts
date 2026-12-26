@@ -6,8 +6,9 @@ const ROOT = process.cwd();
 const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
 const all = (dir: string) => (readdirSync(join(ROOT, dir), { recursive: true }) as string[]).map((f) => `${dir}/${f}`);
 const COMPONENT_CSS = [
-  "ambient", "button", "cta-band", "footer", "header", "home-hero", "home-page", "home-services", "reveal", "reviews",
-  "service-card", "service-grid", "skills-marquee", "step-number",
+  "ambient", "button", "contact-section", "cta-band", "faq", "footer", "header", "home-hero", "home-page", "home-services",
+  "portfolio-works", "process", "reveal", "reviews", "service-card", "service-detail-hero", "service-grid", "skills-marquee",
+  "status-page", "step-number", "work-grid",
 ];
 /** Classes that mean a state or a theme, not a component: a component file may read them, none defines them. */
 const STATE = new Set(["dark", "js", "is-visible", "text-reveal", "text-muted-foreground"]);
@@ -46,6 +47,14 @@ describe("Components in Tailwind", () => {
       for (const [, keyframe] of css.matchAll(/@keyframes\s+([\w-]+)/g)) expect(keyframe.startsWith(name), `${name}.css: @keyframes ${keyframe}`).toBe(true);
     }
     expect(read("src/components/ui/Ambient.tsx")).toContain("`ambient-${variant}`");
+  });
+
+  it("keeps hover, focus, open and transition classes out of the tsx: they are in a CSS file, and the tsx names a class", () => {
+    const banned = /(^|[\s"'`])(?:[\w\-\[\]=\/]*:)*(?:(?:hover|focus|focus-visible|focus-within|active|group-hover(?:\/\w+)?|group-focus(?:\/\w+)?|group-open|not-group-open|motion-safe|motion-reduce):\S+|transition(?:-\S+)?|(?:duration|ease|delay)-\S+|motion-(?:fast|base|out|slow))(?=[\s"'`]|$)/;
+    for (const file of all("src").filter((f) => /\.tsx$/.test(f) && !f.startsWith("src/test/"))) {
+      const strings = read(file).replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, "").match(/"[^"\n]*"|`[^`]*`/g) ?? [];
+      for (const string of strings) expect(string, file).not.toMatch(banned);
+    }
   });
 
   it("writes colours with the theme tokens: no palette swatch (--lime-300, ...) in a component or its CSS file", () => {
